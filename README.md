@@ -578,7 +578,8 @@ Update an existing agent
 ```
 USAGE
   $ chatbase agents update [AGENTID] [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name
-    <value> | -a <value>] [-f <value>...] [--name <value>] [--instructions <value>] [--model <value>] [--data <value>]
+    <value> | -a <value>] [-f <value>...] [--name <value>] [--instructions <value>] [--model <value>] [--model-fallback]
+    [--data <value>]
 
 ARGUMENTS
   [AGENTID]  Agent ID
@@ -588,9 +589,12 @@ FLAGS
   -f, --field=<value>...      Set a body field: -f key=value (repeatable)
   -q, --quiet                 Suppress non-essential output
       --agent-name=<value>    Agent display name (looked up to an ID)
-      --data=<value>          JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp
+      --data=<value>          JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp,
+                              modelFallbackEnabled
       --instructions=<value>  System instructions
       --model=<value>         Model ID
+      --[no-]model-fallback   Use a backup model when the agent's model provider is down (--no-model-fallback to
+                              disable)
       --name=<value>          Agent name
       --no-color              Disable colored output
       --no-input              Never prompt; fail instead

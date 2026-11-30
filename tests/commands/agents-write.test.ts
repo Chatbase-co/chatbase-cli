@@ -101,6 +101,19 @@ describe('chatbase agents update', () => {
         expect(JSON.parse(sentBody)).toMatchObject({ name: 'Renamed' })
         expect(err.mock.calls.join('')).toContain('Updated agent agt_1')
     })
+
+    it('sends modelFallbackEnabled from --no-model-fallback', async () => {
+        let sentBody = ''
+        mock.get(BASE)
+            .intercept({ path: '/api/v2/agents/agt_1', method: 'PUT' })
+            .reply(200, (opts) => {
+                sentBody = bodyText(opts.body)
+                return { success: true }
+            })
+        vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+        await AgentsUpdate.run(['agt_1', '--no-model-fallback'], process.cwd())
+        expect(JSON.parse(sentBody)).toEqual({ modelFallbackEnabled: false })
+    })
 })
 
 describe('chatbase agents delete', () => {

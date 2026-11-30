@@ -55,6 +55,7 @@ export default class AgentsGet extends AgentCommand {
                 ['Status', str(a.status)],
                 ['Auto-retrain', str(a.autoRetrain)],
                 ['Temperature', str(a.temp)],
+                ['Model fallback', str(a.modelFallbackEnabled)],
                 ['Size', str(a.size)],
                 ['Created', str(a.createdAt)],
                 ['Last trained', str(a.lastTrainedAt)],

@@ -474,6 +474,10 @@
             "description": "Model temperature (0–1)",
             "example": 0
           },
+          "modelFallbackEnabled": {
+            "type": "boolean",
+            "description": "Whether a backup model replies when the agent's model provider is down"
+          },
           "visibility": {
             "type": "string",
             "enum": [
@@ -976,6 +980,7 @@
           "model",
           "autoRetrain",
           "temp",
+          "modelFallbackEnabled",
           "visibility",
           "allowedDomains",
           "suggestedMessages",
@@ -1985,6 +1990,10 @@
             "minimum": 0,
             "maximum": 1,
             "description": "Temperature (0–1)"
+          },
+          "modelFallbackEnabled": {
+            "type": "boolean",
+            "description": "Whether a backup model replies when the agent's model provider is down"
           },
           "visibility": {
             "type": "string",
