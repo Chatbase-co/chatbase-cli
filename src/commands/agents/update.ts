@@ -24,9 +24,14 @@ export default class AgentsUpdate extends AgentCommand {
         name: Flags.string({ description: 'Agent name' }),
         instructions: Flags.string({ description: 'System instructions' }),
         model: Flags.string({ description: 'Model ID' }),
+        'model-fallback': Flags.boolean({
+            description:
+                "Use a backup model when the agent's model provider is down (--no-model-fallback to disable)",
+            allowNo: true
+        }),
         data: Flags.string({
             description:
-                'JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp'
+                'JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp, modelFallbackEnabled'
         })
     }
 
@@ -41,7 +46,10 @@ export default class AgentsUpdate extends AgentCommand {
             ...(await readBodyData(flags.data, flags.field)),
             ...(flags.name ? { name: flags.name } : {}),
             ...(flags.instructions ? { instructions: flags.instructions } : {}),
-            ...(flags.model ? { model: flags.model } : {})
+            ...(flags.model ? { model: flags.model } : {}),
+            ...(flags['model-fallback'] !== undefined
+                ? { modelFallbackEnabled: flags['model-fallback'] }
+                : {})
         }
         const client = this.apiClient(flags)
         const agentId = args.agentId ?? (await this.agentId(flags, client))
