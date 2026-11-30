@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.16.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.15.0...v0.16.0) (2026-11-30)
+
+
+### Features
+
+* **agents:** add --model-fallback flag and show model fallback ([aa198b2](https://github.com/Chatbase-co/chatbase-cli/commit/aa198b2ba79bfad492202749b0794805b86faa95))
+* **agents:** add --model-fallback flag and show model fallback ([fad4d7e](https://github.com/Chatbase-co/chatbase-cli/commit/fad4d7e00fe47dc99f6e7e538a24bd29d70554f8))
+
 ## [0.15.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.14.0...v0.15.0) (2026-11-28)
 
 
