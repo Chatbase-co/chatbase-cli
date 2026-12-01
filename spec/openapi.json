@@ -5369,6 +5369,7 @@
               "custom-form",
               "create-ticket",
               "transfer-to-phone-number",
+              "send-sms",
               "human-in-the-loop"
             ],
             "description": "Action type",
