@@ -406,6 +406,24 @@
                   }
                 ]
               },
+              "sms": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "chat": {
+                        "type": "string"
+                      },
+                      "voice": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              },
               "search": {
                 "anyOf": [
                   {
@@ -432,9 +450,7 @@
             "enum": [
               "gpt-oss-120b",
               "gpt-oss-20b",
-              "gpt-5.2",
               "gpt-5.5",
-              "gpt-5.6-terra",
               "gpt-6.1-sol",
               "gpt-6.1-terra",
               "gpt-6-luna",
@@ -793,9 +809,7 @@
                 "enum": [
                   "gpt-oss-120b",
                   "gpt-oss-20b",
-                  "gpt-5.2",
                   "gpt-5.5",
-                  "gpt-5.6-terra",
                   "gpt-6.1-sol",
                   "gpt-6.1-terra",
                   "gpt-6-luna",
@@ -1015,8 +1029,8 @@
           "timeframe": {
             "type": "integer",
             "minimum": 1,
-            "maximum": 3600,
-            "description": "Timeframe in seconds for the rate limit (1–3600)",
+            "maximum": 86400,
+            "description": "Timeframe in seconds for the rate limit (1–86400)",
             "example": 240
           },
           "message": {
@@ -1927,6 +1941,27 @@
                   }
                 ]
               },
+              "sms": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 30000
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "chat": {
+                        "type": "string",
+                        "maxLength": 30000
+                      },
+                      "voice": {
+                        "type": "string",
+                        "maxLength": 30000
+                      }
+                    }
+                  }
+                ]
+              },
               "search": {
                 "anyOf": [
                   {
@@ -2195,8 +2230,8 @@
               "timeframe": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 3600,
-                "description": "Timeframe in seconds for the rate limit (1–3600)",
+                "maximum": 86400,
+                "description": "Timeframe in seconds for the rate limit (1–86400)",
                 "example": 240
               },
               "message": {
@@ -3917,6 +3952,7 @@
               "Email",
               "Agent page",
               "Phone",
+              "SMS",
               "Android SDK",
               "iOS SDK",
               "Unspecified",
@@ -4206,6 +4242,7 @@
               "Email",
               "Agent page",
               "Phone",
+              "SMS",
               "Android SDK",
               "iOS SDK",
               "Unspecified",
@@ -5439,6 +5476,7 @@
                         "android_sdk",
                         "ios_sdk",
                         "phone",
+                        "sms",
                         "search"
                       ]
                     },
@@ -5671,6 +5709,7 @@
                     "android_sdk",
                     "ios_sdk",
                     "phone",
+                    "sms",
                     "search"
                   ]
                 },
@@ -7026,7 +7065,8 @@
               "center_stage",
               "phone",
               "instagram_comment",
-              "facebook_comment"
+              "facebook_comment",
+              "sms"
             ],
             "description": "Channel the ticket originated from",
             "example": "email"
@@ -7301,7 +7341,8 @@
               "center_stage",
               "phone",
               "instagram_comment",
-              "facebook_comment"
+              "facebook_comment",
+              "sms"
             ],
             "description": "Channel the ticket originated from",
             "example": "email"
@@ -7483,7 +7524,8 @@
               "center_stage",
               "phone",
               "instagram_comment",
-              "facebook_comment"
+              "facebook_comment",
+              "sms"
             ],
             "description": "Channel the ticket originated from",
             "example": "email"
