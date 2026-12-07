@@ -513,6 +513,13 @@
             },
             "description": "Domains allowed to embed this agent"
           },
+          "profilePictureUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The agent's avatar image. Null when it has none."
+          },
           "suggestedMessages": {
             "type": [
               "array",
@@ -917,16 +924,23 @@
                   "beacon",
                   "bossa",
                   "brise",
+                  "calandria",
                   "cinder",
+                  "compas",
                   "delta",
+                  "destello",
                   "flitz",
                   "gleam",
+                  "halo",
                   "harema",
+                  "hornero",
                   "juni",
+                  "luciernaga",
                   "meridian",
                   "nira",
                   "noeul",
                   "nuri",
+                  "pearl",
                   "quartz",
                   "ripple",
                   "shida",
@@ -999,6 +1013,7 @@
           "modelFallbackEnabled",
           "visibility",
           "allowedDomains",
+          "profilePictureUrl",
           "suggestedMessages",
           "initialMessages",
           "creditLimit",
@@ -1107,6 +1122,31 @@
               "userMessageColor": {
                 "type": "string",
                 "pattern": "^#([0-9A-F]{3}){1,2}$/i"
+              },
+              "tintedGrayscale": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "hue": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 360,
+                    "default": 0
+                  },
+                  "tint": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 9
+                  },
+                  "shade": {
+                    "type": "number",
+                    "minimum": -4,
+                    "maximum": 4
+                  }
+                }
               },
               "displayName": {
                 "type": [
@@ -1488,10 +1528,11 @@
               "type": "string",
               "enum": [
                 "ADD_SOURCE",
-                "TRAIN_AGENT"
+                "TRAIN_AGENT",
+                "BRANDING"
               ]
             },
-            "description": "Steps that failed after the agent was created, absent when everything succeeded. ADD_SOURCE — the provided URL could not be added as a source; add sources manually via the Sources API. TRAIN_AGENT — training could not be started; trigger it manually via POST /agents/{agentId}/train."
+            "description": "Steps that failed after the agent was created, absent when everything succeeded. ADD_SOURCE — the provided URL could not be added as a source; add sources manually via the Sources API. TRAIN_AGENT — training could not be started; trigger it manually via POST /agents/{agentId}/train. BRANDING — the agent could not be branded from `url`; set `brandColor` and `profilePictureUrl` via PUT /agents/{agentId}/styles."
           }
         },
         "required": [
@@ -1565,6 +1606,10 @@
               "private"
             ],
             "description": "Agent visibility (default: private)"
+          },
+          "brandFromUrl": {
+            "type": "boolean",
+            "description": "Brands the agent from `url`: the site's favicon becomes the avatar and its brand color colors user messages, the launcher and the neutral surfaces. Needs `url`."
           }
         },
         "required": [
@@ -2286,16 +2331,23 @@
                   "beacon",
                   "bossa",
                   "brise",
+                  "calandria",
                   "cinder",
+                  "compas",
                   "delta",
+                  "destello",
                   "flitz",
                   "gleam",
+                  "halo",
                   "harema",
+                  "hornero",
                   "juni",
+                  "luciernaga",
                   "meridian",
                   "nira",
                   "noeul",
                   "nuri",
+                  "pearl",
                   "quartz",
                   "ripple",
                   "shida",
@@ -2712,6 +2764,47 @@
                 ],
                 "description": "Chat launcher button and primary accent color. Pass a hex code or \"transparent\"",
                 "example": "#1A2B3C"
+              },
+              "brandColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$",
+                "description": "The brand's own #rrggbb color, as on its logo or website. Fills what isn't sent: userMessageColor becomes it darkened until white text on it is readable, buttonColor follows that color, and tintedGrayscale takes its hue. A black, white or gray color fills nothing.",
+                "example": "#3b82f6"
+              },
+              "tintedGrayscale": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  },
+                  "hue": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 360
+                  },
+                  "tint": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 9
+                  },
+                  "shade": {
+                    "type": "number",
+                    "minimum": -4,
+                    "maximum": 4
+                  }
+                },
+                "required": [
+                  "enabled",
+                  "hue",
+                  "tint",
+                  "shade"
+                ],
+                "description": "Tints the neutral surfaces with one hue (0–360°): tint mixes it into lighter tones (0–9), shade into darker ones (-4–4)"
+              },
+              "profilePictureUrl": {
+                "type": "string",
+                "format": "uri",
+                "description": "A PNG, JPEG, GIF or WebP image, such as the website's logo or favicon, to use as the avatar"
               },
               "displayName": {
                 "type": [
@@ -3211,7 +3304,8 @@
             },
             "description": "Center stage widget styles"
           }
-        }
+        },
+        "description": "The styles to change, per surface"
       },
       "UpdateAgentAutoRetrainBody": {
         "type": "object",
@@ -8539,7 +8633,7 @@
           "Agents"
         ],
         "summary": "Create agent",
-        "description": "Creates a new agent. If `url` is provided, a link source is created from that URL and training is queued automatically.\n\nThe agent is always created even if source setup or training fails — `id` is always returned. Check `pendingSteps` in the response to see which steps need to be retried:\n- `ADD_SOURCE` — the URL could not be added as a source. Add sources manually via the Sources API.\n- `TRAIN_AGENT` — training could not be started. Trigger it manually via `POST /agents/{agentId}/train`.\n\nWhen `pendingSteps` is absent, all steps succeeded.\n\nSubject to plan agent limits — returns `AGENT_LIMIT_REACHED` (403) when the account has reached its maximum number of agents.",
+        "description": "Creates a new agent. If `url` is provided, a link source is created from that URL and training is queued automatically.\n\nThe agent is always created even if source setup or training fails — `id` is always returned. Check `pendingSteps` in the response to see which steps need to be retried:\n- `ADD_SOURCE` — the URL could not be added as a source. Add sources manually via the Sources API.\n- `TRAIN_AGENT` — training could not be started. Trigger it manually via `POST /agents/{agentId}/train`.\n- `BRANDING` — `brandFromUrl` could not brand the agent. Set `brandColor` and `profilePictureUrl` via `PUT /agents/{agentId}/styles`.\n\nWhen `pendingSteps` is absent, all steps succeeded.\n\nSubject to plan agent limits — returns `AGENT_LIMIT_REACHED` (403) when the account has reached its maximum number of agents.",
         "security": [
           {
             "bearerAuth": []
@@ -9129,11 +9223,22 @@
     "/agents/{agentId}/styles": {
       "put": {
         "operationId": "updateAgentStyles",
+        "x-mcp": {
+          "tool": "chatbase_update_agent_styles",
+          "scopes": [
+            "agents:write"
+          ],
+          "annotations": {
+            "destructive": false,
+            "idempotent": true,
+            "openWorld": true
+          }
+        },
         "tags": [
           "Agents"
         ],
         "summary": "Update agent styles",
-        "description": "Updates the visual styles for an agent.",
+        "description": "Updates the agent's visual styles. Only the fields sent change. To brand an agent, send `styles.chat.brandColor`, the brand's color as is (readable message, launcher and surface colors are derived from it), and `styles.chat.profilePictureUrl` for the avatar.",
         "security": [
           {
             "bearerAuth": []
@@ -9175,16 +9280,30 @@
             }
           },
           "400": {
-            "description": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+            "description": "The body is invalid, or `profilePictureUrl` could not be downloaded.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
-                "example": {
-                  "error": {
-                    "code": "VALIDATION_INVALID_BODY",
-                    "message": "Invalid request"
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "PROFILE_PICTURE_UNAVAILABLE": {
+                    "summary": "`profilePictureUrl` is not a publicly reachable PNG, JPEG, GIF or WebP image under the size limit. Nothing was changed.",
+                    "value": {
+                      "error": {
+                        "code": "PROFILE_PICTURE_UNAVAILABLE",
+                        "message": "The profile picture could not be downloaded"
+                      }
+                    }
                   }
                 }
               }

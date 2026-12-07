@@ -372,17 +372,21 @@ Create a new agent
 ```
 USAGE
   $ chatbase agents create [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [-f <value>...] [--name
-    <value>] [--instructions <value>] [--model <value>] [--data <value>]
+    <value>] [--instructions <value>] [--model <value>] [--brand-from-url --url <value>] [--data <value>]
 
 FLAGS
   -f, --field=<value>...      Set a body field: -f key=value (repeatable)
   -q, --quiet                 Suppress non-essential output
-      --data=<value>          JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp
+      --brand-from-url        Brand the agent from --url: its favicon becomes the avatar and its brand color themes the
+                              widget. Needs --url
+      --data=<value>          JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp,
+                              url, brandFromUrl
       --instructions=<value>  System instructions
       --model=<value>         Model ID
       --name=<value>          Agent name
       --no-color              Disable colored output
       --no-input              Never prompt; fail instead
+      --url=<value>           Website to add as a link source (training is queued automatically)
       --verbose               Verbose diagnostics
 
 OUTPUT FLAGS
@@ -394,6 +398,8 @@ DESCRIPTION
 
 EXAMPLES
   $ chatbase agents create --name "Support Bot" --instructions "Be helpful"
+
+  $ chatbase agents create --name "Docs Bot" --url https://example.com --brand-from-url
 
   $ chatbase agents create --data @agent.json
 ```
