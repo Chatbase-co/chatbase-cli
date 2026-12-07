@@ -60,6 +60,44 @@ describe('chatbase agents create', () => {
         expect(out.mock.calls.join('')).toBe('agt_new\n')
     })
 
+    it('sends url and brandFromUrl', async () => {
+        let sentBody = ''
+        mock.get(BASE)
+            .intercept({ path: '/api/v2/agents', method: 'POST' })
+            .reply(201, (opts) => {
+                sentBody = bodyText(opts.body)
+                return { id: 'agt_new', pendingSteps: ['BRANDING'] }
+            })
+        const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
+        const err = vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+        await AgentsCreate.run(
+            [
+                '--name',
+                'Bot',
+                '--url',
+                'https://example.com',
+                '--brand-from-url',
+                '--quiet'
+            ],
+            process.cwd()
+        )
+        expect(JSON.parse(sentBody)).toMatchObject({
+            url: 'https://example.com',
+            brandFromUrl: true
+        })
+        expect(out.mock.calls.join('')).toBe('agt_new\n')
+        // The pending-step warning survives --quiet and names the retry command.
+        expect(err.mock.calls.join('')).toContain(
+            'chatbase agents styles agt_new'
+        )
+    })
+
+    it('rejects --brand-from-url without --url', async () => {
+        await expect(
+            AgentsCreate.run(['--brand-from-url'], process.cwd())
+        ).rejects.toThrow(/--url/)
+    })
+
     it('dedicated flags override keys from --data', async () => {
         let sentBody = ''
         mock.get(BASE)

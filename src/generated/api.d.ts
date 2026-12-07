@@ -44,6 +44,7 @@ export interface paths {
          *     The agent is always created even if source setup or training fails — `id` is always returned. Check `pendingSteps` in the response to see which steps need to be retried:
          *     - `ADD_SOURCE` — the URL could not be added as a source. Add sources manually via the Sources API.
          *     - `TRAIN_AGENT` — training could not be started. Trigger it manually via `POST /agents/{agentId}/train`.
+         *     - `BRANDING` — `brandFromUrl` could not brand the agent. Set `brandColor` and `profilePictureUrl` via `PUT /agents/{agentId}/styles`.
          *
          *     When `pendingSteps` is absent, all steps succeeded.
          *
@@ -94,7 +95,7 @@ export interface paths {
         get?: never;
         /**
          * Update agent styles
-         * @description Updates the visual styles for an agent.
+         * @description Updates the agent's visual styles. Only the fields sent change. To brand an agent, send `styles.chat.brandColor`, the brand's color as is (readable message, launcher and surface colors are derived from it), and `styles.chat.profilePictureUrl` for the avatar.
          */
         put: operations["updateAgentStyles"];
         post?: never;
@@ -1062,6 +1063,8 @@ export interface components {
             visibility: "public" | "private";
             /** @description Domains allowed to embed this agent */
             allowedDomains: string[] | null;
+            /** @description The agent's avatar image. Null when it has none. */
+            profilePictureUrl: string | null;
             /** @description Suggested quick-reply messages shown to users */
             suggestedMessages: ({
                 text: string;
@@ -1159,7 +1162,7 @@ export interface components {
                  * @description Voice used when `mode` is `live`.
                  * @enum {string}
                  */
-                liveVoice?: "marin" | "beacon" | "bossa" | "brise" | "cinder" | "delta" | "flitz" | "gleam" | "harema" | "juni" | "meridian" | "nira" | "noeul" | "nuri" | "quartz" | "ripple" | "shida" | "sillage" | "stone" | "tempo" | "vesper" | "willow";
+                liveVoice?: "marin" | "beacon" | "bossa" | "brise" | "calandria" | "cinder" | "compas" | "delta" | "destello" | "flitz" | "gleam" | "halo" | "harema" | "hornero" | "juni" | "luciernaga" | "meridian" | "nira" | "noeul" | "nuri" | "pearl" | "quartz" | "ripple" | "shida" | "sillage" | "stone" | "tempo" | "vesper" | "willow";
                 /** @description How the voice sounds when `mode` is `live`: tone, pace, formality and emotion. */
                 liveInstructions?: string;
             } | null;
@@ -1217,6 +1220,14 @@ export interface components {
                 buttonColor?: string | "transparent";
                 headerColor?: string;
                 userMessageColor?: string;
+                tintedGrayscale?: {
+                    /** @default false */
+                    enabled: boolean;
+                    /** @default 0 */
+                    hue: number;
+                    tint?: number;
+                    shade?: number;
+                };
                 displayName?: string | null;
                 autoOpenChatWindowAfter?: number | null;
                 mobile?: {
@@ -1315,8 +1326,8 @@ export interface components {
              * @example 5QHA6VB-DIAbBhxwqxfdi
              */
             id: string;
-            /** @description Steps that failed after the agent was created, absent when everything succeeded. ADD_SOURCE — the provided URL could not be added as a source; add sources manually via the Sources API. TRAIN_AGENT — training could not be started; trigger it manually via POST /agents/{agentId}/train. */
-            pendingSteps?: ("ADD_SOURCE" | "TRAIN_AGENT")[];
+            /** @description Steps that failed after the agent was created, absent when everything succeeded. ADD_SOURCE — the provided URL could not be added as a source; add sources manually via the Sources API. TRAIN_AGENT — training could not be started; trigger it manually via POST /agents/{agentId}/train. BRANDING — the agent could not be branded from `url`; set `brandColor` and `profilePictureUrl` via PUT /agents/{agentId}/styles. */
+            pendingSteps?: ("ADD_SOURCE" | "TRAIN_AGENT" | "BRANDING")[];
         };
         CreateAgentBody: {
             /**
@@ -1348,6 +1359,8 @@ export interface components {
              * @enum {string}
              */
             visibility?: "public" | "private";
+            /** @description Brands the agent from `url`: the site's favicon becomes the avatar and its brand color colors user messages, the launcher and the neutral surfaces. Needs `url`. */
+            brandFromUrl?: boolean;
         };
         SuccessResponse: {
             /** @enum {boolean} */
@@ -1528,7 +1541,7 @@ export interface components {
                  * @example marin
                  * @enum {string}
                  */
-                liveVoice?: "marin" | "beacon" | "bossa" | "brise" | "cinder" | "delta" | "flitz" | "gleam" | "harema" | "juni" | "meridian" | "nira" | "noeul" | "nuri" | "quartz" | "ripple" | "shida" | "sillage" | "stone" | "tempo" | "vesper" | "willow";
+                liveVoice?: "marin" | "beacon" | "bossa" | "brise" | "calandria" | "cinder" | "compas" | "delta" | "destello" | "flitz" | "gleam" | "halo" | "harema" | "hornero" | "juni" | "luciernaga" | "meridian" | "nira" | "noeul" | "nuri" | "pearl" | "quartz" | "ripple" | "shida" | "sillage" | "stone" | "tempo" | "vesper" | "willow";
                 /**
                  * @description How the voice sounds when `mode` is `live`: tone, pace, formality and emotion (max 500 chars). Write it in the language the agent speaks. An empty string clears it.
                  * @example Speak warmly and naturally, at an unhurried pace. Sound friendly but professional.
@@ -1677,6 +1690,7 @@ export interface components {
         UpdateAgentStylesBody: {
             styles: components["schemas"]["UpdateAgentStylesInput"];
         };
+        /** @description The styles to change, per surface */
         UpdateAgentStylesInput: {
             /** @description Chat widget styles */
             chat?: {
@@ -1701,6 +1715,23 @@ export interface components {
                  * @example #1A2B3C
                  */
                 buttonColor?: string | "transparent";
+                /**
+                 * @description The brand's own #rrggbb color, as on its logo or website. Fills what isn't sent: userMessageColor becomes it darkened until white text on it is readable, buttonColor follows that color, and tintedGrayscale takes its hue. A black, white or gray color fills nothing.
+                 * @example #3b82f6
+                 */
+                brandColor?: string;
+                /** @description Tints the neutral surfaces with one hue (0–360°): tint mixes it into lighter tones (0–9), shade into darker ones (-4–4) */
+                tintedGrayscale?: {
+                    enabled: boolean;
+                    hue: number;
+                    tint: number;
+                    shade: number;
+                };
+                /**
+                 * Format: uri
+                 * @description A PNG, JPEG, GIF or WebP image, such as the website's logo or favicon, to use as the avatar
+                 */
+                profilePictureUrl?: string;
                 /** @description Name displayed in the chat header. Defaults to the agent name (max 100 chars) */
                 displayName?: string | null;
                 /**
@@ -4434,20 +4465,12 @@ export interface operations {
                     "application/json": components["schemas"]["SuccessResponse"];
                 };
             };
-            /** @description The request body failed schema validation. Inspect the `details` object in the error response for field-level errors. */
+            /** @description The body is invalid, or `profilePictureUrl` could not be downloaded. */
             400: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "VALIDATION_INVALID_BODY",
-                     *         "message": "Invalid request"
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };

@@ -80,6 +80,8 @@ const REMEDIATIONS: Record<string, string> = {
         'Procedure names are unique per agent, ignoring case. Pick a different --name.',
     PROCEDURE_CHANGE_NOT_ALLOWED:
         'A procedure can only be enabled once every action its steps mention exists and is enabled. Enable those actions first (`chatbase actions update <id> --status enabled`).',
+    PROFILE_PICTURE_UNAVAILABLE:
+        'profilePictureUrl must be a publicly reachable PNG, JPEG, GIF or WebP image under the size limit. Nothing was changed.',
     TICKET_ATTACHMENT_UNSAFE:
         'An attachment is an executable or its content does not match its file extension. Remove it or attach a genuine document/image.',
     TICKET_CLOSED:
