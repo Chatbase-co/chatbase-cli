@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.17.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.16.0...v0.17.0) (2026-12-07)
+
+
+### Features
+
+* **agents:** add --url and --brand-from-url to agents create ([a7a4621](https://github.com/Chatbase-co/chatbase-cli/commit/a7a4621aa16e85eeef57dadb9ff09e0cfc42b032))
+* **agents:** add --url and --brand-from-url to agents create ([c64ef55](https://github.com/Chatbase-co/chatbase-cli/commit/c64ef55e468ff60f7484d11d4c976f79918e786e))
+
 ## [0.16.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.15.0...v0.16.0) (2026-11-30)
 
 
