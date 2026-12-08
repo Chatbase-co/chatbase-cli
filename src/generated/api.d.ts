@@ -881,6 +881,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List audit logs
+         * @description Returns the account's audit log, newest first: SSO sign-ins, members joining and leaving, API key changes, data exports and changes to agents and their settings. A dashboard export is one event; an API export is one event per page that returns messages. Enterprise plan only: other plans get `PLAN_FEATURE_NOT_AVAILABLE` (403). To stream events into a SIEM, poll with `startDate` set to the newest `createdAt` you have, and drop events whose `id` you already stored.
+         */
+        get: operations["listAuditLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/agents/{agentId}/sources": {
         parameters: {
             query?: never;
@@ -1177,7 +1197,7 @@ export interface components {
             /** @description ISO 8601 timestamp of the last completed training */
             lastTrainedAt: string | null;
             /**
-             * @description Training state derived from the agent's sources. `untrained`: no live sources. `training`: at least one source is still being processed. `failed`: a source failed to train (the others are live). `trained`: every source is live.
+             * @description Training state derived from the agent's sources. `untrained`: no live sources. `training`: at least one source is still being processed. `failed`: a source failed to train, or the agent is over its plan's size limit. A website source counts as failed only when none of its pages trained. `trained`: no source is being processed or has failed.
              * @example trained
              * @enum {string}
              */
@@ -3751,6 +3771,31 @@ export interface components {
              * @example sam@example.com
              */
             agentEmail?: string;
+        };
+        ListAuditLogsResponse: {
+            data: components["schemas"]["AuditLog"][];
+            pagination: {
+                cursor: string | null;
+                hasMore: boolean;
+            };
+        };
+        AuditLog: {
+            id: string;
+            /** @enum {string} */
+            action: "create" | "update" | "delete" | "send" | "cancel" | "regenerate" | "verify" | "transfer" | "run" | "restore" | "view" | "retry" | "export" | "sign_in" | "join";
+            /** @enum {string} */
+            entityType: "agent" | "action" | "procedure" | "widget" | "integration" | "channel" | "conversation" | "source" | "campaign" | "contact" | "company" | "hipaa_webhook" | "connected_app" | "usage_alert" | "scheduled_report" | "member" | "api_key" | "billing" | "helpdesk" | "help_page" | "data_field" | "test" | "mission" | "ticket" | "lead" | "data_submission";
+            entityId: string;
+            userId: string | null;
+            actorEmail: string | null;
+            actorName: string | null;
+            changes: {
+                [key: string]: unknown;
+            } | null;
+            metadata: {
+                [key: string]: unknown;
+            } | null;
+            createdAt: string;
         };
     };
     responses: never;
@@ -11514,6 +11559,129 @@ export interface operations {
                      *       "error": {
                      *         "code": "TEAM_MEMBER_NOT_FOUND",
                      *         "message": "No team member matches the provided author"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNDER_MAINTENANCE",
+                     *         "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listAuditLogs: {
+        parameters: {
+            query?: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of items per page (1 to 100, default 20) */
+                limit?: number;
+                startDate?: string;
+                endDate?: string;
+                entityType?: "agent" | "action" | "procedure" | "widget" | "integration" | "channel" | "conversation" | "source" | "campaign" | "contact" | "company" | "hipaa_webhook" | "connected_app" | "usage_alert" | "scheduled_report" | "member" | "api_key" | "billing" | "helpdesk" | "help_page" | "data_field" | "test" | "mission" | "ticket" | "lead" | "data_submission";
+                action?: "create" | "update" | "delete" | "send" | "cancel" | "regenerate" | "verify" | "transfer" | "run" | "restore" | "view" | "retry" | "export" | "sign_in" | "join";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated list of audit log events */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListAuditLogsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                     *         "message": "A Basic plan or higher is required to access the API"
                      *       }
                      *     }
                      */
