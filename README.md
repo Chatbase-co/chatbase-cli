@@ -50,6 +50,7 @@ calls you invoke.
 * [`chatbase agents train [AGENTID]`](#chatbase-agents-train-agentid)
 * [`chatbase agents update [AGENTID]`](#chatbase-agents-update-agentid)
 * [`chatbase api METHOD PATH`](#chatbase-api-method-path)
+* [`chatbase audit-logs list`](#chatbase-audit-logs-list)
 * [`chatbase auth login`](#chatbase-auth-login)
 * [`chatbase auth logout`](#chatbase-auth-logout)
 * [`chatbase auth status`](#chatbase-auth-status)
@@ -663,6 +664,58 @@ EXAMPLES
 ```
 
 _See code: [src/commands/api.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.17.0/src/commands/api.ts)_
+
+## `chatbase audit-logs list`
+
+List the account’s audit log events
+
+```
+USAGE
+  $ chatbase audit-logs list [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--limit <value>]
+    [--cursor <value>] [--all] [--start-date <value>] [--end-date <value>] [--entity-type agent|action|procedure|widget|
+    integration|channel|conversation|source|campaign|contact|company|hipaa_webhook|connected_app|usage_alert|scheduled_r
+    eport|member|api_key|billing|helpdesk|help_page|data_field|test|mission|ticket|lead|data_submission] [--action
+    create|update|delete|send|cancel|regenerate|verify|transfer|run|restore|view|retry|export|sign_in|join]
+
+FLAGS
+  -q, --quiet                 Suppress non-essential output
+      --action=<option>       Filter by action
+                              <options: create|update|delete|send|cancel|regenerate|verify|transfer|run|restore|view|ret
+                              ry|export|sign_in|join>
+      --all                   Fetch every page
+      --cursor=<value>        Pagination cursor from a previous page; repeat the same filters
+      --end-date=<value>      Only events created at or before this date (YYYY-MM-DD or ISO 8601); must not precede
+                              --start-date
+      --entity-type=<option>  Filter by entity type
+                              <options: agent|action|procedure|widget|integration|channel|conversation|source|campaign|c
+                              ontact|company|hipaa_webhook|connected_app|usage_alert|scheduled_report|member|api_key|bil
+                              ling|helpdesk|help_page|data_field|test|mission|ticket|lead|data_submission>
+      --limit=<value>         Maximum items per page (1–100, default 20)
+      --no-color              Disable colored output
+      --no-input              Never prompt; fail instead
+      --start-date=<value>    Only events created at or after this date (YYYY-MM-DD or ISO 8601)
+      --verbose               Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  List the account’s audit log events
+
+  Newest first: SSO sign-ins, members joining and leaving, API key changes, data exports and changes to agents and their
+  settings. Enterprise plan only. To stream events into a SIEM, poll with --start-date set to the newest createdAt you
+  have, and drop events whose id you already stored. Use --json for the full `changes` and `metadata` of each event.
+
+EXAMPLES
+  $ chatbase audit-logs list
+
+  $ chatbase audit-logs list --action export --entity-type conversation
+
+  $ chatbase audit-logs list --start-date 2026-12-01 --all --json
+```
+
+_See code: [src/commands/audit-logs/list.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.17.0/src/commands/audit-logs/list.ts)_
 
 ## `chatbase auth login`
 

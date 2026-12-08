@@ -55,6 +55,9 @@
             "agents": {
                 "description": "Create, inspect, update, train, and delete agents"
             },
+            "audit-logs": {
+                "description": "List the account's audit log events (Enterprise plan)"
+            },
             "auth": {
                 "description": "Log in, log out, and inspect credentials"
             },
