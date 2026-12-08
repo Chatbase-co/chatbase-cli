@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.17.0...v0.18.0) (2026-12-08)
+
+
+### Features
+
+* **audit-logs:** add audit-logs list command for GET /audit-logs ([c28a378](https://github.com/Chatbase-co/chatbase-cli/commit/c28a378ed8cc5f229d5c20302bff909612cb9eef))
+* **audit-logs:** add audit-logs list command for GET /audit-logs ([0b861e4](https://github.com/Chatbase-co/chatbase-cli/commit/0b861e4aef16cdeeafffccfacf7477fa9846a53b))
+
 ## [0.17.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.16.0...v0.17.0) (2026-12-07)
 
 
