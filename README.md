@@ -1,6 +1,6 @@
-# chatbase
+# Chatbase CLI: Manage AI Agents from the Terminal
 
-The official CLI for the [Chatbase API v2](https://www.chatbase.co/docs/api-v2/overview).
+Chatbase is a platform for building AI agents that answer customer questions, take actions, and hand conversations to your team. The Chatbase CLI is the official command-line client for the [Chatbase API v2](https://www.chatbase.co/docs/api-v2/overview). Use the `chatbase` command to manage AI agents, knowledge sources, conversations, help-desk tickets, procedures, actions and WhatsApp templates from your terminal or CI pipelines.
 
 ## Install
 
@@ -28,11 +28,62 @@ export CHATBASE_API_KEY=...               # CI
 
 Keys live in chatbase.co → Workspace Settings → API Keys (Basic plan or higher).
 
+## Quick start
+
+```sh
+chatbase auth login --browser   # approve the code at chatbase.co/activate
+chatbase agents list            # list your AI agents
+chatbase chat -a agt_123 -m "How do I reset my password?"
+```
+
+In CI, set `CHATBASE_API_KEY` instead of running `auth login`. Most commands accept `--json` for raw API output and `--plain` for tab-separated output in scripts.
+
+## What you can manage from the terminal
+
+| To do this | Run |
+|---|---|
+| Create, update, train, clone or delete an AI agent | `chatbase agents create`, `update`, `train`, `clone`, `delete` |
+| Add or list knowledge sources | `chatbase sources create`, `chatbase sources list` |
+| Chat with an AI agent | `chatbase chat` |
+| List, search or export conversations | `chatbase conversations list`, `search`, `export` |
+| Work help-desk tickets | `chatbase tickets list`, `search`, `reply` |
+| Start a voice session | `chatbase voice start` |
+| List WhatsApp templates or send one | `chatbase whatsapp templates`, `send-template` |
+| Call any API v2 endpoint directly | `chatbase api METHOD PATH` |
+
 ## Privacy
 
 The CLI sends no telemetry. Requests carry a `chatbase-cli/<version>` User-Agent so
 Chatbase can distinguish CLI traffic server-side. The only network calls are the API
 calls you invoke.
+
+## Frequently asked questions
+
+### How do I manage Chatbase AI agents from the terminal?
+
+Install the CLI with `npm install -g chatbase`, then authenticate with `chatbase auth login --browser`. Run `chatbase agents list` to see your AI agents, and use `chatbase agents create`, `update`, `train`, `clone` or `delete` to manage them. It requires Node 20+.
+
+### Is there an official Chatbase CLI?
+
+Yes. This is the official command-line client for the Chatbase API v2. It covers AI agents, sources, conversations, help-desk tickets, procedures, actions, voice and WhatsApp templates. Run `npx chatbase <command>` to use it without installing.
+
+### How do I authenticate the Chatbase CLI?
+
+Run `chatbase auth login --browser` and approve the code at chatbase.co/activate. Or run `chatbase auth login` and paste an API key from Workspace Settings, API Keys. In CI, set `CHATBASE_API_KEY`. API keys need the Basic plan or higher.
+
+### Can I use the Chatbase CLI in CI?
+
+Yes. Set `CHATBASE_API_KEY` in the environment and run commands without `auth login`. Use `--json` for raw API output, `--plain` for tab-separated output, and `--no-input` so a command fails instead of prompting. Keep API keys in a secrets manager, never in the repository.
+
+### Does the Chatbase CLI send telemetry?
+
+No. Requests carry a `chatbase-cli/<version>` User-Agent so Chatbase can distinguish CLI traffic server-side. The only network calls are the API calls you invoke.
+
+### How do I uninstall it?
+
+Run `npm uninstall -g chatbase`, then remove `~/.config/chatbase`, `~/.local/state/chatbase` and `~/.cache/chatbase` (and `~/Library/Caches/chatbase` on macOS).
+
+## Commands
 
 <!-- commands -->
 * [`chatbase actions delete ACTIONID`](#chatbase-actions-delete-actionid)
