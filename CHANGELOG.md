@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.18.1](https://github.com/Chatbase-co/chatbase-cli/compare/v0.18.0...v0.18.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **errors:** adapt to Hobby API plan and Helpdesk plan error code ([11892eb](https://github.com/Chatbase-co/chatbase-cli/commit/11892eb1951c511e35b373aee52c5b476051ddb3))
+* **errors:** adapt to Hobby API plan and Helpdesk plan error code ([bbfd757](https://github.com/Chatbase-co/chatbase-cli/commit/bbfd75730c9977e9c9c5c6fb94f6f7168ace3617))
+* **tickets:** sync spec with archived-status and unassignable-member errors ([0781534](https://github.com/Chatbase-co/chatbase-cli/commit/07815344a212034d383c193c64a69c46f4c5690b))
+
 ## [0.18.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.17.0...v0.18.0) (2026-12-08)
 
 
