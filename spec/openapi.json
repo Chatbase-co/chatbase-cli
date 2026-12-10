@@ -531,6 +531,10 @@
             },
             "description": "Domains allowed to embed this agent"
           },
+          "isDirectIframeAccessBlocked": {
+            "type": "boolean",
+            "description": "Whether opening the agent's iframe link directly in a browser is blocked, so the agent only loads on the websites it's embedded on"
+          },
           "profilePictureUrl": {
             "type": [
               "string",
@@ -1031,6 +1035,7 @@
           "modelFallbackEnabled",
           "visibility",
           "allowedDomains",
+          "isDirectIframeAccessBlocked",
           "profilePictureUrl",
           "suggestedMessages",
           "initialMessages",
@@ -2132,6 +2137,10 @@
               "type": "string"
             },
             "description": "Allowed embed domains"
+          },
+          "isDirectIframeAccessBlocked": {
+            "type": "boolean",
+            "description": "Block opening the agent's iframe link directly in a browser, so the agent only loads on the websites it's embedded on"
           },
           "suggestedMessages": {
             "type": [
@@ -6860,7 +6869,7 @@
               "integer",
               "null"
             ],
-            "description": "Length of the scheduled part of the shift on this day, in minutes"
+            "description": "Length of the scheduled part of the shift on this day, minus time off from Scheduling, in minutes"
           },
           "loggedStart": {
             "type": [
@@ -6949,6 +6958,13 @@
             "type": "boolean",
             "description": "Whether time off from Scheduling covers a shift that would have fallen on this day. Such a day gets its own row."
           },
+          "plannedTimeOffMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Time off from Scheduling inside the scheduled hours, in minutes. It is not part of the time scheduled. For an operator without a shift, the time off that falls on this day."
+          },
           "occupancyPercent": {
             "type": [
               "number",
@@ -6999,6 +7015,7 @@
           "overtimeMinutes",
           "unplannedTimeOff",
           "plannedTimeOff",
+          "plannedTimeOffMinutes",
           "occupancyPercent",
           "adherencePercent",
           "conformancePercent",
@@ -16827,11 +16844,22 @@
     "/agents/{agentId}/missions/events": {
       "post": {
         "operationId": "sendEvent",
+        "x-mcp": {
+          "tool": "chatbase_send_mission_event",
+          "server": "missions",
+          "scopes": [
+            "missions:write",
+            "contacts:write"
+          ],
+          "annotations": {
+            "openWorld": true
+          }
+        },
         "tags": [
           "Events"
         ],
         "summary": "Send an event",
-        "description": "Records an event about a person or a mission run. Missions use events to start, wake and end runs.",
+        "description": "Records an event about a person or a mission run. Missions use events to start, wake and end runs. An event about a person can start runs of the Missions that start on it, so confirm with the user before sending one. Sending the same event twice records it twice unless both carry the same `idempotency_key`.",
         "security": [
           {
             "bearerAuth": []
@@ -17390,6 +17418,7 @@
             "leftEarlyMinutes",
             "unplannedTimeOff",
             "plannedTimeOff",
+            "plannedTimeOffMinutes",
             "adherencePercent"
           ],
           "maxItems": 50
@@ -18065,16 +18094,57 @@
             }
           },
           "422": {
-            "description": "`statusId` does not belong to a status for this agent. Discover valid ids via GET /ticket-statuses.",
+            "description": "The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
-                "example": {
-                  "error": {
-                    "code": "TICKET_INVALID_STATUS",
-                    "message": "The requested status could not be applied"
+                "examples": {
+                  "TICKET_INVALID_STATUS": {
+                    "summary": "`statusId` does not belong to a status for this agent. Discover valid ids via GET /ticket-statuses.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_INVALID_STATUS",
+                        "message": "The requested status could not be applied"
+                      }
+                    }
+                  },
+                  "TICKET_ARCHIVED_STATUS": {
+                    "summary": "`statusId` refers to an archived status, which cannot be applied to tickets. Discover active statuses via GET /ticket-statuses.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_ARCHIVED_STATUS",
+                        "message": "The requested status is archived"
+                      }
+                    }
+                  },
+                  "TICKET_TEAM_MEMBER_NOT_FOUND": {
+                    "summary": "Neither `assigneeId` nor `assigneeEmail` resolved to a team member on this account.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_TEAM_MEMBER_NOT_FOUND",
+                        "message": "The requested assignee could not be found"
+                      }
+                    }
+                  },
+                  "TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED": {
+                    "summary": "The assignee's role on this agent can't write Helpdesk tickets (for example, a Viewer). Assign a team member whose role can.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED",
+                        "message": "The requested assignee cannot be assigned tickets"
+                      }
+                    }
+                  },
+                  "TICKET_TEAM_NOT_FOUND": {
+                    "summary": "`teamId` does not belong to a team for this agent. Discover valid ids via GET /teams.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_TEAM_NOT_FOUND",
+                        "message": "The requested team could not be found"
+                      }
+                    }
                   }
                 }
               }
@@ -19002,7 +19072,7 @@
             }
           },
           "422": {
-            "description": "The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found.",
+            "description": "The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets.",
             "content": {
               "application/json": {
                 "schema": {
@@ -19018,12 +19088,30 @@
                       }
                     }
                   },
+                  "TICKET_ARCHIVED_STATUS": {
+                    "summary": "`statusId` refers to an archived status, which cannot be applied to tickets. Discover active statuses via GET /ticket-statuses.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_ARCHIVED_STATUS",
+                        "message": "The requested status is archived"
+                      }
+                    }
+                  },
                   "TICKET_TEAM_MEMBER_NOT_FOUND": {
                     "summary": "Neither `assigneeId` nor `assigneeEmail` resolved to a team member on this account.",
                     "value": {
                       "error": {
                         "code": "TICKET_TEAM_MEMBER_NOT_FOUND",
                         "message": "The requested assignee could not be found"
+                      }
+                    }
+                  },
+                  "TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED": {
+                    "summary": "The assignee's role on this agent can't write Helpdesk tickets (for example, a Viewer). Assign a team member whose role can.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED",
+                        "message": "The requested assignee cannot be assigned tickets"
                       }
                     }
                   },

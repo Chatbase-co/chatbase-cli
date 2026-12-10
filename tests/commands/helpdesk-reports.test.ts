@@ -59,6 +59,7 @@ const offShiftRow = {
     sessions: [],
     unplannedTimeOff: false,
     plannedTimeOff: false,
+    plannedTimeOffMinutes: null,
     ...nullMetrics
 }
 const shiftRow = {

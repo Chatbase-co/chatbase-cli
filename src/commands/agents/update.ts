@@ -31,7 +31,7 @@ export default class AgentsUpdate extends AgentCommand {
         }),
         data: Flags.string({
             description:
-                'JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp, modelFallbackEnabled'
+                'JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp, modelFallbackEnabled, allowedDomains, isDirectIframeAccessBlocked'
         })
     }
 

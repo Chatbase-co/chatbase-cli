@@ -648,7 +648,7 @@ FLAGS
   -q, --quiet                 Suppress non-essential output
       --agent-name=<value>    Agent display name (looked up to an ID)
       --data=<value>          JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp,
-                              modelFallbackEnabled
+                              modelFallbackEnabled, allowedDomains, isDirectIframeAccessBlocked
       --instructions=<value>  System instructions
       --model=<value>         Model ID
       --[no-]model-fallback   Use a backup model when the agent's model provider is down (--no-model-fallback to

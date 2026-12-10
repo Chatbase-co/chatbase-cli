@@ -700,7 +700,7 @@ export interface paths {
         put?: never;
         /**
          * Send an event
-         * @description Records an event about a person or a mission run. Missions use events to start, wake and end runs.
+         * @description Records an event about a person or a mission run. Missions use events to start, wake and end runs. An event about a person can start runs of the Missions that start on it, so confirm with the user before sending one. Sending the same event twice records it twice unless both carry the same `idempotency_key`.
          */
         post: operations["sendEvent"];
         delete?: never;
@@ -1087,6 +1087,8 @@ export interface components {
             visibility: "public" | "private";
             /** @description Domains allowed to embed this agent */
             allowedDomains: string[] | null;
+            /** @description Whether opening the agent's iframe link directly in a browser is blocked, so the agent only loads on the websites it's embedded on */
+            isDirectIframeAccessBlocked: boolean;
             /** @description The agent's avatar image. Null when it has none. */
             profilePictureUrl: string | null;
             /** @description Suggested quick-reply messages shown to users */
@@ -1492,6 +1494,8 @@ export interface components {
             visibility?: "public" | "private";
             /** @description Allowed embed domains */
             allowedDomains?: string[] | null;
+            /** @description Block opening the agent's iframe link directly in a browser, so the agent only loads on the websites it's embedded on */
+            isDirectIframeAccessBlocked?: boolean;
             /** @description Suggested messages */
             suggestedMessages?: ({
                 text: string;
@@ -3154,7 +3158,7 @@ export interface components {
              * @example 2026-10-29T07:00:00.000Z
              */
             scheduledEnd: string | null;
-            /** @description Length of the scheduled part of the shift on this day, in minutes */
+            /** @description Length of the scheduled part of the shift on this day, minus time off from Scheduling, in minutes */
             timeScheduledMinutes: number | null;
             /**
              * @description ISO 8601 start of the first session on this row, or null when there is none
@@ -3189,6 +3193,8 @@ export interface components {
             unplannedTimeOff: boolean;
             /** @description Whether time off from Scheduling covers a shift that would have fallen on this day. Such a day gets its own row. */
             plannedTimeOff: boolean;
+            /** @description Time off from Scheduling inside the scheduled hours, in minutes. It is not part of the time scheduled. For an operator without a shift, the time off that falls on this day. */
+            plannedTimeOffMinutes: number | null;
             /** @description Productive time divided by time logged, as a percentage */
             occupancyPercent: number | null;
             /** @description Time logged inside the scheduled hours divided by time scheduled, as a percentage. At most 100. */
@@ -10841,20 +10847,12 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description `statusId` does not belong to a status for this agent. Discover valid ids via GET /ticket-statuses. */
+            /** @description The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets. */
             422: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "TICKET_INVALID_STATUS",
-                     *         "message": "The requested status could not be applied"
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
@@ -11255,7 +11253,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found. */
+            /** @description The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets. */
             422: {
                 headers: {
                     [name: string]: unknown;
