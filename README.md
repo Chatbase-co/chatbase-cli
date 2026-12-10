@@ -26,7 +26,7 @@ chatbase auth login --with-token < key.txt
 export CHATBASE_API_KEY=...               # CI
 ```
 
-Keys live in chatbase.co → Workspace Settings → API Keys (Basic plan or higher).
+Keys live in chatbase.co → Workspace Settings → API Keys (Hobby plan or higher).
 
 ## Quick start
 
@@ -648,7 +648,7 @@ FLAGS
   -q, --quiet                 Suppress non-essential output
       --agent-name=<value>    Agent display name (looked up to an ID)
       --data=<value>          JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp,
-                              modelFallbackEnabled
+                              modelFallbackEnabled, allowedDomains, isDirectIframeAccessBlocked
       --instructions=<value>  System instructions
       --model=<value>         Model ID
       --[no-]model-fallback   Use a backup model when the agent's model provider is down (--no-model-fallback to

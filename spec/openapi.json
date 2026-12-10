@@ -208,6 +208,24 @@
                   }
                 ]
               },
+              "msteams": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "chat": {
+                        "type": "string"
+                      },
+                      "voice": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                ]
+              },
               "whatsapp": {
                 "anyOf": [
                   {
@@ -512,6 +530,10 @@
               "type": "string"
             },
             "description": "Domains allowed to embed this agent"
+          },
+          "isDirectIframeAccessBlocked": {
+            "type": "boolean",
+            "description": "Whether opening the agent's iframe link directly in a browser is blocked, so the agent only loads on the websites it's embedded on"
           },
           "profilePictureUrl": {
             "type": [
@@ -1013,6 +1035,7 @@
           "modelFallbackEnabled",
           "visibility",
           "allowedDomains",
+          "isDirectIframeAccessBlocked",
           "profilePictureUrl",
           "suggestedMessages",
           "initialMessages",
@@ -1147,6 +1170,9 @@
                     "maximum": 4
                   }
                 }
+              },
+              "accentColorEnabled": {
+                "type": "boolean"
               },
               "displayName": {
                 "type": [
@@ -1755,6 +1781,27 @@
                   }
                 ]
               },
+              "msteams": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 30000
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "chat": {
+                        "type": "string",
+                        "maxLength": 30000
+                      },
+                      "voice": {
+                        "type": "string",
+                        "maxLength": 30000
+                      }
+                    }
+                  }
+                ]
+              },
               "whatsapp": {
                 "anyOf": [
                   {
@@ -2090,6 +2137,10 @@
               "type": "string"
             },
             "description": "Allowed embed domains"
+          },
+          "isDirectIframeAccessBlocked": {
+            "type": "boolean",
+            "description": "Block opening the agent's iframe link directly in a browser, so the agent only loads on the websites it's embedded on"
           },
           "suggestedMessages": {
             "type": [
@@ -4032,6 +4083,7 @@
               "Messenger",
               "Instagram",
               "Slack",
+              "Microsoft Teams",
               "Salesforce",
               "Zendesk",
               "Zendesk Messaging",
@@ -4049,6 +4101,7 @@
               "SMS",
               "Android SDK",
               "iOS SDK",
+              "Zapier import",
               "Unspecified",
               null
             ],
@@ -4322,6 +4375,7 @@
               "Messenger",
               "Instagram",
               "Slack",
+              "Microsoft Teams",
               "Salesforce",
               "Zendesk",
               "Zendesk Messaging",
@@ -4339,6 +4393,7 @@
               "SMS",
               "Android SDK",
               "iOS SDK",
+              "Zapier import",
               "Unspecified",
               null
             ],
@@ -5559,6 +5614,7 @@
                         "center_stage",
                         "side_panel",
                         "slack",
+                        "msteams",
                         "whatsapp",
                         "messenger",
                         "instagram",
@@ -5792,6 +5848,7 @@
                     "center_stage",
                     "side_panel",
                     "slack",
+                    "msteams",
                     "whatsapp",
                     "messenger",
                     "instagram",
@@ -6812,7 +6869,7 @@
               "integer",
               "null"
             ],
-            "description": "Length of the scheduled part of the shift on this day, in minutes"
+            "description": "Length of the scheduled part of the shift on this day, minus time off from Scheduling, in minutes"
           },
           "loggedStart": {
             "type": [
@@ -6901,6 +6958,13 @@
             "type": "boolean",
             "description": "Whether time off from Scheduling covers a shift that would have fallen on this day. Such a day gets its own row."
           },
+          "plannedTimeOffMinutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Time off from Scheduling inside the scheduled hours, in minutes. It is not part of the time scheduled. For an operator without a shift, the time off that falls on this day."
+          },
           "occupancyPercent": {
             "type": [
               "number",
@@ -6951,6 +7015,7 @@
           "overtimeMinutes",
           "unplannedTimeOff",
           "plannedTimeOff",
+          "plannedTimeOffMinutes",
           "occupancyPercent",
           "adherencePercent",
           "conformancePercent",
@@ -8697,7 +8762,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8706,7 +8771,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -8835,7 +8900,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8844,7 +8909,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -8966,7 +9031,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8975,7 +9040,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -9136,7 +9201,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9145,7 +9210,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -9280,7 +9345,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9289,7 +9354,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -9468,7 +9533,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9477,7 +9542,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -9640,7 +9705,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9649,7 +9714,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -9800,7 +9865,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9809,7 +9874,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -9938,7 +10003,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9947,7 +10012,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -10157,11 +10222,11 @@
                     }
                   },
                   "SUBSCRIPTION_API_RESTRICTED_PLAN": {
-                    "summary": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
                     "value": {
                       "error": {
                         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                        "message": "A Basic plan or higher is required to access the API"
+                        "message": "A Hobby plan or higher is required to access the API"
                       }
                     }
                   }
@@ -10369,7 +10434,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10378,7 +10443,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -10574,7 +10639,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10583,7 +10648,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -10745,7 +10810,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10754,7 +10819,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -10959,7 +11024,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10968,7 +11033,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -11221,7 +11286,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11230,7 +11295,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -11658,11 +11723,11 @@
                     }
                   },
                   "SUBSCRIPTION_API_RESTRICTED_PLAN": {
-                    "summary": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
                     "value": {
                       "error": {
                         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                        "message": "A Basic plan or higher is required to access the API"
+                        "message": "A Hobby plan or higher is required to access the API"
                       }
                     }
                   }
@@ -11818,7 +11883,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11827,7 +11892,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -11999,7 +12064,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12008,7 +12073,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -12171,7 +12236,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12180,7 +12245,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -12377,7 +12442,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12386,7 +12451,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -12569,7 +12634,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12578,7 +12643,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -12717,7 +12782,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12726,7 +12791,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -12886,7 +12951,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -12895,7 +12960,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -13076,7 +13141,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13085,7 +13150,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -13321,7 +13386,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13330,7 +13395,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -13452,7 +13517,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13461,7 +13526,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -13665,7 +13730,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13674,7 +13739,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -13816,7 +13881,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13825,7 +13890,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -14007,7 +14072,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14016,7 +14081,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -14163,7 +14228,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14172,7 +14237,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -14360,7 +14425,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14369,7 +14434,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -14542,7 +14607,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14551,7 +14616,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -14699,7 +14764,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14708,7 +14773,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -14874,7 +14939,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14883,7 +14948,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -15064,11 +15129,11 @@
                 },
                 "examples": {
                   "SUBSCRIPTION_API_RESTRICTED_PLAN": {
-                    "summary": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
                     "value": {
                       "error": {
                         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                        "message": "A Basic plan or higher is required to access the API"
+                        "message": "A Hobby plan or higher is required to access the API"
                       }
                     }
                   },
@@ -15281,7 +15346,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15290,7 +15355,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -15486,7 +15551,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15495,7 +15560,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -15656,7 +15721,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15665,7 +15730,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -15847,7 +15912,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15856,7 +15921,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -16037,11 +16102,11 @@
                 },
                 "examples": {
                   "SUBSCRIPTION_API_RESTRICTED_PLAN": {
-                    "summary": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
                     "value": {
                       "error": {
                         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                        "message": "A Basic plan or higher is required to access the API"
+                        "message": "A Hobby plan or higher is required to access the API"
                       }
                     }
                   },
@@ -16245,7 +16310,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -16254,7 +16319,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -16382,16 +16447,30 @@
             }
           },
           "403": {
-            "description": "The agent exists but has no WhatsApp phone number connected. Connect a number from the deploy page before calling WhatsApp endpoints.",
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
-                "example": {
-                  "error": {
-                    "code": "WHATSAPP_NOT_CONNECTED",
-                    "message": "WhatsApp is not connected for this agent"
+                "examples": {
+                  "WHATSAPP_NOT_CONNECTED": {
+                    "summary": "The agent exists but has no WhatsApp phone number connected. Connect a number from the deploy page before calling WhatsApp endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "WHATSAPP_NOT_CONNECTED",
+                        "message": "WhatsApp is not connected for this agent"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_OUTBOUND_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include Outbound. Upgrade to the Basic plan or higher to list and send WhatsApp templates.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_OUTBOUND_RESTRICTED_PLAN",
+                        "message": "A Basic plan or higher is required to use Outbound"
+                      }
+                    }
                   }
                 }
               }
@@ -16542,16 +16621,30 @@
             }
           },
           "403": {
-            "description": "The agent exists but has no WhatsApp phone number connected. Connect a number from the deploy page before calling WhatsApp endpoints.",
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
-                "example": {
-                  "error": {
-                    "code": "WHATSAPP_NOT_CONNECTED",
-                    "message": "WhatsApp is not connected for this agent"
+                "examples": {
+                  "WHATSAPP_NOT_CONNECTED": {
+                    "summary": "The agent exists but has no WhatsApp phone number connected. Connect a number from the deploy page before calling WhatsApp endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "WHATSAPP_NOT_CONNECTED",
+                        "message": "WhatsApp is not connected for this agent"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_OUTBOUND_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include Outbound. Upgrade to the Basic plan or higher to list and send WhatsApp templates.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_OUTBOUND_RESTRICTED_PLAN",
+                        "message": "A Basic plan or higher is required to use Outbound"
+                      }
+                    }
                   }
                 }
               }
@@ -16751,11 +16844,22 @@
     "/agents/{agentId}/missions/events": {
       "post": {
         "operationId": "sendEvent",
+        "x-mcp": {
+          "tool": "chatbase_send_mission_event",
+          "server": "missions",
+          "scopes": [
+            "missions:write",
+            "contacts:write"
+          ],
+          "annotations": {
+            "openWorld": true
+          }
+        },
         "tags": [
           "Events"
         ],
         "summary": "Send an event",
-        "description": "Records an event about a person or a mission run. Missions use events to start, wake and end runs.",
+        "description": "Records an event about a person or a mission run. Missions use events to start, wake and end runs. An event about a person can start runs of the Missions that start on it, so confirm with the user before sending one. Sending the same event twice records it twice unless both carry the same `idempotency_key`.",
         "security": [
           {
             "bearerAuth": []
@@ -17058,7 +17162,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17067,7 +17171,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -17205,7 +17309,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17214,7 +17318,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -17314,6 +17418,7 @@
             "leftEarlyMinutes",
             "unplannedTimeOff",
             "plannedTimeOff",
+            "plannedTimeOffMinutes",
             "adherencePercent"
           ],
           "maxItems": 50
@@ -17495,11 +17600,20 @@
                     }
                   },
                   "SUBSCRIPTION_API_RESTRICTED_PLAN": {
-                    "summary": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
                     "value": {
                       "error": {
                         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                        "message": "A Basic plan or higher is required to access the API"
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include the Helpdesk. Upgrade to the Basic plan or higher to use its endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN",
+                        "message": "A Basic plan or higher is required to use the Helpdesk"
                       }
                     }
                   }
@@ -17773,11 +17887,20 @@
                     }
                   },
                   "SUBSCRIPTION_API_RESTRICTED_PLAN": {
-                    "summary": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
                     "value": {
                       "error": {
                         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                        "message": "A Basic plan or higher is required to access the API"
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include the Helpdesk. Upgrade to the Basic plan or higher to use its endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN",
+                        "message": "A Basic plan or higher is required to use the Helpdesk"
                       }
                     }
                   }
@@ -17939,7 +18062,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -17948,7 +18071,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -17971,16 +18094,57 @@
             }
           },
           "422": {
-            "description": "`statusId` does not belong to a status for this agent. Discover valid ids via GET /ticket-statuses.",
+            "description": "The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets.",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
-                "example": {
-                  "error": {
-                    "code": "TICKET_INVALID_STATUS",
-                    "message": "The requested status could not be applied"
+                "examples": {
+                  "TICKET_INVALID_STATUS": {
+                    "summary": "`statusId` does not belong to a status for this agent. Discover valid ids via GET /ticket-statuses.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_INVALID_STATUS",
+                        "message": "The requested status could not be applied"
+                      }
+                    }
+                  },
+                  "TICKET_ARCHIVED_STATUS": {
+                    "summary": "`statusId` refers to an archived status, which cannot be applied to tickets. Discover active statuses via GET /ticket-statuses.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_ARCHIVED_STATUS",
+                        "message": "The requested status is archived"
+                      }
+                    }
+                  },
+                  "TICKET_TEAM_MEMBER_NOT_FOUND": {
+                    "summary": "Neither `assigneeId` nor `assigneeEmail` resolved to a team member on this account.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_TEAM_MEMBER_NOT_FOUND",
+                        "message": "The requested assignee could not be found"
+                      }
+                    }
+                  },
+                  "TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED": {
+                    "summary": "The assignee's role on this agent can't write Helpdesk tickets (for example, a Viewer). Assign a team member whose role can.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED",
+                        "message": "The requested assignee cannot be assigned tickets"
+                      }
+                    }
+                  },
+                  "TICKET_TEAM_NOT_FOUND": {
+                    "summary": "`teamId` does not belong to a team for this agent. Discover valid ids via GET /teams.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_TEAM_NOT_FOUND",
+                        "message": "The requested team could not be found"
+                      }
+                    }
                   }
                 }
               }
@@ -18302,7 +18466,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18311,7 +18475,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -18476,7 +18640,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18485,7 +18649,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -18636,7 +18800,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18645,7 +18809,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -18832,7 +18996,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18841,7 +19005,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -18908,7 +19072,7 @@
             }
           },
           "422": {
-            "description": "The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found.",
+            "description": "The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18924,12 +19088,30 @@
                       }
                     }
                   },
+                  "TICKET_ARCHIVED_STATUS": {
+                    "summary": "`statusId` refers to an archived status, which cannot be applied to tickets. Discover active statuses via GET /ticket-statuses.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_ARCHIVED_STATUS",
+                        "message": "The requested status is archived"
+                      }
+                    }
+                  },
                   "TICKET_TEAM_MEMBER_NOT_FOUND": {
                     "summary": "Neither `assigneeId` nor `assigneeEmail` resolved to a team member on this account.",
                     "value": {
                       "error": {
                         "code": "TICKET_TEAM_MEMBER_NOT_FOUND",
                         "message": "The requested assignee could not be found"
+                      }
+                    }
+                  },
+                  "TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED": {
+                    "summary": "The assignee's role on this agent can't write Helpdesk tickets (for example, a Viewer). Assign a team member whose role can.",
+                    "value": {
+                      "error": {
+                        "code": "TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED",
+                        "message": "The requested assignee cannot be assigned tickets"
                       }
                     }
                   },
@@ -19139,7 +19321,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -19148,7 +19330,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -19342,11 +19524,11 @@
                 },
                 "examples": {
                   "SUBSCRIPTION_API_RESTRICTED_PLAN": {
-                    "summary": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
                     "value": {
                       "error": {
                         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                        "message": "A Basic plan or higher is required to access the API"
+                        "message": "A Hobby plan or higher is required to access the API"
                       }
                     }
                   },
@@ -19660,7 +19842,7 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Basic plan or higher to use the API.",
+            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
             "content": {
               "application/json": {
                 "schema": {
@@ -19669,7 +19851,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Basic plan or higher is required to access the API"
+                    "message": "A Hobby plan or higher is required to access the API"
                   }
                 }
               }
@@ -19832,7 +20014,7 @@
             }
           },
           "403": {
-            "description": "Basic plan or higher required.",
+            "description": "Hobby plan or higher required.",
             "content": {
               "application/json": {
                 "schema": {
@@ -19841,7 +20023,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "Basic plan or higher required."
+                    "message": "Hobby plan or higher required."
                   }
                 }
               }
@@ -20033,7 +20215,7 @@
             }
           },
           "403": {
-            "description": "Basic plan or higher required.",
+            "description": "Hobby plan or higher required.",
             "content": {
               "application/json": {
                 "schema": {
@@ -20042,7 +20224,7 @@
                 "example": {
                   "error": {
                     "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "Basic plan or higher required."
+                    "message": "Hobby plan or higher required."
                   }
                 }
               }
