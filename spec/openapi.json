@@ -5546,6 +5546,7 @@
               "create-ticket",
               "transfer-to-phone-number",
               "send-sms",
+              "generate-image",
               "human-in-the-loop"
             ],
             "description": "Action type",
