@@ -3799,7 +3799,7 @@ export interface components {
             /** @enum {string} */
             action: "create" | "update" | "delete" | "send" | "cancel" | "regenerate" | "verify" | "transfer" | "run" | "restore" | "view" | "retry" | "export" | "sign_in" | "join";
             /** @enum {string} */
-            entityType: "agent" | "action" | "procedure" | "widget" | "integration" | "channel" | "conversation" | "source" | "campaign" | "contact" | "company" | "hipaa_webhook" | "connected_app" | "usage_alert" | "scheduled_report" | "member" | "api_key" | "billing" | "helpdesk" | "help_page" | "data_field" | "test" | "mission" | "ticket" | "lead" | "data_submission";
+            entityType: "agent" | "action" | "procedure" | "widget" | "integration" | "channel" | "conversation" | "source" | "campaign" | "contact" | "company" | "hipaa_webhook" | "audit_log_webhook" | "connected_app" | "usage_alert" | "scheduled_report" | "member" | "api_key" | "billing" | "helpdesk" | "help_page" | "data_field" | "test" | "mission" | "ticket" | "lead" | "data_submission";
             entityId: string;
             userId: string | null;
             actorEmail: string | null;
@@ -11618,7 +11618,7 @@ export interface operations {
                 limit?: number;
                 startDate?: string;
                 endDate?: string;
-                entityType?: "agent" | "action" | "procedure" | "widget" | "integration" | "channel" | "conversation" | "source" | "campaign" | "contact" | "company" | "hipaa_webhook" | "connected_app" | "usage_alert" | "scheduled_report" | "member" | "api_key" | "billing" | "helpdesk" | "help_page" | "data_field" | "test" | "mission" | "ticket" | "lead" | "data_submission";
+                entityType?: "agent" | "action" | "procedure" | "widget" | "integration" | "channel" | "conversation" | "source" | "campaign" | "contact" | "company" | "hipaa_webhook" | "audit_log_webhook" | "connected_app" | "usage_alert" | "scheduled_report" | "member" | "api_key" | "billing" | "helpdesk" | "help_page" | "data_field" | "test" | "mission" | "ticket" | "lead" | "data_submission";
                 action?: "create" | "update" | "delete" | "send" | "cancel" | "regenerate" | "verify" | "transfer" | "run" | "restore" | "view" | "retry" | "export" | "sign_in" | "join";
             };
             header?: never;

@@ -723,9 +723,10 @@ List the account’s audit log events
 ```
 USAGE
   $ chatbase audit-logs list [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--limit <value>]
-    [--cursor <value>] [--all] [--start-date <value>] [--end-date <value>] [--entity-type agent|action|procedure|widget|
-    integration|channel|conversation|source|campaign|contact|company|hipaa_webhook|connected_app|usage_alert|scheduled_r
-    eport|member|api_key|billing|helpdesk|help_page|data_field|test|mission|ticket|lead|data_submission] [--action
+    [--cursor <value>] [--all] [--start-date <value>] [--end-date <value>] [--entity-type
+    agent|action|procedure|widget|integration|channel|conversation|source|campaign|contact|company|hipaa_webhook|audit_l
+    og_webhook|connected_app|usage_alert|scheduled_report|member|api_key|billing|helpdesk|help_page|data_field|test|miss
+    ion|ticket|lead|data_submission] [--action
     create|update|delete|send|cancel|regenerate|verify|transfer|run|restore|view|retry|export|sign_in|join]
 
 FLAGS
@@ -738,9 +739,10 @@ FLAGS
       --end-date=<value>      Only events created at or before this date (YYYY-MM-DD or ISO 8601); must not precede
                               --start-date
       --entity-type=<option>  Filter by entity type
-                              <options: agent|action|procedure|widget|integration|channel|conversation|source|campaign|c
-                              ontact|company|hipaa_webhook|connected_app|usage_alert|scheduled_report|member|api_key|bil
-                              ling|helpdesk|help_page|data_field|test|mission|ticket|lead|data_submission>
+                              <options:
+                              agent|action|procedure|widget|integration|channel|conversation|source|campaign|contact|com
+                              pany|hipaa_webhook|audit_log_webhook|connected_app|usage_alert|scheduled_report|member|api
+                              _key|billing|helpdesk|help_page|data_field|test|mission|ticket|lead|data_submission>
       --limit=<value>         Maximum items per page (1–100, default 20)
       --no-color              Disable colored output
       --no-input              Never prompt; fail instead
