@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.18.2](https://github.com/Chatbase-co/chatbase-cli/compare/v0.18.1...v0.18.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* **audit-logs:** accept audit_log_webhook entity type ([7a6f669](https://github.com/Chatbase-co/chatbase-cli/commit/7a6f6698dca1d8f91fcb7804c349fd7b176fbce0))
+* **audit-logs:** accept audit_log_webhook entity type ([dc0c8ec](https://github.com/Chatbase-co/chatbase-cli/commit/dc0c8ec553813ef7af28adcae585465db8129a01))
+
 ## [0.18.1](https://github.com/Chatbase-co/chatbase-cli/compare/v0.18.0...v0.18.1) (2026-12-10)
 
 
