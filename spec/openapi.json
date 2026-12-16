@@ -3530,7 +3530,8 @@
                         "on_customer",
                         "on_hold",
                         "closed",
-                        "cancelled"
+                        "cancelled",
+                        "resolved"
                       ]
                     }
                   }
@@ -4076,6 +4077,7 @@
               "WhatsApp",
               "Messenger",
               "Instagram",
+              "TikTok",
               "Slack",
               "Microsoft Teams",
               "Salesforce",
@@ -4368,6 +4370,7 @@
               "WhatsApp",
               "Messenger",
               "Instagram",
+              "TikTok",
               "Slack",
               "Microsoft Teams",
               "Salesforce",
@@ -6715,7 +6718,8 @@
               "on_customer",
               "on_hold",
               "closed",
-              "cancelled"
+              "cancelled",
+              "resolved"
             ],
             "description": "Status category. Controls the status color and ordering."
           },
@@ -7179,7 +7183,8 @@
               "on_customer",
               "on_hold",
               "closed",
-              "cancelled"
+              "cancelled",
+              "resolved"
             ],
             "description": "Status category driving color/ordering semantics",
             "example": "on_customer"
@@ -7359,7 +7364,8 @@
               "on_customer",
               "on_hold",
               "closed",
-              "cancelled"
+              "cancelled",
+              "resolved"
             ],
             "description": "Status category; resolves to that category's default status. Provide at most one of statusId / statusCategory. Defaults to the \"new\" category default when neither is provided.",
             "example": "new"
@@ -7463,7 +7469,8 @@
               "on_customer",
               "on_hold",
               "closed",
-              "cancelled"
+              "cancelled",
+              "resolved"
             ],
             "description": "Status category driving color/ordering semantics",
             "example": "on_customer"
@@ -7646,7 +7653,8 @@
               "on_customer",
               "on_hold",
               "closed",
-              "cancelled"
+              "cancelled",
+              "resolved"
             ],
             "description": "Status category driving color/ordering semantics",
             "example": "on_customer"
@@ -8413,7 +8421,8 @@
               "on_customer",
               "on_hold",
               "closed",
-              "cancelled"
+              "cancelled",
+              "resolved"
             ],
             "description": "Status category; resolves to that category's default status. Provide at most one of statusId / statusCategory. Omit to leave the status unchanged.",
             "example": "on_customer"
@@ -8601,6 +8610,675 @@
           "changes",
           "metadata",
           "createdAt"
+        ]
+      },
+      "ListConversationAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConversationAnalyticsRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "ConversationAnalyticsRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day (`YYYY-MM-DD`)"
+          },
+          "conversations": {
+            "type": "integer",
+            "description": "Conversations active on the day"
+          },
+          "messages": {
+            "type": "integer",
+            "description": "Messages in those conversations"
+          },
+          "escalated": {
+            "type": "integer",
+            "description": "Conversations where an escalation Action ran. Resolution rate is `(conversations - escalated) / conversations`."
+          },
+          "positive": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Conversations with positive sentiment, or null when the plan does not include advanced analytics"
+          },
+          "negative": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Conversations with negative sentiment, or null when the plan does not include advanced analytics"
+          },
+          "neutral": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "Conversations with neutral sentiment, or null when the plan does not include advanced analytics"
+          },
+          "thumbsUp": {
+            "type": "integer",
+            "description": "Thumbs up given"
+          },
+          "thumbsDown": {
+            "type": "integer",
+            "description": "Thumbs down given"
+          }
+        },
+        "required": [
+          "agentId",
+          "date",
+          "conversations",
+          "messages",
+          "escalated",
+          "positive",
+          "negative",
+          "neutral",
+          "thumbsUp",
+          "thumbsDown"
+        ]
+      },
+      "AnalyticsPagination": {
+        "type": "object",
+        "properties": {
+          "cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Cursor for the next page, or null once every agent and day has been returned"
+          },
+          "hasMore": {
+            "type": "boolean",
+            "description": "Whether more pages remain. A page can be empty while this is true."
+          }
+        },
+        "required": [
+          "cursor",
+          "hasMore"
+        ]
+      },
+      "ListConversationBreakdownsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConversationBreakdownRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "ConversationBreakdownRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day (`YYYY-MM-DD`)"
+          },
+          "dimension": {
+            "type": "string",
+            "enum": [
+              "source",
+              "country",
+              "tool"
+            ],
+            "description": "What `value` is: the channel the conversation came from (`source`), the visitor country (`country`) or an Action that ran (`tool`)"
+          },
+          "value": {
+            "type": "string",
+            "description": "Channel name, country code or Action name"
+          },
+          "conversations": {
+            "type": "integer",
+            "description": "Conversations active on the day with this value. A conversation that ran two Actions counts once for each."
+          }
+        },
+        "required": [
+          "agentId",
+          "date",
+          "dimension",
+          "value",
+          "conversations"
+        ]
+      },
+      "ListActiveUserAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ActiveUserAnalyticsRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "ActiveUserAnalyticsRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day (`YYYY-MM-DD`)"
+          },
+          "dailyActiveUsers": {
+            "type": "integer",
+            "description": "Users with a conversation on the day (UTC)"
+          },
+          "weeklyActiveUsers": {
+            "type": "integer",
+            "description": "Users with a conversation in the 7 days ending on the day"
+          }
+        },
+        "required": [
+          "agentId",
+          "date",
+          "dailyActiveUsers",
+          "weeklyActiveUsers"
+        ]
+      },
+      "ListTopicAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopicAnalyticsRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "TopicAnalyticsRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day (`YYYY-MM-DD`)"
+          },
+          "topicId": {
+            "type": "string",
+            "description": "Topic ID"
+          },
+          "topic": {
+            "type": "string",
+            "description": "Topic name"
+          },
+          "subtopicId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Subtopic ID, or null on the row for the whole topic"
+          },
+          "subtopic": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Subtopic name, or null on the row for the whole topic"
+          },
+          "conversations": {
+            "type": "integer",
+            "description": "Conversations labeled with the topic, or with the subtopic. A topic row counts each conversation once, so its subtopic rows can add up to more."
+          }
+        },
+        "required": [
+          "agentId",
+          "date",
+          "topicId",
+          "topic",
+          "subtopicId",
+          "subtopic",
+          "conversations"
+        ]
+      },
+      "ListWidgetAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WidgetAnalyticsRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "WidgetAnalyticsRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day (`YYYY-MM-DD`)"
+          },
+          "widgetId": {
+            "type": "string",
+            "description": "Widget ID"
+          },
+          "trackingId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Tracked element inside the Widget, or null on the row for the Widget itself"
+          },
+          "appearances": {
+            "type": "integer",
+            "description": "Times the Widget appeared in a conversation. Set on the Widget row only."
+          },
+          "impressions": {
+            "type": "integer",
+            "description": "Times the tracked element was seen"
+          },
+          "interactions": {
+            "type": "integer",
+            "description": "Times the tracked element was clicked or used"
+          }
+        },
+        "required": [
+          "agentId",
+          "date",
+          "widgetId",
+          "trackingId",
+          "appearances",
+          "impressions",
+          "interactions"
+        ]
+      },
+      "ListCreditAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreditAnalyticsRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "CreditAnalyticsRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day (`YYYY-MM-DD`)"
+          },
+          "credits": {
+            "type": "number",
+            "description": "Message credits the agent used on the UTC day"
+          }
+        },
+        "required": [
+          "agentId",
+          "date",
+          "credits"
+        ]
+      },
+      "ListHelpdeskAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelpdeskAnalyticsRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "HelpdeskAnalyticsRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "date": {
+            "type": "string",
+            "description": "Day (`YYYY-MM-DD`)"
+          },
+          "ticketsCreated": {
+            "type": "integer",
+            "description": "Tickets created on the day"
+          },
+          "ticketsSolved": {
+            "type": "integer",
+            "description": "Tickets solved on the day"
+          },
+          "ticketsUnsolved": {
+            "type": "integer",
+            "description": "Tickets still open at the end of the day"
+          },
+          "agentRepliesSent": {
+            "type": "integer",
+            "description": "Replies sent by human agents on the day"
+          },
+          "medianFirstResponseSeconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median time to the first human reply for tickets created on the day, or null when none got one. A ticket counts on the day it was created, even when the reply came later. Medians do not add up across days."
+          },
+          "medianResponseSeconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median time customers waited for a human reply, or null. Each wait counts on the day the customer started waiting, not the day of the reply."
+          },
+          "medianTimeToCloseSeconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median time from creation to the first resolve, close or cancel for tickets created on the day, or null. A ticket counts on the day it was created, even when it closed later."
+          },
+          "surveysSent": {
+            "type": "integer",
+            "description": "Satisfaction surveys sent on the day"
+          },
+          "surveysAnswered": {
+            "type": "integer",
+            "description": "Surveys answered"
+          },
+          "surveysPositive": {
+            "type": "integer",
+            "description": "Answered surveys with a positive rating. CSAT is `surveysPositive / surveysAnswered`."
+          },
+          "ratings": {
+            "$ref": "#/components/schemas/HelpdeskRatingCounts"
+          },
+          "ticketsClosed": {
+            "type": "integer",
+            "description": "Tickets resolved or closed for the first time on the day, and not reopened by the customer since. First contact resolution rate is `firstContactResolved / ticketsClosed`."
+          },
+          "firstContactResolved": {
+            "type": "integer",
+            "description": "Of `ticketsClosed`, tickets that only one human agent replied to"
+          },
+          "firstReplyResolved": {
+            "type": "integer",
+            "description": "Of `ticketsClosed`, tickets resolved after a single human reply"
+          }
+        },
+        "required": [
+          "agentId",
+          "date",
+          "ticketsCreated",
+          "ticketsSolved",
+          "ticketsUnsolved",
+          "agentRepliesSent",
+          "medianFirstResponseSeconds",
+          "medianResponseSeconds",
+          "medianTimeToCloseSeconds",
+          "surveysSent",
+          "surveysAnswered",
+          "surveysPositive",
+          "ratings",
+          "ticketsClosed",
+          "firstContactResolved",
+          "firstReplyResolved"
+        ]
+      },
+      "HelpdeskRatingCounts": {
+        "type": "object",
+        "properties": {
+          "binary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "stars": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          },
+          "smileys": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "binary",
+          "stars",
+          "smileys"
+        ],
+        "description": "Answered surveys per rating, by survey scale: `stars[\"5\"]` is the number of five-star answers"
+      },
+      "ListHelpdeskOperatorAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelpdeskOperatorAnalyticsRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "HelpdeskOperatorAnalyticsRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day of the range"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day of the range"
+          },
+          "operatorId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "User ID of the assigned operator, or null for tickets with no assignee"
+          },
+          "operatorName": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Operator name"
+          },
+          "ticketsSolved": {
+            "type": "integer",
+            "description": "Tickets assigned to the operator that were solved in the range"
+          },
+          "ticketsReplied": {
+            "type": "integer",
+            "description": "Tickets assigned to the operator that got a reply in the range"
+          },
+          "repliesSent": {
+            "type": "integer",
+            "description": "Replies sent on tickets assigned to the operator"
+          },
+          "surveysAnswered": {
+            "type": "integer",
+            "description": "Answered surveys on tickets assigned to the operator"
+          },
+          "ratings": {
+            "$ref": "#/components/schemas/HelpdeskRatingCounts"
+          },
+          "medianFirstResponseSeconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median time to the first reply on tickets assigned to the operator, or null"
+          },
+          "medianResponseSeconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median time customers waited for each reply on tickets assigned to the operator, or null"
+          },
+          "medianTimeToCloseSeconds": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Median time from creation to close on tickets assigned to the operator, or null"
+          }
+        },
+        "required": [
+          "agentId",
+          "startDate",
+          "endDate",
+          "operatorId",
+          "operatorName",
+          "ticketsSolved",
+          "ticketsReplied",
+          "repliesSent",
+          "surveysAnswered",
+          "ratings",
+          "medianFirstResponseSeconds",
+          "medianResponseSeconds",
+          "medianTimeToCloseSeconds"
+        ]
+      },
+      "ListHelpdeskChannelAnalyticsResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HelpdeskChannelAnalyticsRow"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/AnalyticsPagination"
+          }
+        },
+        "required": [
+          "data",
+          "pagination"
+        ]
+      },
+      "HelpdeskChannelAnalyticsRow": {
+        "type": "object",
+        "properties": {
+          "agentId": {
+            "type": "string",
+            "description": "Agent the row belongs to"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "First day of the range"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "Last day of the range"
+          },
+          "channel": {
+            "type": "string",
+            "description": "Channel the tickets came in on"
+          },
+          "tickets": {
+            "type": "integer",
+            "description": "Tickets created in the range"
+          }
+        },
+        "required": [
+          "agentId",
+          "startDate",
+          "endDate",
+          "channel",
+          "tickets"
         ]
       }
     },
@@ -18244,11 +18922,11 @@
           {
             "schema": {
               "type": "string",
-              "description": "Comma-separated status categories (is-any-of). Categories: new, on_you, on_customer, on_hold, closed, cancelled.",
+              "description": "Comma-separated status categories (is-any-of). Categories: new, on_you, on_customer, on_hold, resolved, closed, cancelled.",
               "example": "new,on_you"
             },
             "required": false,
-            "description": "Comma-separated status categories (is-any-of). Categories: new, on_you, on_customer, on_hold, closed, cancelled.",
+            "description": "Comma-separated status categories (is-any-of). Categories: new, on_you, on_customer, on_hold, resolved, closed, cancelled.",
             "name": "status",
             "in": "query"
           },
@@ -19897,6 +20575,2355 @@
                   "error": {
                     "code": "SERVICE_UNDER_MAINTENANCE",
                     "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/conversations": {
+      "get": {
+        "operationId": "listConversationAnalytics",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List conversation analytics",
+        "description": "Returns one row per agent and day with the Chats and Sentiment numbers from the dashboard. Sentiment needs a plan with advanced analytics, like the dashboard. Omit `agentId` for the whole workspace. Rows come agent by agent, then by day; follow `pagination.cursor` until `hasMore` is false. Covers the last 12 months. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "UTC",
+              "description": "IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`.",
+              "example": "UTC"
+            },
+            "required": false,
+            "description": "IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`.",
+            "name": "timeZone",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Conversation analytics rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListConversationAnalyticsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  },
+                  "VALIDATION_SEARCH_WINDOW_EXCEEDED": {
+                    "summary": "Conversation search covers conversations created since the first day of the month twelve months ago (UTC). `startDate`, `endDate` and `updatedBefore` must fall inside that window; use the export endpoint for older conversations.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_SEARCH_WINDOW_EXCEEDED",
+                        "message": "The requested dates are before the searchable window"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
+                  },
+                  "CONVERSATION_SEARCH_BUSY": {
+                    "summary": "The search index timed out or is overloaded. This is transient; retry after a short delay.",
+                    "value": {
+                      "error": {
+                        "code": "CONVERSATION_SEARCH_BUSY",
+                        "message": "Conversation search is temporarily unavailable, please retry"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/conversation-breakdowns": {
+      "get": {
+        "operationId": "listConversationBreakdowns",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List conversation breakdowns",
+        "description": "Returns conversations per agent, day and channel, country or Action, as in the dashboard Chats cards. Pages work like `listConversationAnalytics`. Covers the last 12 months. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "UTC",
+              "description": "IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`.",
+              "example": "UTC"
+            },
+            "required": false,
+            "description": "IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`.",
+            "name": "timeZone",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Conversation breakdown rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListConversationBreakdownsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  },
+                  "VALIDATION_SEARCH_WINDOW_EXCEEDED": {
+                    "summary": "Conversation search covers conversations created since the first day of the month twelve months ago (UTC). `startDate`, `endDate` and `updatedBefore` must fall inside that window; use the export endpoint for older conversations.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_SEARCH_WINDOW_EXCEEDED",
+                        "message": "The requested dates are before the searchable window"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
+                  },
+                  "CONVERSATION_SEARCH_BUSY": {
+                    "summary": "The search index timed out or is overloaded. This is transient; retry after a short delay.",
+                    "value": {
+                      "error": {
+                        "code": "CONVERSATION_SEARCH_BUSY",
+                        "message": "Conversation search is temporarily unavailable, please retry"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/active-users": {
+      "get": {
+        "operationId": "listActiveUserAnalytics",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List active user analytics",
+        "description": "Returns daily and weekly active users per agent and UTC day, as in the dashboard Active users card. Anonymous visitors count by device. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Active user rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListActiveUserAnalyticsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/topics": {
+      "get": {
+        "operationId": "listTopicAnalytics",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List topic analytics",
+        "description": "Returns conversations per agent, UTC day and active topic, with one row for each topic and one for each of its subtopics, as in the dashboard Topics page. Topics are labeled overnight, so the latest day can be missing. Requires a plan with advanced analytics. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Topic rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListTopicAnalyticsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  },
+                  "PLAN_FEATURE_NOT_AVAILABLE": {
+                    "summary": "The requested feature requires a higher-tier subscription plan.",
+                    "value": {
+                      "error": {
+                        "code": "PLAN_FEATURE_NOT_AVAILABLE",
+                        "message": "This feature is not available on your current plan. Please upgrade to use it."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/widgets": {
+      "get": {
+        "operationId": "listWidgetAnalytics",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List Widget analytics",
+        "description": "Returns Widget appearances, impressions and interactions per agent, day, Widget and tracked element, as in the dashboard Widgets page. Requires a plan with advanced analytics. Pages work like `listConversationAnalytics`. Covers the last 12 months. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "default": "UTC",
+              "description": "IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`.",
+              "example": "UTC"
+            },
+            "required": false,
+            "description": "IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`.",
+            "name": "timeZone",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Widget rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListWidgetAnalyticsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  },
+                  "VALIDATION_SEARCH_WINDOW_EXCEEDED": {
+                    "summary": "Conversation search covers conversations created since the first day of the month twelve months ago (UTC). `startDate`, `endDate` and `updatedBefore` must fall inside that window; use the export endpoint for older conversations.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_SEARCH_WINDOW_EXCEEDED",
+                        "message": "The requested dates are before the searchable window"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  },
+                  "PLAN_FEATURE_NOT_AVAILABLE": {
+                    "summary": "The requested feature requires a higher-tier subscription plan.",
+                    "value": {
+                      "error": {
+                        "code": "PLAN_FEATURE_NOT_AVAILABLE",
+                        "message": "This feature is not available on your current plan. Please upgrade to use it."
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
+                  },
+                  "CONVERSATION_SEARCH_BUSY": {
+                    "summary": "The search index timed out or is overloaded. This is transient; retry after a short delay.",
+                    "value": {
+                      "error": {
+                        "code": "CONVERSATION_SEARCH_BUSY",
+                        "message": "Conversation search is temporarily unavailable, please retry"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/credits": {
+      "get": {
+        "operationId": "listCreditAnalytics",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List credit analytics",
+        "description": "Returns message credits used per agent and UTC day, as on the Usage page. Days with no usage have no row. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Credit rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCreditAnalyticsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/helpdesk": {
+      "get": {
+        "operationId": "listHelpdeskAnalytics",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List Helpdesk analytics",
+        "description": "Returns the Helpdesk Overview numbers per agent and UTC day: tickets, replies, response times, satisfaction and first contact resolution. Agents without Helpdesk are skipped, unless named in `agentId`, which returns `HELPDESK_NOT_ENABLED`. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Helpdesk rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListHelpdeskAnalyticsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  },
+                  "HELPDESK_NOT_ENABLED": {
+                    "summary": "The agent exists but Helpdesk is not activated for it. Enable Helpdesk before calling its endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "HELPDESK_NOT_ENABLED",
+                        "message": "Helpdesk is not enabled for this agent"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include the Helpdesk. Upgrade to the Basic plan or higher to use its endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN",
+                        "message": "A Basic plan or higher is required to use the Helpdesk"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/helpdesk/operators": {
+      "get": {
+        "operationId": "listHelpdeskOperatorAnalytics",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List Helpdesk operator analytics",
+        "description": "Returns one row per agent and operator for the whole range, as in the Helpdesk agent performance table. Counts follow each ticket's current assignee. Days are UTC. Agents without Helpdesk are skipped, unless named in `agentId`, which returns `HELPDESK_NOT_ENABLED`. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Helpdesk operator rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListHelpdeskOperatorAnalyticsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  },
+                  "HELPDESK_NOT_ENABLED": {
+                    "summary": "The agent exists but Helpdesk is not activated for it. Enable Helpdesk before calling its endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "HELPDESK_NOT_ENABLED",
+                        "message": "Helpdesk is not enabled for this agent"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include the Helpdesk. Upgrade to the Basic plan or higher to use its endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN",
+                        "message": "A Basic plan or higher is required to use the Helpdesk"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/analytics/helpdesk/channels": {
+      "get": {
+        "operationId": "listHelpdeskChannelAnalytics",
+        "tags": [
+          "Analytics"
+        ],
+        "summary": "List Helpdesk channel analytics",
+        "description": "Returns tickets created per agent and channel for the whole range, as in the Helpdesk By channel card. Days are UTC. Agents without Helpdesk are skipped, unless named in `agentId`, which returns `HELPDESK_NOT_ENABLED`. All analytics operations share a limit of 30 calls per 10 seconds per account.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string",
+              "description": "Opaque cursor from a previous response to fetch the next page",
+              "example": "eyJ0IjoiMjAyNC0wMS0xNVQxMDozMDowMC4wMDBaIiwiaWQiOiJhYmMxMjMifQ=="
+            },
+            "required": false,
+            "description": "Opaque cursor from a previous response to fetch the next page",
+            "name": "cursor",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 100,
+              "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+              "example": 100
+            },
+            "required": false,
+            "description": "Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true.",
+            "name": "limit",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "First day to return (`YYYY-MM-DD`).",
+              "example": "2026-11-01"
+            },
+            "required": true,
+            "description": "First day to return (`YYYY-MM-DD`).",
+            "name": "startDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+              "example": "2026-11-30"
+            },
+            "required": true,
+            "description": "Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both.",
+            "name": "endDate",
+            "in": "query"
+          },
+          {
+            "schema": {
+              "type": "string",
+              "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+              "example": "agent_1,agent_2"
+            },
+            "required": false,
+            "description": "Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another.",
+            "name": "agentId",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Helpdesk channel rows",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListHelpdeskChannelAnalyticsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "VALIDATION_INVALID_BODY": {
+                    "summary": "The request body failed schema validation. Inspect the `details` object in the error response for field-level errors.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_BODY",
+                        "message": "Invalid request"
+                      }
+                    }
+                  },
+                  "VALIDATION_INVALID_CURSOR": {
+                    "summary": "The `cursor` could not be decoded. Pass the exact `pagination.cursor` value from a previous response, without modification.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_INVALID_CURSOR",
+                        "message": "Invalid pagination cursor"
+                      }
+                    }
+                  },
+                  "VALIDATION_CURSOR_QUERY_MISMATCH": {
+                    "summary": "The cursor was issued for a different `query` or filter set. Keep every search parameter except `cursor` and `limit` constant across a cursor walk, or drop the cursor to restart from the first page.",
+                    "value": {
+                      "error": {
+                        "code": "VALIDATION_CURSOR_QUERY_MISMATCH",
+                        "message": "Cursor does not match the requested search"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AUTH_MISSING_API_KEY",
+                    "message": "Authentication required"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "AUTH_INSUFFICIENT_PERMISSIONS": {
+                    "summary": "The API key does not have the required permissions for this operation. Ensure the key's account has the appropriate plan and role.",
+                    "value": {
+                      "error": {
+                        "code": "AUTH_INSUFFICIENT_PERMISSIONS",
+                        "message": "You don't have permission to perform this action"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  },
+                  "HELPDESK_NOT_ENABLED": {
+                    "summary": "The agent exists but Helpdesk is not activated for it. Enable Helpdesk before calling its endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "HELPDESK_NOT_ENABLED",
+                        "message": "Helpdesk is not enabled for this agent"
+                      }
+                    }
+                  },
+                  "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include the Helpdesk. Upgrade to the Basic plan or higher to use its endpoints.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_HELPDESK_RESTRICTED_PLAN",
+                        "message": "A Basic plan or higher is required to use the Helpdesk"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No agent matches the provided `agentId`, or it does not belong to the authenticated account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "AGENT_NOT_FOUND",
+                    "message": "Agent not found"
+                  }
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                    "message": "Too many requests, please try again later"
+                  }
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "example": {
+                  "error": {
+                    "code": "INTERNAL_SERVER_ERROR",
+                    "message": "Something went wrong, please try again"
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                },
+                "examples": {
+                  "SERVICE_UNDER_MAINTENANCE": {
+                    "summary": "Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied.",
+                    "value": {
+                      "error": {
+                        "code": "SERVICE_UNDER_MAINTENANCE",
+                        "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                      }
+                    }
                   }
                 }
               }

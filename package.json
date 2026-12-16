@@ -55,6 +55,9 @@
             "agents": {
                 "description": "Create, inspect, update, train, and delete agents"
             },
+            "analytics": {
+                "description": "Workspace analytics: chats, users, topics, widgets, credits, and Helpdesk"
+            },
             "audit-logs": {
                 "description": "List the account's audit log events (Enterprise plan)"
             },
