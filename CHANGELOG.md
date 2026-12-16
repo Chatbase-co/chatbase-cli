@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.19.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.18.2...v0.19.0) (2026-12-16)
+
+
+### Features
+
+* **analytics:** add analytics commands for the nine /analytics endpoints ([91d10a5](https://github.com/Chatbase-co/chatbase-cli/commit/91d10a5a052b80d15257496a433e7c7a006de5ca))
+* **analytics:** add analytics commands for the nine /analytics endpoints ([d1dfaa1](https://github.com/Chatbase-co/chatbase-cli/commit/d1dfaa16c821e3a326f15072a1eda2346e7f3d57))
+
+
+### Bug Fixes
+
+* **tickets:** list resolved status in help and regenerate README ([9e0f927](https://github.com/Chatbase-co/chatbase-cli/commit/9e0f9277b045e0fe81d1add7bf69548f6182e24e))
+
 ## [0.18.2](https://github.com/Chatbase-co/chatbase-cli/compare/v0.18.1...v0.18.2) (2026-12-16)
 
 
