@@ -901,6 +901,186 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/analytics/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List conversation analytics
+         * @description Returns one row per agent and day with the Chats and Sentiment numbers from the dashboard. Sentiment needs a plan with advanced analytics, like the dashboard. Omit `agentId` for the whole workspace. Rows come agent by agent, then by day; follow `pagination.cursor` until `hasMore` is false. Covers the last 12 months. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listConversationAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/conversation-breakdowns": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List conversation breakdowns
+         * @description Returns conversations per agent, day and channel, country or Action, as in the dashboard Chats cards. Pages work like `listConversationAnalytics`. Covers the last 12 months. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listConversationBreakdowns"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/active-users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List active user analytics
+         * @description Returns daily and weekly active users per agent and UTC day, as in the dashboard Active users card. Anonymous visitors count by device. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listActiveUserAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/topics": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List topic analytics
+         * @description Returns conversations per agent, UTC day and active topic, with one row for each topic and one for each of its subtopics, as in the dashboard Topics page. Topics are labeled overnight, so the latest day can be missing. Requires a plan with advanced analytics. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listTopicAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/widgets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Widget analytics
+         * @description Returns Widget appearances, impressions and interactions per agent, day, Widget and tracked element, as in the dashboard Widgets page. Requires a plan with advanced analytics. Pages work like `listConversationAnalytics`. Covers the last 12 months. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listWidgetAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/credits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List credit analytics
+         * @description Returns message credits used per agent and UTC day, as on the Usage page. Days with no usage have no row. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listCreditAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/helpdesk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Helpdesk analytics
+         * @description Returns the Helpdesk Overview numbers per agent and UTC day: tickets, replies, response times, satisfaction and first contact resolution. Agents without Helpdesk are skipped, unless named in `agentId`, which returns `HELPDESK_NOT_ENABLED`. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listHelpdeskAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/helpdesk/operators": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Helpdesk operator analytics
+         * @description Returns one row per agent and operator for the whole range, as in the Helpdesk agent performance table. Counts follow each ticket's current assignee. Days are UTC. Agents without Helpdesk are skipped, unless named in `agentId`, which returns `HELPDESK_NOT_ENABLED`. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listHelpdeskOperatorAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/analytics/helpdesk/channels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Helpdesk channel analytics
+         * @description Returns tickets created per agent and channel for the whole range, as in the Helpdesk By channel card. Days are UTC. Agents without Helpdesk are skipped, unless named in `agentId`, which returns `HELPDESK_NOT_ENABLED`. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         */
+        get: operations["listHelpdeskChannelAnalytics"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v2/agents/{agentId}/sources": {
         parameters: {
             query?: never;
@@ -2018,7 +2198,7 @@ export interface components {
             /** @description Help desk tickets created in this bucket, by their current status category. Statuses with no tickets are omitted. `null` when help desk is off for the agent or the key cannot read tickets. */
             ticketsByStatus: (components["schemas"]["AnalyticsCount"] & {
                 /** @enum {string} */
-                value?: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled";
+                value?: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             })[] | null;
             /** @description Procedure run statuses (`completed`, `stalled`, `turn_limit`, …) in conversations last active in this bucket. Each count is the number of conversation–procedure pairs that reached that status. */
             procedures: components["schemas"]["AnalyticsCount"][];
@@ -2240,7 +2420,7 @@ export interface components {
              * @description Conversation source
              * @enum {string|null}
              */
-            source: "API" | "WhatsApp" | "Messenger" | "Instagram" | "Slack" | "Microsoft Teams" | "Salesforce" | "Zendesk" | "Zendesk Messaging" | "Chatbase site" | "Playground" | "Action preview" | "Qna preview" | "Widget or Iframe" | "Center stage" | "Search" | "Iframe" | "Email" | "Agent page" | "Phone" | "SMS" | "Android SDK" | "iOS SDK" | "Zapier import" | "Unspecified" | null;
+            source: "API" | "WhatsApp" | "Messenger" | "Instagram" | "TikTok" | "Slack" | "Microsoft Teams" | "Salesforce" | "Zendesk" | "Zendesk Messaging" | "Chatbase site" | "Playground" | "Action preview" | "Qna preview" | "Widget or Iframe" | "Center stage" | "Search" | "Iframe" | "Email" | "Agent page" | "Phone" | "SMS" | "Android SDK" | "iOS SDK" | "Zapier import" | "Unspecified" | null;
             /**
              * @description URL of the page the chat widget was embedded on when the conversation started, without its query string, e.g. `https://www.example.com/pricing`. Only the origin is included when the browser did not send the page path. Null when unknown or for non-widget conversations.
              * @example https://www.example.com/pricing
@@ -2328,7 +2508,7 @@ export interface components {
              * @description Conversation source
              * @enum {string|null}
              */
-            source: "API" | "WhatsApp" | "Messenger" | "Instagram" | "Slack" | "Microsoft Teams" | "Salesforce" | "Zendesk" | "Zendesk Messaging" | "Chatbase site" | "Playground" | "Action preview" | "Qna preview" | "Widget or Iframe" | "Center stage" | "Search" | "Iframe" | "Email" | "Agent page" | "Phone" | "SMS" | "Android SDK" | "iOS SDK" | "Zapier import" | "Unspecified" | null;
+            source: "API" | "WhatsApp" | "Messenger" | "Instagram" | "TikTok" | "Slack" | "Microsoft Teams" | "Salesforce" | "Zendesk" | "Zendesk Messaging" | "Chatbase site" | "Playground" | "Action preview" | "Qna preview" | "Widget or Iframe" | "Center stage" | "Search" | "Iframe" | "Email" | "Agent page" | "Phone" | "SMS" | "Android SDK" | "iOS SDK" | "Zapier import" | "Unspecified" | null;
             /**
              * @description URL of the page the chat widget was embedded on when the conversation started, without its query string, e.g. `https://www.example.com/pricing`. Only the origin is included when the browser did not send the page path. Null when unknown or for non-widget conversations.
              * @example https://www.example.com/pricing
@@ -3097,7 +3277,7 @@ export interface components {
              * @description Status category. Controls the status color and ordering.
              * @enum {string}
              */
-            category: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled";
+            category: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             /**
              * @description Customer-facing status label
              * @example In progress
@@ -3270,7 +3450,7 @@ export interface components {
              * @example on_customer
              * @enum {string}
              */
-            statusCategory: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled";
+            statusCategory: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             /** @description ID of the ticket status. Resolve label/color via /ticket-statuses. */
             statusId: string;
             /** @description ID of the assigned agent user, or null when unassigned */
@@ -3355,7 +3535,7 @@ export interface components {
              * @example new
              * @enum {string}
              */
-            statusCategory?: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled";
+            statusCategory?: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             /**
              * Format: uuid
              * @description Platform user id of the agent to assign. Provide at most one of assigneeId / assigneeEmail. Pass `null` to explicitly create the ticket unassigned (suppresses auto-assignment); omit to let auto-assignment apply.
@@ -3409,7 +3589,7 @@ export interface components {
              * @example on_customer
              * @enum {string}
              */
-            statusCategory: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled";
+            statusCategory: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             /** @description ID of the ticket status. Resolve label/color via /ticket-statuses. */
             statusId: string;
             /** @description ID of the assigned agent user, or null when unassigned */
@@ -3483,7 +3663,7 @@ export interface components {
              * @example on_customer
              * @enum {string}
              */
-            statusCategory: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled";
+            statusCategory: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             /** @description ID of the ticket status. Resolve label/color via /ticket-statuses. */
             statusId: string;
             /** @description ID of the assigned agent user, or null when unassigned */
@@ -3757,7 +3937,7 @@ export interface components {
              * @example on_customer
              * @enum {string}
              */
-            statusCategory?: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled";
+            statusCategory?: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             /**
              * Format: uuid
              * @description Platform user id of the agent to assign. Provide at most one of assigneeId / assigneeEmail. Pass null to unassign the ticket. Omit to leave the assignee unchanged.
@@ -3811,6 +3991,219 @@ export interface components {
                 [key: string]: unknown;
             } | null;
             createdAt: string;
+        };
+        ListConversationAnalyticsResponse: {
+            data: components["schemas"]["ConversationAnalyticsRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        ConversationAnalyticsRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description Day (`YYYY-MM-DD`) */
+            date: string;
+            /** @description Conversations active on the day */
+            conversations: number;
+            /** @description Messages in those conversations */
+            messages: number;
+            /** @description Conversations where an escalation Action ran. Resolution rate is `(conversations - escalated) / conversations`. */
+            escalated: number;
+            /** @description Conversations with positive sentiment, or null when the plan does not include advanced analytics */
+            positive: number | null;
+            /** @description Conversations with negative sentiment, or null when the plan does not include advanced analytics */
+            negative: number | null;
+            /** @description Conversations with neutral sentiment, or null when the plan does not include advanced analytics */
+            neutral: number | null;
+            /** @description Thumbs up given */
+            thumbsUp: number;
+            /** @description Thumbs down given */
+            thumbsDown: number;
+        };
+        AnalyticsPagination: {
+            /** @description Cursor for the next page, or null once every agent and day has been returned */
+            cursor: string | null;
+            /** @description Whether more pages remain. A page can be empty while this is true. */
+            hasMore: boolean;
+        };
+        ListConversationBreakdownsResponse: {
+            data: components["schemas"]["ConversationBreakdownRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        ConversationBreakdownRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description Day (`YYYY-MM-DD`) */
+            date: string;
+            /**
+             * @description What `value` is: the channel the conversation came from (`source`), the visitor country (`country`) or an Action that ran (`tool`)
+             * @enum {string}
+             */
+            dimension: "source" | "country" | "tool";
+            /** @description Channel name, country code or Action name */
+            value: string;
+            /** @description Conversations active on the day with this value. A conversation that ran two Actions counts once for each. */
+            conversations: number;
+        };
+        ListActiveUserAnalyticsResponse: {
+            data: components["schemas"]["ActiveUserAnalyticsRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        ActiveUserAnalyticsRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description Day (`YYYY-MM-DD`) */
+            date: string;
+            /** @description Users with a conversation on the day (UTC) */
+            dailyActiveUsers: number;
+            /** @description Users with a conversation in the 7 days ending on the day */
+            weeklyActiveUsers: number;
+        };
+        ListTopicAnalyticsResponse: {
+            data: components["schemas"]["TopicAnalyticsRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        TopicAnalyticsRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description Day (`YYYY-MM-DD`) */
+            date: string;
+            /** @description Topic ID */
+            topicId: string;
+            /** @description Topic name */
+            topic: string;
+            /** @description Subtopic ID, or null on the row for the whole topic */
+            subtopicId: string | null;
+            /** @description Subtopic name, or null on the row for the whole topic */
+            subtopic: string | null;
+            /** @description Conversations labeled with the topic, or with the subtopic. A topic row counts each conversation once, so its subtopic rows can add up to more. */
+            conversations: number;
+        };
+        ListWidgetAnalyticsResponse: {
+            data: components["schemas"]["WidgetAnalyticsRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        WidgetAnalyticsRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description Day (`YYYY-MM-DD`) */
+            date: string;
+            /** @description Widget ID */
+            widgetId: string;
+            /** @description Tracked element inside the Widget, or null on the row for the Widget itself */
+            trackingId: string | null;
+            /** @description Times the Widget appeared in a conversation. Set on the Widget row only. */
+            appearances: number;
+            /** @description Times the tracked element was seen */
+            impressions: number;
+            /** @description Times the tracked element was clicked or used */
+            interactions: number;
+        };
+        ListCreditAnalyticsResponse: {
+            data: components["schemas"]["CreditAnalyticsRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        CreditAnalyticsRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description Day (`YYYY-MM-DD`) */
+            date: string;
+            /** @description Message credits the agent used on the UTC day */
+            credits: number;
+        };
+        ListHelpdeskAnalyticsResponse: {
+            data: components["schemas"]["HelpdeskAnalyticsRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        HelpdeskAnalyticsRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description Day (`YYYY-MM-DD`) */
+            date: string;
+            /** @description Tickets created on the day */
+            ticketsCreated: number;
+            /** @description Tickets solved on the day */
+            ticketsSolved: number;
+            /** @description Tickets still open at the end of the day */
+            ticketsUnsolved: number;
+            /** @description Replies sent by human agents on the day */
+            agentRepliesSent: number;
+            /** @description Median time to the first human reply for tickets created on the day, or null when none got one. A ticket counts on the day it was created, even when the reply came later. Medians do not add up across days. */
+            medianFirstResponseSeconds: number | null;
+            /** @description Median time customers waited for a human reply, or null. Each wait counts on the day the customer started waiting, not the day of the reply. */
+            medianResponseSeconds: number | null;
+            /** @description Median time from creation to the first resolve, close or cancel for tickets created on the day, or null. A ticket counts on the day it was created, even when it closed later. */
+            medianTimeToCloseSeconds: number | null;
+            /** @description Satisfaction surveys sent on the day */
+            surveysSent: number;
+            /** @description Surveys answered */
+            surveysAnswered: number;
+            /** @description Answered surveys with a positive rating. CSAT is `surveysPositive / surveysAnswered`. */
+            surveysPositive: number;
+            ratings: components["schemas"]["HelpdeskRatingCounts"];
+            /** @description Tickets resolved or closed for the first time on the day, and not reopened by the customer since. First contact resolution rate is `firstContactResolved / ticketsClosed`. */
+            ticketsClosed: number;
+            /** @description Of `ticketsClosed`, tickets that only one human agent replied to */
+            firstContactResolved: number;
+            /** @description Of `ticketsClosed`, tickets resolved after a single human reply */
+            firstReplyResolved: number;
+        };
+        /** @description Answered surveys per rating, by survey scale: `stars["5"]` is the number of five-star answers */
+        HelpdeskRatingCounts: {
+            binary: {
+                [key: string]: number;
+            };
+            stars: {
+                [key: string]: number;
+            };
+            smileys: {
+                [key: string]: number;
+            };
+        };
+        ListHelpdeskOperatorAnalyticsResponse: {
+            data: components["schemas"]["HelpdeskOperatorAnalyticsRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        HelpdeskOperatorAnalyticsRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description First day of the range */
+            startDate: string;
+            /** @description Last day of the range */
+            endDate: string;
+            /** @description User ID of the assigned operator, or null for tickets with no assignee */
+            operatorId: string | null;
+            /** @description Operator name */
+            operatorName: string | null;
+            /** @description Tickets assigned to the operator that were solved in the range */
+            ticketsSolved: number;
+            /** @description Tickets assigned to the operator that got a reply in the range */
+            ticketsReplied: number;
+            /** @description Replies sent on tickets assigned to the operator */
+            repliesSent: number;
+            /** @description Answered surveys on tickets assigned to the operator */
+            surveysAnswered: number;
+            ratings: components["schemas"]["HelpdeskRatingCounts"];
+            /** @description Median time to the first reply on tickets assigned to the operator, or null */
+            medianFirstResponseSeconds: number | null;
+            /** @description Median time customers waited for each reply on tickets assigned to the operator, or null */
+            medianResponseSeconds: number | null;
+            /** @description Median time from creation to close on tickets assigned to the operator, or null */
+            medianTimeToCloseSeconds: number | null;
+        };
+        ListHelpdeskChannelAnalyticsResponse: {
+            data: components["schemas"]["HelpdeskChannelAnalyticsRow"][];
+            pagination: components["schemas"]["AnalyticsPagination"];
+        };
+        HelpdeskChannelAnalyticsRow: {
+            /** @description Agent the row belongs to */
+            agentId: string;
+            /** @description First day of the range */
+            startDate: string;
+            /** @description Last day of the range */
+            endDate: string;
+            /** @description Channel the tickets came in on */
+            channel: string;
+            /** @description Tickets created in the range */
+            tickets: number;
         };
     };
     responses: never;
@@ -10590,7 +10983,7 @@ export interface operations {
                 cursor?: string;
                 /** @description Number of items per page (1 to 100, default 20) */
                 limit?: number;
-                /** @description Comma-separated status categories (is-any-of). Categories: new, on_you, on_customer, on_hold, closed, cancelled. */
+                /** @description Comma-separated status categories (is-any-of). Categories: new, on_you, on_customer, on_hold, resolved, closed, cancelled. */
                 status?: string;
                 /** @description Comma-separated channels (is-any-of). */
                 channel?: string;
@@ -11727,6 +12120,1146 @@ export interface operations {
                      *       }
                      *     }
                      */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listConversationAnalytics: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+                /** @description IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`. */
+                timeZone?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Conversation analytics rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListConversationAnalyticsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listConversationBreakdowns: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+                /** @description IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`. */
+                timeZone?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Conversation breakdown rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListConversationBreakdownsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listActiveUserAnalytics: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Active user rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListActiveUserAnalyticsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listTopicAnalytics: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Topic rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListTopicAnalyticsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listWidgetAnalytics: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+                /** @description IANA time zone that decides where each day starts and ends, e.g. `America/New_York`. Defaults to `UTC`. */
+                timeZone?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Widget rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListWidgetAnalyticsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listCreditAnalytics: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Credit rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListCreditAnalyticsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listHelpdeskAnalytics: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Helpdesk rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListHelpdeskAnalyticsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listHelpdeskOperatorAnalytics: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Helpdesk operator rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListHelpdeskOperatorAnalyticsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listHelpdeskChannelAnalytics: {
+        parameters: {
+            query: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of rows per page (1 to 100, default 100). Each page covers one agent and a window of days, so a page can hold fewer rows, or none, while `hasMore` is true. */
+                limit?: number;
+                /** @description First day to return (`YYYY-MM-DD`). */
+                startDate: string;
+                /** @description Last day to return (`YYYY-MM-DD`), inclusive. Not after today, and at most 366 days from `startDate` counting both. */
+                endDate: string;
+                /** @description Comma-separated agent IDs to return. Omit it to return every agent in the workspace, one agent after another. */
+                agentId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Helpdesk channel rows */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListHelpdeskChannelAnalyticsResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Service unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };

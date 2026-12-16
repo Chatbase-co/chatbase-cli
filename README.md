@@ -100,6 +100,15 @@ Run `npm uninstall -g chatbase`, then remove `~/.config/chatbase`, `~/.local/sta
 * [`chatbase agents styles [AGENTID]`](#chatbase-agents-styles-agentid)
 * [`chatbase agents train [AGENTID]`](#chatbase-agents-train-agentid)
 * [`chatbase agents update [AGENTID]`](#chatbase-agents-update-agentid)
+* [`chatbase analytics active-users`](#chatbase-analytics-active-users)
+* [`chatbase analytics breakdowns`](#chatbase-analytics-breakdowns)
+* [`chatbase analytics conversations`](#chatbase-analytics-conversations)
+* [`chatbase analytics credits`](#chatbase-analytics-credits)
+* [`chatbase analytics helpdesk`](#chatbase-analytics-helpdesk)
+* [`chatbase analytics helpdesk-channels`](#chatbase-analytics-helpdesk-channels)
+* [`chatbase analytics helpdesk-operators`](#chatbase-analytics-helpdesk-operators)
+* [`chatbase analytics topics`](#chatbase-analytics-topics)
+* [`chatbase analytics widgets`](#chatbase-analytics-widgets)
 * [`chatbase api METHOD PATH`](#chatbase-api-method-path)
 * [`chatbase audit-logs list`](#chatbase-audit-logs-list)
 * [`chatbase auth login`](#chatbase-auth-login)
@@ -674,6 +683,387 @@ EXAMPLES
 ```
 
 _See code: [src/commands/agents/update.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/agents/update.ts)_
+
+## `chatbase analytics active-users`
+
+Daily and weekly active users per agent
+
+```
+USAGE
+  $ chatbase analytics active-users --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Daily and weekly active users per agent
+
+  Returns daily and weekly active users per agent and UTC day, as in the dashboard Active users card. Anonymous visitors
+  count by device. Analytics endpoints share a limit of 30 calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics active-users --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics active-users --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/active-users.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/active-users.ts)_
+
+## `chatbase analytics breakdowns`
+
+Conversations per agent, day, and channel, country, or Action
+
+```
+USAGE
+  $ chatbase analytics breakdowns --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all] [--time-zone <value>]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --time-zone=<value>   IANA time zone that decides where each day starts and ends, e.g. America/New_York (default
+                            UTC)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Conversations per agent, day, and channel, country, or Action
+
+  Returns conversations per agent, day and dimension (channel, country or Action), as in the dashboard Chats cards.
+  Covers the last 12 months. Analytics endpoints share a limit of 30 calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics breakdowns --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics breakdowns --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/breakdowns.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/breakdowns.ts)_
+
+## `chatbase analytics conversations`
+
+Daily chat counts per agent
+
+```
+USAGE
+  $ chatbase analytics conversations --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all] [--time-zone <value>]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --time-zone=<value>   IANA time zone that decides where each day starts and ends, e.g. America/New_York (default
+                            UTC)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Daily chat counts per agent
+
+  One row per agent and day with the Chats and Sentiment numbers from the dashboard. Sentiment columns need a plan with
+  advanced analytics and render empty without it. Covers the last 12 months. Analytics endpoints share a limit of 30
+  calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics conversations --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics conversations --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/conversations.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/conversations.ts)_
+
+## `chatbase analytics credits`
+
+Message credits used per agent and day
+
+```
+USAGE
+  $ chatbase analytics credits --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Message credits used per agent and day
+
+  Returns message credits used per agent and UTC day, as on the Usage page. Days with no usage have no row. Analytics
+  endpoints share a limit of 30 calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics credits --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics credits --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/credits.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/credits.ts)_
+
+## `chatbase analytics helpdesk`
+
+Helpdesk overview numbers per agent and day
+
+```
+USAGE
+  $ chatbase analytics helpdesk --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Helpdesk overview numbers per agent and day
+
+  Tickets, replies, response times (seconds), satisfaction and first contact resolution per agent and UTC day. Agents
+  without Helpdesk are skipped, unless named in --agent-id, which fails with HELPDESK_NOT_ENABLED. Use --json for
+  ratings and survey counts. Analytics endpoints share a limit of 30 calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics helpdesk --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics helpdesk --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/helpdesk.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/helpdesk.ts)_
+
+## `chatbase analytics helpdesk-channels`
+
+Helpdesk tickets created per agent and channel
+
+```
+USAGE
+  $ chatbase analytics helpdesk-channels --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Helpdesk tickets created per agent and channel
+
+  Tickets created per agent and channel for the whole range, as in the Helpdesk By channel card; days are UTC. Agents
+  without Helpdesk are skipped, unless named in --agent-id, which fails with HELPDESK_NOT_ENABLED. Analytics endpoints
+  share a limit of 30 calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics helpdesk-channels --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics helpdesk-channels --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/helpdesk-channels.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/helpdesk-channels.ts)_
+
+## `chatbase analytics helpdesk-operators`
+
+Helpdesk performance per agent and operator
+
+```
+USAGE
+  $ chatbase analytics helpdesk-operators --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Helpdesk performance per agent and operator
+
+  One row per agent and operator for the whole range, as in the Helpdesk agent performance table. Counts follow each
+  ticket's current assignee; days are UTC. Agents without Helpdesk are skipped, unless named in --agent-id, which fails
+  with HELPDESK_NOT_ENABLED. Analytics endpoints share a limit of 30 calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics helpdesk-operators --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics helpdesk-operators --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/helpdesk-operators.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/helpdesk-operators.ts)_
+
+## `chatbase analytics topics`
+
+Conversations per agent, day, topic, and subtopic
+
+```
+USAGE
+  $ chatbase analytics topics --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Conversations per agent, day, topic, and subtopic
+
+  One row per topic and one per subtopic, per agent and UTC day, as in the dashboard Topics page. Topics are labeled
+  overnight, so the latest day can be missing. Requires a plan with advanced analytics. Analytics endpoints share a
+  limit of 30 calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics topics --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics topics --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/topics.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/topics.ts)_
+
+## `chatbase analytics widgets`
+
+Widget appearances, impressions, and interactions
+
+```
+USAGE
+  $ chatbase analytics widgets --start-date <value> --end-date <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-id <value>] [--limit <value>] [--cursor <value>] [--all] [--time-zone <value>]
+
+FLAGS
+  -q, --quiet               Suppress non-essential output
+      --agent-id=<value>    Agent IDs to include (comma-separated); omit for every agent in the workspace
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page; repeat the same filters or the API rejects it
+      --end-date=<value>    (required) Last day to return (YYYY-MM-DD), inclusive; not after today and at most 366 days
+                            from --start-date counting both
+      --limit=<value>       Maximum rows per page (1–100, default 100); a page covers one agent and a window of days, so
+                            it can hold fewer rows, or none, while more remain
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  (required) First day to return (YYYY-MM-DD)
+      --time-zone=<value>   IANA time zone that decides where each day starts and ends, e.g. America/New_York (default
+                            UTC)
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Widget appearances, impressions, and interactions
+
+  Returns Widget appearances, impressions and interactions per agent, day, Widget and tracked element, as in the
+  dashboard Widgets page. Requires a plan with advanced analytics. Covers the last 12 months. Analytics endpoints share
+  a limit of 30 calls per 10 seconds per account.
+
+EXAMPLES
+  $ chatbase analytics widgets --start-date 2026-12-01 --end-date 2026-12-14
+
+  $ chatbase analytics widgets --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
+```
+
+_See code: [src/commands/analytics/widgets.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/widgets.ts)_
 
 ## `chatbase api METHOD PATH`
 
@@ -2318,7 +2708,8 @@ FLAGS
       --priority=<value>        Filter by priority (comma-separated): none, low, normal, high, urgent
       --sort-by=<option>        Sort field
                                 <options: createdAt|updatedAt|lastMessageAt>
-      --status=<value>          Filter by status (comma-separated): new, on_you, on_customer, on_hold, closed, cancelled
+      --status=<value>          Filter by status (comma-separated): new, on_you, on_customer, on_hold, closed,
+                                cancelled, resolved
       --team-id=<value>         Filter by team UUID, or "none" for no team
       --verbose                 Verbose diagnostics
 
