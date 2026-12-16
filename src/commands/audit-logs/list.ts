@@ -38,6 +38,7 @@ const ENTITY_TYPES = [
     'contact',
     'company',
     'hipaa_webhook',
+    'audit_log_webhook',
     'connected_app',
     'usage_alert',
     'scheduled_report',
