@@ -24,7 +24,7 @@ export default class TicketsList extends ListCommand {
         ...ListCommand.baseFlags,
         status: Flags.string({
             description:
-                'Filter by status (comma-separated): new, on_you, on_customer, on_hold, closed, cancelled'
+                'Filter by status (comma-separated): new, on_you, on_customer, on_hold, closed, cancelled, resolved'
         }),
         priority: Flags.string({
             description:

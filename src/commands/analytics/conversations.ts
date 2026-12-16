@@ -23,7 +23,7 @@ const n = (v: number | null | undefined) => (v == null ? '' : String(v))
 export default class AnalyticsConversations extends AnalyticsCommand {
     static override summary = 'Daily chat counts per agent'
     static override description =
-        'One row per agent and day with the Chats and Sentiment numbers from the dashboard. Sentiment columns need a plan with advanced analytics and render empty without it. Covers the last 12 months. Analytics endpoints share a limit of 30 calls per 10 seconds per account.' +
+        'One row per agent and day with the Chats and Sentiment numbers from the dashboard. Sentiment columns need a plan with advanced analytics and render empty without it. Covers the last 12 months.' +
         ' Analytics endpoints share a limit of 30 calls per 10 seconds per account.'
     static override examples = [
         '<%= config.bin %> analytics conversations --start-date 2026-12-01 --end-date 2026-12-14',

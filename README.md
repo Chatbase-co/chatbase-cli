@@ -723,7 +723,7 @@ EXAMPLES
   $ chatbase analytics active-users --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/active-users.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/active-users.ts)_
+_See code: [src/commands/analytics/active-users.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/active-users.ts)_
 
 ## `chatbase analytics breakdowns`
 
@@ -766,7 +766,7 @@ EXAMPLES
   $ chatbase analytics breakdowns --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/breakdowns.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/breakdowns.ts)_
+_See code: [src/commands/analytics/breakdowns.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/breakdowns.ts)_
 
 ## `chatbase analytics conversations`
 
@@ -802,7 +802,7 @@ DESCRIPTION
 
   One row per agent and day with the Chats and Sentiment numbers from the dashboard. Sentiment columns need a plan with
   advanced analytics and render empty without it. Covers the last 12 months. Analytics endpoints share a limit of 30
-  calls per 10 seconds per account. Analytics endpoints share a limit of 30 calls per 10 seconds per account.
+  calls per 10 seconds per account.
 
 EXAMPLES
   $ chatbase analytics conversations --start-date 2026-12-01 --end-date 2026-12-14
@@ -810,7 +810,7 @@ EXAMPLES
   $ chatbase analytics conversations --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/conversations.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/conversations.ts)_
+_See code: [src/commands/analytics/conversations.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/conversations.ts)_
 
 ## `chatbase analytics credits`
 
@@ -851,7 +851,7 @@ EXAMPLES
   $ chatbase analytics credits --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/credits.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/credits.ts)_
+_See code: [src/commands/analytics/credits.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/credits.ts)_
 
 ## `chatbase analytics helpdesk`
 
@@ -893,7 +893,7 @@ EXAMPLES
   $ chatbase analytics helpdesk --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/helpdesk.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/helpdesk.ts)_
+_See code: [src/commands/analytics/helpdesk.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/helpdesk.ts)_
 
 ## `chatbase analytics helpdesk-channels`
 
@@ -935,7 +935,7 @@ EXAMPLES
   $ chatbase analytics helpdesk-channels --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/helpdesk-channels.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/helpdesk-channels.ts)_
+_See code: [src/commands/analytics/helpdesk-channels.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/helpdesk-channels.ts)_
 
 ## `chatbase analytics helpdesk-operators`
 
@@ -977,7 +977,7 @@ EXAMPLES
   $ chatbase analytics helpdesk-operators --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/helpdesk-operators.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/helpdesk-operators.ts)_
+_See code: [src/commands/analytics/helpdesk-operators.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/helpdesk-operators.ts)_
 
 ## `chatbase analytics topics`
 
@@ -1019,7 +1019,7 @@ EXAMPLES
   $ chatbase analytics topics --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/topics.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/topics.ts)_
+_See code: [src/commands/analytics/topics.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/topics.ts)_
 
 ## `chatbase analytics widgets`
 
@@ -1063,7 +1063,7 @@ EXAMPLES
   $ chatbase analytics widgets --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json
 ```
 
-_See code: [src/commands/analytics/widgets.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.1/src/commands/analytics/widgets.ts)_
+_See code: [src/commands/analytics/widgets.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.18.2/src/commands/analytics/widgets.ts)_
 
 ## `chatbase api METHOD PATH`
 
@@ -2708,7 +2708,8 @@ FLAGS
       --priority=<value>        Filter by priority (comma-separated): none, low, normal, high, urgent
       --sort-by=<option>        Sort field
                                 <options: createdAt|updatedAt|lastMessageAt>
-      --status=<value>          Filter by status (comma-separated): new, on_you, on_customer, on_hold, closed, cancelled
+      --status=<value>          Filter by status (comma-separated): new, on_you, on_customer, on_hold, closed,
+                                cancelled, resolved
       --team-id=<value>         Filter by team UUID, or "none" for no team
       --verbose                 Verbose diagnostics
 
