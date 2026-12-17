@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.20.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.19.0...v0.20.0) (2026-12-17)
+
+
+### Features
+
+* **tickets:** add merge, ticket fields, tags and custom fields ([e6a6873](https://github.com/Chatbase-co/chatbase-cli/commit/e6a68731be91ceca83774be92b64c0b304f1625d))
+* **tickets:** add merge, ticket fields, tags and custom fields ([d4d6d6b](https://github.com/Chatbase-co/chatbase-cli/commit/d4d6d6b5b176a0dc9073c6db225ab4cf29f0fe97))
+* **tickets:** confirm merges, add customer filter, reject bad customFields ([adc8d59](https://github.com/Chatbase-co/chatbase-cli/commit/adc8d5944a2c23179e9254853051ff65e54946eb))
+
 ## [0.19.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.18.2...v0.19.0) (2026-12-16)
 
 
