@@ -729,6 +729,26 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/agents/{agentId}/helpdesk/ticket-fields": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List ticket fields
+         * @description Returns the agent's active custom ticket fields with their active options, oldest first. Use a field's `id` or `internalLabel` as a `customFields` key on createTicket and updateTicket, and an option's `id` or `internalLabel` as a select field's value. Ids keep working after a rename; names do not.
+         */
+        get: operations["listTicketFields"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/agents/{agentId}/helpdesk/teams": {
         parameters: {
             query?: never;
@@ -852,7 +872,7 @@ export interface paths {
         head?: never;
         /**
          * Update a ticket
-         * @description Partially updates a ticket's status, assignee, team, or priority. Only provided fields are changed. Fields are validated together but written independently, so a 500 can leave a partial update.
+         * @description Partially updates a ticket's status, assignee, team, priority, tags, or custom fields. Only provided fields are changed. Fields are validated together but written independently, so a 500 can leave a partial update.
          */
         patch: operations["updateTicket"];
         trace?: never;
@@ -875,6 +895,26 @@ export interface paths {
          * @description Posts an agent reply or internal note to a ticket on behalf of a team member. Reply delivery to the customer is asynchronous; a 201 confirms the reply was recorded, not delivered. Posting a reply may transition the ticket status, matching dashboard behavior. Notes are never delivered to the customer.
          */
         post: operations["createTicketMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/agents/{agentId}/helpdesk/tickets/{ticketNumber}/merge": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Merge a ticket into another
+         * @description Merges the ticket into `targetTicketNumber`, as an agent does from the dashboard: the ticket is closed and linked to the target, and both timelines record the merge. Cannot be undone. Returns the target ticket.
+         */
+        post: operations["mergeTicket"];
         delete?: never;
         options?: never;
         head?: never;
@@ -3298,6 +3338,35 @@ export interface components {
             /** @description Ordering position within the status category */
             position: number;
         };
+        TicketFieldList: components["schemas"]["TicketField"][];
+        TicketField: {
+            /** @description Field id: a `customFields` key, as is `internalLabel` */
+            id: string;
+            /**
+             * @description Agent-facing label shown in the dashboard
+             * @example Reason of contact
+             */
+            internalLabel: string;
+            /** @description Customer-facing label */
+            externalLabel: string;
+            /**
+             * @description Value type: `text`, `email` and `image` take a string, `date` a yyyy-mm-dd string, `number` a number, `boolean` true or false, `select` an option id or name.
+             * @enum {string}
+             */
+            type: "text" | "number" | "boolean" | "date" | "email" | "image" | "select";
+            /** @description Whether the field takes an array of values */
+            isList: boolean;
+            /** @description Options of a select field; empty for other types */
+            options: components["schemas"]["TicketFieldOption"][];
+        };
+        TicketFieldOption: {
+            /** @description Option id: a select field value, as is `internalLabel` */
+            id: string;
+            /** @description Agent-facing label shown in the dashboard */
+            internalLabel: string;
+            /** @description Customer-facing label */
+            externalLabel: string;
+        };
         TeamListResponse: components["schemas"]["TeamListItem"][];
         TeamListItem: {
             /** @description Team ID */
@@ -3338,7 +3407,7 @@ export interface components {
              * @example 2026-10-29T07:00:00.000Z
              */
             scheduledEnd: string | null;
-            /** @description Length of the scheduled part of the shift on this day, minus time off from Scheduling, in minutes */
+            /** @description Length of the scheduled part of the shift on this day, minus time off from Shifts & away time, in minutes */
             timeScheduledMinutes: number | null;
             /**
              * @description ISO 8601 start of the first session on this row, or null when there is none
@@ -3371,9 +3440,9 @@ export interface components {
             overtimeMinutes: number | null;
             /** @description Whether the shift started and the operator never logged in for it */
             unplannedTimeOff: boolean;
-            /** @description Whether time off from Scheduling covers a shift that would have fallen on this day. Such a day gets its own row. */
+            /** @description Whether time off from Shifts & away time covers a shift that would have fallen on this day. Such a day gets its own row. */
             plannedTimeOff: boolean;
-            /** @description Time off from Scheduling inside the scheduled hours, in minutes. It is not part of the time scheduled. For an operator without a shift, the time off that falls on this day. */
+            /** @description Time off from Shifts & away time inside the scheduled hours, in minutes. It is not part of the time scheduled. For an operator without a shift, the time off that falls on this day. */
             plannedTimeOffMinutes: number | null;
             /** @description Productive time divided by time logged, as a percentage */
             occupancyPercent: number | null;
@@ -3496,6 +3565,17 @@ export interface components {
              * @example 2026-07-21T08:55:00.000Z
              */
             lastMessageAt: string | null;
+            /**
+             * @description Names of the tags on the ticket
+             * @example [
+             *       "qc_failed"
+             *     ]
+             */
+            tags: string[];
+            /** @description Custom field values keyed by field id. A select value is an option id. */
+            customFields: {
+                [key: string]: unknown;
+            };
         };
         TicketCustomer: {
             /** @description ID of the customer participant */
@@ -3538,7 +3618,7 @@ export interface components {
             statusCategory?: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             /**
              * Format: uuid
-             * @description Platform user id of the agent to assign. Provide at most one of assigneeId / assigneeEmail. Pass `null` to explicitly create the ticket unassigned (suppresses auto-assignment); omit to let auto-assignment apply.
+             * @description Platform user id of the agent to assign. Provide at most one of assigneeId / assigneeEmail. `null` creates the ticket unassigned, with no auto-assignment.
              */
             assigneeId?: string | null;
             /**
@@ -3549,7 +3629,7 @@ export interface components {
             assigneeEmail?: string;
             /**
              * Format: uuid
-             * @description ID of an existing team for this agent. When provided without any assignee field, an agent is picked within this team using the team's own assignment strategy, and routing rules are skipped. When provided together with assigneeId/assigneeEmail, including assigneeId: null, no auto-assignment runs and the team is written as given.
+             * @description ID of a team for this agent. Without an assignee field, an agent in this team is picked by the team's assignment strategy and routing rules are skipped. With assigneeId/assigneeEmail, null included, the team is written as given.
              */
             teamId?: string;
             /**
@@ -3558,6 +3638,23 @@ export interface components {
              * @enum {string}
              */
             priority?: "none" | "low" | "normal" | "high" | "urgent";
+            /**
+             * @description Names of existing tags to add to the ticket.
+             * @example [
+             *       "qc_failed"
+             *     ]
+             */
+            tags?: string[];
+            /**
+             * @description Values keyed by field id or name. A select takes an option id or name; a list field, an array.
+             * @example {
+             *       "Reason Of Contact": "QC Failed",
+             *       "0b6f3c1e-5d2a-4f8b-9c3d-2e1a7b6c5d4f": "#1234"
+             *     }
+             */
+            customFields?: {
+                [key: string]: unknown;
+            };
         };
         CreateTicketCustomer: {
             /**
@@ -3929,40 +4026,77 @@ export interface components {
         UpdateTicketBody: {
             /**
              * Format: uuid
-             * @description ID of an existing status for this agent. Provide at most one of statusId / statusCategory. Omit to leave the status unchanged.
+             * @description ID of an existing status for this agent. Provide at most one of statusId / statusCategory.
              */
             statusId?: string;
             /**
-             * @description Status category; resolves to that category's default status. Provide at most one of statusId / statusCategory. Omit to leave the status unchanged.
+             * @description Status category; resolves to that category's default status. Provide at most one of statusId / statusCategory.
              * @example on_customer
              * @enum {string}
              */
             statusCategory?: "new" | "on_you" | "on_customer" | "on_hold" | "closed" | "cancelled" | "resolved";
             /**
              * Format: uuid
-             * @description Platform user id of the agent to assign. Provide at most one of assigneeId / assigneeEmail. Pass null to unassign the ticket. Omit to leave the assignee unchanged.
+             * @description Platform user id of the agent to assign. Provide at most one of assigneeId / assigneeEmail. Pass null to unassign the ticket.
              */
             assigneeId?: string | null;
             /**
              * Format: email
-             * @description Email of the agent to assign (case-insensitive). Provide at most one of assigneeId / assigneeEmail. Does not accept null; unassign via assigneeId: null. Omit to leave the assignee unchanged.
+             * @description Email of the agent to assign (case-insensitive). Provide at most one of assigneeId / assigneeEmail. Does not accept null; unassign via assigneeId: null.
              * @example sam@example.com
              */
             assigneeEmail?: string;
             /**
              * Format: uuid
-             * @description ID of an existing team for this agent. Pass null to clear the team. Omit to leave the team unchanged.
+             * @description ID of an existing team for this agent. Pass null to clear the team.
              */
             teamId?: string | null;
             /**
-             * @description New ticket priority. Pass `none` to clear it. Omit to leave the priority unchanged.
+             * @description New ticket priority. Pass `none` to clear it.
              * @example urgent
              * @enum {string}
              */
             priority?: "none" | "low" | "normal" | "high" | "urgent";
             /**
+             * @description Tag names to add.
+             * @example [
+             *       "qc_failed"
+             *     ]
+             */
+            addTags?: string[];
+            /**
+             * @description Tag names to remove.
+             * @example [
+             *       "qc_failed"
+             *     ]
+             */
+            removeTags?: string[];
+            /**
+             * @description Values keyed by field id or name, as on create. null clears a field.
+             * @example {
+             *       "Reason Of Contact": "QC Failed",
+             *       "0b6f3c1e-5d2a-4f8b-9c3d-2e1a7b6c5d4f": "#1234"
+             *     }
+             */
+            customFields?: {
+                [key: string]: unknown;
+            };
+            /**
              * Format: email
-             * @description Optional. Attribute this change to the agent with this email — a member of this account (case-insensitive). If omitted, or the email is not a recognized member, the change is recorded as an automatic system change. Not itself a change: you must still provide at least one field above.
+             * @description Attribute the change to the account member with this email (case-insensitive). If omitted or not a member, it is recorded as a system change. Not a change by itself.
+             * @example sam@example.com
+             */
+            agentEmail?: string;
+        };
+        MergeTicketBody: {
+            /**
+             * @description The ticket to merge into. It must be open and belong to the same customer.
+             * @example 120
+             */
+            targetTicketNumber: number;
+            /**
+             * Format: email
+             * @description Attribute the merge to the account member with this email. If omitted or not a member, it is recorded as a system change.
              * @example sam@example.com
              */
             agentEmail?: string;
@@ -10577,6 +10711,131 @@ export interface operations {
             };
         };
     };
+    listTicketFields: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The agent ID */
+                agentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of ticket fields */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TicketFieldList"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                     *         "message": "A Hobby plan or higher is required to access the API"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNDER_MAINTENANCE",
+                     *         "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     listHelpdeskTeams: {
         parameters: {
             query?: never;
@@ -10993,6 +11252,8 @@ export interface operations {
                 teamId?: "none" | string;
                 /** @description Comma-separated priorities (is-any-of). Priorities: none, low, normal, high, urgent. Pass `none` for untriaged tickets. */
                 priority?: string;
+                /** @description Only this customer's tickets: `customer.id` on a ticket. */
+                customerId?: string;
                 /** @description Only tickets created at or after this ISO 8601 timestamp. */
                 createdAfter?: string;
                 /** @description Only tickets created at or before this ISO 8601 timestamp. */
@@ -11240,7 +11501,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets. */
+            /** @description The requested statusId/assignee/teamId/tags/customFields either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -11646,7 +11907,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The requested statusId/assignee/teamId either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets. */
+            /** @description The requested statusId/assignee/teamId/tags/customFields either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets. */
             422: {
                 headers: {
                     [name: string]: unknown;
@@ -11994,6 +12255,146 @@ export interface operations {
                      *       "error": {
                      *         "code": "SERVICE_UNDER_MAINTENANCE",
                      *         "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    mergeTicket: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The agent ID */
+                agentId: string;
+                /** @description The ticket number */
+                ticketNumber: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["MergeTicketBody"];
+            };
+        };
+        responses: {
+            /** @description The ticket merged into */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Ticket"];
+                };
+            };
+            /** @description The request body failed schema validation. Inspect the `details` object in the error response for field-level errors. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_INVALID_BODY",
+                     *         "message": "Invalid request"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                     *         "message": "A Hobby plan or higher is required to access the API"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The agent could not be found (or does not belong to the authenticated account), or the ticket number does not exist for it. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description `details.reason` says why: `same_ticket`, `unsupported_channel`, `already_merged`, `target_not_open`, `different_customer`, `source_is_current_conversation`, `consultation` or `child_ticket`. Both tickets must belong to the same customer, the target must be open, and only email, API, agent-created and Chat Bubble tickets, or two tickets on the same messaging channel, can be merged. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "TICKET_CANNOT_BE_MERGED",
+                     *         "message": "The tickets cannot be merged"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
                      *       }
                      *     }
                      */

@@ -90,6 +90,16 @@ const REMEDIATIONS: Record<string, string> = {
         'That status is archived and cannot be applied. Pick an active one from `chatbase helpdesk statuses`.',
     TICKET_TEAM_MEMBER_CANNOT_BE_ASSIGNED:
         "The assignee's role on this agent cannot work Help Desk tickets (e.g. a Viewer). Assign a team member whose role can, or change their role in the dashboard.",
+    TICKET_TAG_NOT_FOUND:
+        'A tag name matches no tag of this agent (the error details list them). Create the tag in the Helpdesk settings first.',
+    TICKET_TAG_ARCHIVED:
+        'A tag to add is archived (the error details list them). Restore it in the Helpdesk settings first.',
+    TICKET_TAG_LIMIT_REACHED:
+        'A ticket can have at most 20 tags. Remove some in the same command with `chatbase tickets update <number> --remove-tag <name>`.',
+    TICKET_CANNOT_BE_MERGED:
+        'Both tickets must belong to the same customer and the target must be open. Only email, API, agent-created and Chat Bubble tickets, or two tickets on the same messaging channel, can be merged.',
+    TICKET_INVALID_CUSTOM_FIELD_VALUE:
+        'A custom field key is unknown or its value does not fit the field type. Run `chatbase helpdesk fields` for ids, types and select options. --custom-field sends strings only; pass numbers, booleans and lists through --data.',
     TICKET_CLOSED:
         "This ticket is closed or cancelled and cannot be reopened or replied to; it can only move between closed and cancelled. Reply on the conversation's open ticket, or take over the conversation from the dashboard to open a new one."
 }

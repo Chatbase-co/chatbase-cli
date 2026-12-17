@@ -133,6 +133,7 @@ Run `npm uninstall -g chatbase`, then remove `~/.config/chatbase`, `~/.local/sta
 * [`chatbase help [COMMAND]`](#chatbase-help-command)
 * [`chatbase helpdesk activity`](#chatbase-helpdesk-activity)
 * [`chatbase helpdesk attendance`](#chatbase-helpdesk-attendance)
+* [`chatbase helpdesk fields`](#chatbase-helpdesk-fields)
 * [`chatbase helpdesk statuses`](#chatbase-helpdesk-statuses)
 * [`chatbase helpdesk teams`](#chatbase-helpdesk-teams)
 * [`chatbase messages feedback [MESSAGEID]`](#chatbase-messages-feedback-messageid)
@@ -152,6 +153,7 @@ Run `npm uninstall -g chatbase`, then remove `~/.config/chatbase`, `~/.local/sta
 * [`chatbase tickets create`](#chatbase-tickets-create)
 * [`chatbase tickets get TICKETNUMBER`](#chatbase-tickets-get-ticketnumber)
 * [`chatbase tickets list`](#chatbase-tickets-list)
+* [`chatbase tickets merge TICKETNUMBER`](#chatbase-tickets-merge-ticketnumber)
 * [`chatbase tickets messages [TICKETNUMBER]`](#chatbase-tickets-messages-ticketnumber)
 * [`chatbase tickets reply [TICKETNUMBER]`](#chatbase-tickets-reply-ticketnumber)
 * [`chatbase tickets search QUERY`](#chatbase-tickets-search-query)
@@ -2028,6 +2030,36 @@ EXAMPLES
 
 _See code: [src/commands/helpdesk/attendance.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.19.0/src/commands/helpdesk/attendance.ts)_
 
+## `chatbase helpdesk fields`
+
+List custom ticket fields (and select options) usable as customFields keys
+
+```
+USAGE
+  $ chatbase helpdesk fields [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
+    <value>]
+
+FLAGS
+  -a, --agent=<value>       Agent ID (or set CHATBASE_AGENT_ID)
+  -q, --quiet               Suppress non-essential output
+      --agent-name=<value>  Agent display name (looked up to an ID)
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  List custom ticket fields (and select options) usable as customFields keys
+
+EXAMPLES
+  $ chatbase helpdesk fields -a agt_123
+```
+
+_See code: [src/commands/helpdesk/fields.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.19.0/src/commands/helpdesk/fields.ts)_
+
 ## `chatbase helpdesk statuses`
 
 List ticket statuses for an agent
@@ -2612,23 +2644,27 @@ Create a helpdesk ticket
 USAGE
   $ chatbase tickets create [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
     <value>] [-f <value>...] [--subject <value>] [--customer-name <value> --customer-email <value>] [--priority
-    none|low|normal|high|urgent] [--data <value>]
+    none|low|normal|high|urgent] [--tag <value>...] [--custom-field <value>...] [--data <value>]
 
 FLAGS
-  -a, --agent=<value>           Agent ID (or set CHATBASE_AGENT_ID)
-  -f, --field=<value>...        Set a body field: -f key=value (repeatable)
-  -q, --quiet                   Suppress non-essential output
-      --agent-name=<value>      Agent display name (looked up to an ID)
-      --customer-email=<value>  Customer email — builds the required customer object (alternative to customer in --data)
-      --customer-name=<value>   Customer display name, used only when the email creates a new customer record
-      --data=<value>            JSON body (@file, @-, or inline). Fields: subject, description, customer, statusId,
-                                statusCategory, assigneeId, assigneeEmail, teamId, priority
-      --no-color                Disable colored output
-      --no-input                Never prompt; fail instead
-      --priority=<option>       Ticket priority (defaults to none when omitted)
-                                <options: none|low|normal|high|urgent>
-      --subject=<value>         Ticket subject
-      --verbose                 Verbose diagnostics
+  -a, --agent=<value>            Agent ID (or set CHATBASE_AGENT_ID)
+  -f, --field=<value>...         Set a body field: -f key=value (repeatable)
+  -q, --quiet                    Suppress non-essential output
+      --agent-name=<value>       Agent display name (looked up to an ID)
+      --custom-field=<value>...  Custom field as key=value, key being a field id or name (repeatable; string values
+                                 only, use --data for numbers, booleans, lists). See `chatbase helpdesk fields`
+      --customer-email=<value>   Customer email — builds the required customer object (alternative to customer in
+                                 --data)
+      --customer-name=<value>    Customer display name, used only when the email creates a new customer record
+      --data=<value>             JSON body (@file, @-, or inline). Fields: subject, description, customer, statusId,
+                                 statusCategory, assigneeId, assigneeEmail, teamId, priority, tags, customFields
+      --no-color                 Disable colored output
+      --no-input                 Never prompt; fail instead
+      --priority=<option>        Ticket priority (defaults to none when omitted)
+                                 <options: none|low|normal|high|urgent>
+      --subject=<value>          Ticket subject
+      --tag=<value>...           Name of an existing tag to add (repeatable, max 20)
+      --verbose                  Verbose diagnostics
 
 OUTPUT FLAGS
   --json   Output raw API JSON
@@ -2686,8 +2722,8 @@ List helpdesk tickets for an agent
 USAGE
   $ chatbase tickets list [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
     <value>] [--limit <value>] [--cursor <value>] [--all] [--status <value>] [--priority <value>] [--channel <value>]
-    [--assignee-id <value>] [--team-id <value>] [--created-after <value>] [--created-before <value>] [--sort-by
-    createdAt|updatedAt|lastMessageAt] [--order asc|desc] [--include-total]
+    [--assignee-id <value>] [--team-id <value>] [--customer-id <value>] [--created-after <value>] [--created-before
+    <value>] [--sort-by createdAt|updatedAt|lastMessageAt] [--order asc|desc] [--include-total]
 
 FLAGS
   -a, --agent=<value>           Agent ID (or set CHATBASE_AGENT_ID)
@@ -2699,6 +2735,7 @@ FLAGS
       --created-after=<value>   Only tickets created after this ISO 8601 date
       --created-before=<value>  Only tickets created before this ISO 8601 date
       --cursor=<value>          Pagination cursor from a previous page
+      --customer-id=<value>     Filter by customer UUID (customer.id on a ticket)
       --include-total           Include pagination.total in the response
       --limit=<value>           Maximum items per page
       --no-color                Disable colored output
@@ -2731,6 +2768,46 @@ EXAMPLES
 ```
 
 _See code: [src/commands/tickets/list.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.19.0/src/commands/tickets/list.ts)_
+
+## `chatbase tickets merge TICKETNUMBER`
+
+Merge a ticket into another open ticket of the same customer (cannot be undone). Only email, API, agent-created and Chat Bubble tickets, or two tickets on the same messaging channel, can be merged.
+
+```
+USAGE
+  $ chatbase tickets merge TICKETNUMBER --into <value> [--json] [--plain] [-q] [--verbose] [--no-input]
+    [--no-color] [--agent-name <value> | -a <value>] [--confirm <value>] [--agent-email <value>]
+
+ARGUMENTS
+  TICKETNUMBER  Number of the ticket to merge (it gets closed)
+
+FLAGS
+  -a, --agent=<value>        Agent ID (or set CHATBASE_AGENT_ID)
+  -q, --quiet                Suppress non-essential output
+      --agent-email=<value>  Attribute the merge to the account member with this email; omitted or unknown = system
+                             change
+      --agent-name=<value>   Agent display name (looked up to an ID)
+      --confirm=<value>      Confirm by repeating the number of the ticket to merge (required in scripts and CI)
+      --into=<value>         (required) Number of the ticket to merge into; must be open and belong to the same customer
+      --no-color             Disable colored output
+      --no-input             Never prompt; fail instead
+      --verbose              Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Merge a ticket into another open ticket of the same customer (cannot be undone). Only email, API, agent-created and
+  Chat Bubble tickets, or two tickets on the same messaging channel, can be merged.
+
+EXAMPLES
+  $ chatbase tickets merge 42 --into 120 --confirm 42 -a agt_123
+
+  $ chatbase tickets merge 42 --into 120 --confirm 42 --agent-email sam@example.com -a agt_123
+```
+
+_See code: [src/commands/tickets/merge.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.19.0/src/commands/tickets/merge.ts)_
 
 ## `chatbase tickets messages [TICKETNUMBER]`
 
@@ -2862,36 +2939,42 @@ _See code: [src/commands/tickets/search.ts](https://github.com/Chatbase-co/chatb
 
 ## `chatbase tickets update TICKETNUMBER`
 
-Update a ticket's status, assignee, team, and/or priority
+Update a ticket's status, assignee, team, priority, tags, and/or custom fields
 
 ```
 USAGE
   $ chatbase tickets update TICKETNUMBER [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name
-    <value> | -a <value>] [-f <value>...] [--priority none|low|normal|high|urgent] [--data <value>]
+    <value> | -a <value>] [-f <value>...] [--priority none|low|normal|high|urgent] [--add-tag <value>...] [--remove-tag
+    <value>...] [--custom-field <value>...] [--data <value>]
 
 ARGUMENTS
   TICKETNUMBER  Ticket number
 
 FLAGS
-  -a, --agent=<value>       Agent ID (or set CHATBASE_AGENT_ID)
-  -f, --field=<value>...    Set a body field: -f key=value (repeatable)
-  -q, --quiet               Suppress non-essential output
-      --agent-name=<value>  Agent display name (looked up to an ID)
-      --data=<value>        JSON body (@file, @-, or inline). Fields: statusId, statusCategory, assigneeId,
-                            assigneeEmail, teamId, priority, agentEmail (attribute the change to this agent; omitted or
-                            unknown = system)
-      --no-color            Disable colored output
-      --no-input            Never prompt; fail instead
-      --priority=<option>   New ticket priority. Pass "none" to clear it.
-                            <options: none|low|normal|high|urgent>
-      --verbose             Verbose diagnostics
+  -a, --agent=<value>            Agent ID (or set CHATBASE_AGENT_ID)
+  -f, --field=<value>...         Set a body field: -f key=value (repeatable)
+  -q, --quiet                    Suppress non-essential output
+      --add-tag=<value>...       Name of a tag to add (repeatable, max 20)
+      --agent-name=<value>       Agent display name (looked up to an ID)
+      --custom-field=<value>...  Custom field as key=value, key being a field id or name (repeatable; string values
+                                 only, use --data for numbers, booleans, lists, or null to clear). See `chatbase
+                                 helpdesk fields`
+      --data=<value>             JSON body (@file, @-, or inline). Fields: statusId, statusCategory, assigneeId,
+                                 assigneeEmail, teamId, priority, addTags, removeTags, customFields, agentEmail
+                                 (attribute the change to this agent; omitted or unknown = system)
+      --no-color                 Disable colored output
+      --no-input                 Never prompt; fail instead
+      --priority=<option>        New ticket priority. Pass "none" to clear it.
+                                 <options: none|low|normal|high|urgent>
+      --remove-tag=<value>...    Name of a tag to remove (repeatable, max 20)
+      --verbose                  Verbose diagnostics
 
 OUTPUT FLAGS
   --json   Output raw API JSON
   --plain  Tab-separated output for scripts
 
 DESCRIPTION
-  Update a ticket's status, assignee, team, and/or priority
+  Update a ticket's status, assignee, team, priority, tags, and/or custom fields
 
 EXAMPLES
   $ chatbase tickets update 42 --data '{"statusCategory":"closed"}' -a agt_123

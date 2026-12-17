@@ -86,7 +86,7 @@
                 "description": "Manage helpdesk tickets and their message threads"
             },
             "helpdesk": {
-                "description": "Look up helpdesk teams and statuses, and run operator attendance and activity reports"
+                "description": "Look up helpdesk teams, statuses and custom ticket fields, and run operator attendance and activity reports"
             },
             "voice": {
                 "description": "Start real-time voice sessions for an agent"
