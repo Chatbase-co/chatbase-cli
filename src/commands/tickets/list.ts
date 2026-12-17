@@ -39,6 +39,9 @@ export default class TicketsList extends ListCommand {
         'team-id': Flags.string({
             description: 'Filter by team UUID, or "none" for no team'
         }),
+        'customer-id': Flags.string({
+            description: 'Filter by customer UUID (customer.id on a ticket)'
+        }),
         'created-after': Flags.string({
             description: 'Only tickets created after this ISO 8601 date'
         }),
@@ -69,6 +72,7 @@ export default class TicketsList extends ListCommand {
         if (flags.channel) extraQuery.channel = flags.channel
         if (flags['assignee-id']) extraQuery.assigneeId = flags['assignee-id']
         if (flags['team-id']) extraQuery.teamId = flags['team-id']
+        if (flags['customer-id']) extraQuery.customerId = flags['customer-id']
         if (flags['created-after'])
             extraQuery.createdAfter = flags['created-after']
         if (flags['created-before'])

@@ -5,6 +5,7 @@ import { MockAgent, setGlobalDispatcher } from 'undici'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import HelpdeskFields from '../../src/commands/helpdesk/fields.js'
 import TicketsCreate from '../../src/commands/tickets/create.js'
+import TicketsList from '../../src/commands/tickets/list.js'
 import TicketsMerge from '../../src/commands/tickets/merge.js'
 import TicketsUpdate from '../../src/commands/tickets/update.js'
 
@@ -63,7 +64,7 @@ describe('chatbase helpdesk fields', () => {
         const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
         await HelpdeskFields.run(['--plain'], process.cwd())
         expect(out.mock.calls.map((c) => String(c[0])).join('')).toContain(
-            'f_1\tReason\tselect\tno\tQC, Bug'
+            'f_1\tReason\tselect\tno\tQC (o_1), Bug (o_2)'
         )
     })
 
@@ -95,7 +96,15 @@ describe('chatbase tickets merge', () => {
             })
         const err = vi.spyOn(process.stderr, 'write').mockReturnValue(true)
         await TicketsMerge.run(
-            ['42', '--into', '120', '--agent-email', 'sam@example.com'],
+            [
+                '42',
+                '--into',
+                '120',
+                '--confirm',
+                '42',
+                '--agent-email',
+                'sam@example.com'
+            ],
             process.cwd()
         )
         expect(JSON.parse(sent)).toEqual({
@@ -115,7 +124,10 @@ describe('chatbase tickets merge', () => {
             })
             .reply(200, { ticketNumber: 120 })
         const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
-        await TicketsMerge.run(['42', '--into', '120', '--json'], process.cwd())
+        await TicketsMerge.run(
+            ['42', '--into', '120', '--confirm', '42', '--json'],
+            process.cwd()
+        )
         expect(
             JSON.parse(out.mock.calls.map((c) => String(c[0])).join(''))
         ).toEqual({
@@ -139,8 +151,71 @@ describe('chatbase tickets merge', () => {
             })
         vi.spyOn(process.stderr, 'write').mockReturnValue(true)
         await expect(
-            TicketsMerge.run(['42', '--into', '120'], process.cwd())
+            TicketsMerge.run(
+                ['42', '--into', '120', '--confirm', '42'],
+                process.cwd()
+            )
         ).rejects.toThrow()
+    })
+
+    it('explains TICKET_CANNOT_BE_MERGED', async () => {
+        mock.get(BASE)
+            .intercept({
+                path: '/api/v2/agents/agt_1/helpdesk/tickets/42/merge',
+                method: 'POST'
+            })
+            .reply(409, {
+                error: {
+                    code: 'TICKET_CANNOT_BE_MERGED',
+                    message: 'The tickets cannot be merged',
+                    details: { reason: 'unsupported_channel' }
+                }
+            })
+        const err = vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+        await expect(
+            TicketsMerge.run(
+                ['42', '--into', '120', '--confirm', '42'],
+                process.cwd()
+            )
+        ).rejects.toThrow(/EXIT: 1/)
+        const text = err.mock.calls.map((c) => String(c[0])).join('')
+        expect(text).toContain('unsupported_channel')
+        expect(text).toContain('same messaging channel')
+    })
+
+    // No intercept is registered: a request would fail with exit 1, not 2.
+    it.each([
+        [['--no-input'], '--confirm 42'],
+        [['--confirm', '24'], 'does not match 42']
+    ])('refuses to merge with %j', async (extra, message) => {
+        const err = vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+        await expect(
+            TicketsMerge.run(['42', '--into', '120', ...extra], process.cwd())
+        ).rejects.toThrow(/EXIT: 2/)
+        expect(err.mock.calls.map((c) => String(c[0])).join('')).toContain(
+            message
+        )
+    })
+})
+
+describe('chatbase tickets list', () => {
+    it('sends --customer-id as customerId', async () => {
+        mock.get(BASE)
+            .intercept({
+                path: '/api/v2/agents/agt_1/helpdesk/tickets',
+                method: 'GET',
+                query: { customerId: 'cus_1' }
+            })
+            .reply(200, {
+                data: [{ ticketNumber: 42 }],
+                pagination: { cursor: null, hasMore: false }
+            })
+        const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
+        await TicketsList.run(
+            ['--customer-id', 'cus_1', '--plain'],
+            process.cwd()
+        )
+        expect(out.mock.calls.map((c) => String(c[0])).join('')).toContain('42')
     })
 })
 
@@ -212,6 +287,23 @@ describe('chatbase tickets tags and custom fields', () => {
             customFields: { n: 1, k: 'v' }
         })
     })
+
+    it.each([
+        ['-f', 'customFields={"n":1}'],
+        ['--data', '{"customFields":["a"]}'],
+        ['--data', '{"customFields":null}']
+    ])(
+        'rejects --custom-field over non-object customFields: %s %s',
+        async (flag, value) => {
+            vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+            await expect(
+                TicketsUpdate.run(
+                    ['42', flag, value, '--custom-field', 'k=v'],
+                    process.cwd()
+                )
+            ).rejects.toThrow(/EXIT: 2/)
+        }
+    )
 
     it('rejects a malformed --custom-field', async () => {
         vi.spyOn(process.stderr, 'write').mockReturnValue(true)

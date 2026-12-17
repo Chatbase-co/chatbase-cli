@@ -35,7 +35,9 @@ export default class HelpdeskFields extends AgentCommand {
             label: f.internalLabel,
             type: f.type,
             list: f.isList ? 'yes' : 'no',
-            options: f.options.map((o) => o.internalLabel).join(', ')
+            options: f.options
+                .map((o) => `${o.internalLabel} (${o.id})`)
+                .join(', ')
         }))
         this.printData(flags, data, rows, COLUMNS)
     }

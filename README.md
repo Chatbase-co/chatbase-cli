@@ -2722,8 +2722,8 @@ List helpdesk tickets for an agent
 USAGE
   $ chatbase tickets list [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
     <value>] [--limit <value>] [--cursor <value>] [--all] [--status <value>] [--priority <value>] [--channel <value>]
-    [--assignee-id <value>] [--team-id <value>] [--created-after <value>] [--created-before <value>] [--sort-by
-    createdAt|updatedAt|lastMessageAt] [--order asc|desc] [--include-total]
+    [--assignee-id <value>] [--team-id <value>] [--customer-id <value>] [--created-after <value>] [--created-before
+    <value>] [--sort-by createdAt|updatedAt|lastMessageAt] [--order asc|desc] [--include-total]
 
 FLAGS
   -a, --agent=<value>           Agent ID (or set CHATBASE_AGENT_ID)
@@ -2735,6 +2735,7 @@ FLAGS
       --created-after=<value>   Only tickets created after this ISO 8601 date
       --created-before=<value>  Only tickets created before this ISO 8601 date
       --cursor=<value>          Pagination cursor from a previous page
+      --customer-id=<value>     Filter by customer UUID (customer.id on a ticket)
       --include-total           Include pagination.total in the response
       --limit=<value>           Maximum items per page
       --no-color                Disable colored output
@@ -2770,12 +2771,12 @@ _See code: [src/commands/tickets/list.ts](https://github.com/Chatbase-co/chatbas
 
 ## `chatbase tickets merge TICKETNUMBER`
 
-Merge a ticket into another open ticket of the same customer (cannot be undone)
+Merge a ticket into another open ticket of the same customer (cannot be undone). Only email, API, agent-created and Chat Bubble tickets, or two tickets on the same messaging channel, can be merged.
 
 ```
 USAGE
   $ chatbase tickets merge TICKETNUMBER --into <value> [--json] [--plain] [-q] [--verbose] [--no-input]
-    [--no-color] [--agent-name <value> | -a <value>] [--agent-email <value>]
+    [--no-color] [--agent-name <value> | -a <value>] [--confirm <value>] [--agent-email <value>]
 
 ARGUMENTS
   TICKETNUMBER  Number of the ticket to merge (it gets closed)
@@ -2786,6 +2787,7 @@ FLAGS
       --agent-email=<value>  Attribute the merge to the account member with this email; omitted or unknown = system
                              change
       --agent-name=<value>   Agent display name (looked up to an ID)
+      --confirm=<value>      Confirm by repeating the number of the ticket to merge (required in scripts and CI)
       --into=<value>         (required) Number of the ticket to merge into; must be open and belong to the same customer
       --no-color             Disable colored output
       --no-input             Never prompt; fail instead
@@ -2796,12 +2798,13 @@ OUTPUT FLAGS
   --plain  Tab-separated output for scripts
 
 DESCRIPTION
-  Merge a ticket into another open ticket of the same customer (cannot be undone)
+  Merge a ticket into another open ticket of the same customer (cannot be undone). Only email, API, agent-created and
+  Chat Bubble tickets, or two tickets on the same messaging channel, can be merged.
 
 EXAMPLES
-  $ chatbase tickets merge 42 --into 120 -a agt_123
+  $ chatbase tickets merge 42 --into 120 --confirm 42 -a agt_123
 
-  $ chatbase tickets merge 42 --into 120 --agent-email sam@example.com -a agt_123
+  $ chatbase tickets merge 42 --into 120 --confirm 42 --agent-email sam@example.com -a agt_123
 ```
 
 _See code: [src/commands/tickets/merge.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.19.0/src/commands/tickets/merge.ts)_

@@ -6,10 +6,17 @@ export function parseCustomFields(
     fromData: unknown
 ): Record<string, unknown> | undefined {
     if (!entries?.length) return undefined
-    const out: Record<string, unknown> =
-        fromData && typeof fromData === 'object'
-            ? { ...(fromData as Record<string, unknown>) }
-            : {}
+    if (
+        fromData !== undefined &&
+        (typeof fromData !== 'object' ||
+            fromData === null ||
+            Array.isArray(fromData))
+    ) {
+        throw new UsageError(
+            '--custom-field can only be combined with customFields given as a JSON object in --data.'
+        )
+    }
+    const out: Record<string, unknown> = { ...fromData }
     for (const entry of entries) {
         const i = entry.indexOf('=')
         if (i < 1) {
