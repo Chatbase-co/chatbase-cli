@@ -5538,6 +5538,7 @@
               "chatbase-update-chatbot-settings",
               "calcom-get-slots",
               "calendly-get-slots",
+              "chilipiper-get-slots",
               "tavily-web-search",
               "sunshine-live-chat",
               "zendesk-messaging-live-chat",
