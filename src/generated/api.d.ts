@@ -1408,7 +1408,7 @@ export interface components {
                  * @description Voice used when `mode` is `live`.
                  * @enum {string}
                  */
-                liveVoice?: "marin" | "beacon" | "bossa" | "brise" | "calandria" | "cinder" | "compas" | "delta" | "destello" | "flitz" | "gleam" | "halo" | "harema" | "hornero" | "juni" | "luciernaga" | "meridian" | "nira" | "noeul" | "nuri" | "pearl" | "quartz" | "ripple" | "shida" | "sillage" | "stone" | "tempo" | "vesper" | "willow";
+                liveVoice?: "marin" | "aabha" | "bailin" | "beacon" | "bossa" | "brise" | "calandria" | "cinder" | "compas" | "delta" | "destello" | "flitz" | "gleam" | "halo" | "harema" | "hornero" | "juni" | "lino" | "luciernaga" | "meridian" | "nader" | "nira" | "noeul" | "nuri" | "orkun" | "pearl" | "quartz" | "ripple" | "sandeul" | "senda" | "shida" | "sillage" | "stone" | "tanyang" | "tempo" | "vesper" | "willow" | "yaz" | "yomna";
                 /** @description How the voice sounds when `mode` is `live`: tone, pace, formality and emotion. */
                 liveInstructions?: string;
             } | null;
@@ -1794,7 +1794,7 @@ export interface components {
                  * @example marin
                  * @enum {string}
                  */
-                liveVoice?: "marin" | "beacon" | "bossa" | "brise" | "calandria" | "cinder" | "compas" | "delta" | "destello" | "flitz" | "gleam" | "halo" | "harema" | "hornero" | "juni" | "luciernaga" | "meridian" | "nira" | "noeul" | "nuri" | "pearl" | "quartz" | "ripple" | "shida" | "sillage" | "stone" | "tempo" | "vesper" | "willow";
+                liveVoice?: "marin" | "aabha" | "bailin" | "beacon" | "bossa" | "brise" | "calandria" | "cinder" | "compas" | "delta" | "destello" | "flitz" | "gleam" | "halo" | "harema" | "hornero" | "juni" | "lino" | "luciernaga" | "meridian" | "nader" | "nira" | "noeul" | "nuri" | "orkun" | "pearl" | "quartz" | "ripple" | "sandeul" | "senda" | "shida" | "sillage" | "stone" | "tanyang" | "tempo" | "vesper" | "willow" | "yaz" | "yomna";
                 /**
                  * @description How the voice sounds when `mode` is `live`: tone, pace, formality and emotion (max 500 chars). Write it in the language the agent speaks. An empty string clears it.
                  * @example Speak warmly and naturally, at an unhurried pace. Sound friendly but professional.
