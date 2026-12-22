@@ -1411,6 +1411,11 @@ export interface components {
                 liveVoice?: "marin" | "aabha" | "bailin" | "beacon" | "bossa" | "brise" | "calandria" | "cinder" | "compas" | "delta" | "destello" | "flitz" | "gleam" | "halo" | "harema" | "hornero" | "juni" | "lino" | "luciernaga" | "meridian" | "nader" | "nira" | "noeul" | "nuri" | "orkun" | "pearl" | "quartz" | "ripple" | "sandeul" | "senda" | "shida" | "sillage" | "stone" | "tanyang" | "tempo" | "vesper" | "willow" | "yaz" | "yomna";
                 /** @description How the voice sounds when `mode` is `live`: tone, pace, formality and emotion. */
                 liveInstructions?: string;
+                /**
+                 * @description How soon the agent replies after a caller pauses when `mode` is `live`. `medium` applies when it is not set.
+                 * @enum {string}
+                 */
+                liveSpeechEagerness?: "low" | "medium" | "high";
             } | null;
             styles: components["schemas"]["AgentStyles"];
             /**
@@ -1800,6 +1805,12 @@ export interface components {
                  * @example Speak warmly and naturally, at an unhurried pace. Sound friendly but professional.
                  */
                 liveInstructions?: string;
+                /**
+                 * @description How soon the agent replies after a caller pauses when `mode` is `live`. `low` gives callers time to finish, for example when they read out an order number. `high` replies sooner, for quick yes/no exchanges. `medium` is the default.
+                 * @example low
+                 * @enum {string}
+                 */
+                liveSpeechEagerness?: "low" | "medium" | "high";
                 /** @description Text-to-speech voice configuration */
                 voice?: {
                     /**
@@ -2355,10 +2366,18 @@ export interface components {
             /** @description Optional conversation ID to continue an existing conversation. If omitted, a new conversation will be started. */
             conversationId?: string;
             /**
-             * @description Whether to stream the response as Server-Sent Events (SSE). Defaults to true.
+             * @description Whether to stream the response as Server-Sent Events (SSE). Defaults to true. Ignored when `webhookUrl` is set.
              * @default true
              */
             stream: boolean;
+            /**
+             * Format: uri
+             * @description Optional HTTPS URL to receive the reply asynchronously. When set, the request returns `202` with the conversation and message IDs right away, and the full JSON response (the same body as a non-streaming `200`) is POSTed to this URL once generation finishes. If generation fails, the POSTed body carries an `error` object (`code`, `message`) and the IDs under `data` instead. Respond with a 2xx within 10 seconds; delivery is retried up to 3 times with backoff on network errors, timeouts or non-2xx responses. `stream` is ignored.
+             * @example https://example.com/chatbase-webhook
+             */
+            webhookUrl?: string;
+            /** @description Optional secret for verifying `webhookUrl` deliveries. When set, each POST carries `X-Chatbase-Timestamp` (Unix seconds when the reply was signed) and `X-Chatbase-Signature` (`v1=` followed by the hex HMAC-SHA256 of `{timestamp}.{raw body}` keyed with this secret). Retries resend the same headers. Ignored without `webhookUrl`. */
+            webhookSecret?: string;
             /** @description Optional user ID to associate with a new conversation. Only applied when creating a new conversation (no conversationId). Once set, a conversation's userId is immutable — this field is ignored for existing conversations. Must contain only URL-safe characters (letters, digits, hyphens, underscores, dots). */
             userId?: string;
         };
@@ -2460,7 +2479,7 @@ export interface components {
              * @description Conversation source
              * @enum {string|null}
              */
-            source: "API" | "WhatsApp" | "Messenger" | "Instagram" | "TikTok" | "Slack" | "Microsoft Teams" | "Salesforce" | "Zendesk" | "Zendesk Messaging" | "Chatbase site" | "Playground" | "Action preview" | "Qna preview" | "Widget or Iframe" | "Center stage" | "Search" | "Iframe" | "Email" | "Agent page" | "Phone" | "SMS" | "Android SDK" | "iOS SDK" | "Zapier import" | "Unspecified" | null;
+            source: "API" | "WhatsApp" | "Messenger" | "Instagram" | "Slack" | "Microsoft Teams" | "Salesforce" | "Zendesk" | "Zendesk Messaging" | "Chatbase site" | "Playground" | "Action preview" | "Qna preview" | "Widget or Iframe" | "Center stage" | "Search" | "Iframe" | "Email" | "Agent page" | "Phone" | "SMS" | "Android SDK" | "iOS SDK" | "Zapier import" | "Unspecified" | null;
             /**
              * @description URL of the page the chat widget was embedded on when the conversation started, without its query string, e.g. `https://www.example.com/pricing`. Only the origin is included when the browser did not send the page path. Null when unknown or for non-widget conversations.
              * @example https://www.example.com/pricing
@@ -2548,7 +2567,7 @@ export interface components {
              * @description Conversation source
              * @enum {string|null}
              */
-            source: "API" | "WhatsApp" | "Messenger" | "Instagram" | "TikTok" | "Slack" | "Microsoft Teams" | "Salesforce" | "Zendesk" | "Zendesk Messaging" | "Chatbase site" | "Playground" | "Action preview" | "Qna preview" | "Widget or Iframe" | "Center stage" | "Search" | "Iframe" | "Email" | "Agent page" | "Phone" | "SMS" | "Android SDK" | "iOS SDK" | "Zapier import" | "Unspecified" | null;
+            source: "API" | "WhatsApp" | "Messenger" | "Instagram" | "Slack" | "Microsoft Teams" | "Salesforce" | "Zendesk" | "Zendesk Messaging" | "Chatbase site" | "Playground" | "Action preview" | "Qna preview" | "Widget or Iframe" | "Center stage" | "Search" | "Iframe" | "Email" | "Agent page" | "Phone" | "SMS" | "Android SDK" | "iOS SDK" | "Zapier import" | "Unspecified" | null;
             /**
              * @description URL of the page the chat widget was embedded on when the conversation started, without its query string, e.g. `https://www.example.com/pricing`. Only the origin is included when the browser did not send the page path. Null when unknown or for non-widget conversations.
              * @example https://www.example.com/pricing
@@ -2870,7 +2889,7 @@ export interface components {
              * @example custom-action
              * @enum {string}
              */
-            type: "collect-leads" | "collect-data" | "custom-button" | "custom-action" | "shopify-get-cart" | "shopify-update-cart" | "shopify-place-order" | "shopify-exchange" | "shopify-show-product" | "shopify-show-order" | "shopify-update-profile" | "shopify-update-address" | "shopify-account-access" | "shopify-get-metafields" | "shopify-tag-order" | "shopify-create-return" | "magento-show-product" | "slack-notify" | "stripe-get-subscription-info" | "stripe-get-invoices" | "stripe-change-billing-address" | "stripe-manage-subscription" | "stripe-find-payments" | "stripe-refund-payment" | "chatbase-update-chatbot-settings" | "calcom-get-slots" | "calendly-get-slots" | "chilipiper-get-slots" | "tavily-web-search" | "sunshine-live-chat" | "zendesk-messaging-live-chat" | "freshchat-live-chat" | "salesforce-live-chat" | "chatbase-live-chat" | "customize-suggested-messages" | "custom-form" | "create-ticket" | "transfer-to-phone-number" | "send-sms" | "generate-image" | "human-in-the-loop";
+            type: "collect-leads" | "collect-data" | "custom-button" | "custom-action" | "shopify-get-cart" | "shopify-update-cart" | "shopify-place-order" | "shopify-exchange" | "shopify-show-product" | "shopify-show-order" | "shopify-update-profile" | "shopify-update-address" | "shopify-account-access" | "shopify-get-metafields" | "shopify-tag-order" | "shopify-create-return" | "magento-show-product" | "slack-notify" | "stripe-get-subscription-info" | "stripe-get-invoices" | "stripe-change-billing-address" | "stripe-manage-subscription" | "stripe-find-payments" | "stripe-refund-payment" | "chatbase-update-chatbot-settings" | "calcom-get-slots" | "calendly-get-slots" | "chilipiper-get-slots" | "tavily-web-search" | "sunshine-live-chat" | "zendesk-messaging-live-chat" | "freshchat-live-chat" | "salesforce-live-chat" | "sprinklr-live-chat" | "chatbase-live-chat" | "customize-suggested-messages" | "custom-form" | "create-ticket" | "transfer-to-phone-number" | "send-sms" | "generate-image" | "human-in-the-loop";
             /**
              * @description Whether the agent can use the action. `draft` means its setup isn't complete, so the agent can't use it.
              * @enum {string}
@@ -5711,6 +5730,22 @@ export interface operations {
                     "text/event-stream": components["schemas"]["StreamFinishMetadata"];
                     "application/json": {
                         data: components["schemas"]["ChatResponse"];
+                    };
+                };
+            };
+            /** @description Accepted. Returned when `webhookUrl` is set; the reply is POSTed to `webhookUrl` when ready. */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: {
+                            conversationId: string;
+                            messageId: string;
+                            userMessageId: string;
+                            userId: string | null;
+                        };
                     };
                 };
             };
