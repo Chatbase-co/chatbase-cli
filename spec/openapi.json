@@ -982,6 +982,15 @@
                 "type": "string",
                 "maxLength": 500,
                 "description": "How the voice sounds when `mode` is `live`: tone, pace, formality and emotion."
+              },
+              "liveSpeechEagerness": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "description": "How soon the agent replies after a caller pauses when `mode` is `live`. `medium` applies when it is not set."
               }
             },
             "required": [
@@ -2431,6 +2440,16 @@
                 "description": "How the voice sounds when `mode` is `live`: tone, pace, formality and emotion (max 500 chars). Write it in the language the agent speaks. An empty string clears it.",
                 "example": "Speak warmly and naturally, at an unhurried pace. Sound friendly but professional."
               },
+              "liveSpeechEagerness": {
+                "type": "string",
+                "enum": [
+                  "low",
+                  "medium",
+                  "high"
+                ],
+                "description": "How soon the agent replies after a caller pauses when `mode` is `live`. `low` gives callers time to finish, for example when they read out an order number. `high` replies sooner, for quick yes/no exchanges. `medium` is the default.",
+                "example": "low"
+              },
               "voice": {
                 "type": "object",
                 "properties": {
@@ -3825,7 +3844,20 @@
           "stream": {
             "type": "boolean",
             "default": true,
-            "description": "Whether to stream the response as Server-Sent Events (SSE). Defaults to true."
+            "description": "Whether to stream the response as Server-Sent Events (SSE). Defaults to true. Ignored when `webhookUrl` is set."
+          },
+          "webhookUrl": {
+            "type": "string",
+            "maxLength": 2048,
+            "format": "uri",
+            "description": "Optional HTTPS URL to receive the reply asynchronously. When set, the request returns `202` with the conversation and message IDs right away, and the full JSON response (the same body as a non-streaming `200`) is POSTed to this URL once generation finishes. If generation fails, the POSTed body carries an `error` object (`code`, `message`) and the IDs under `data` instead. Respond with a 2xx within 10 seconds; delivery is retried up to 3 times with backoff on network errors, timeouts or non-2xx responses. `stream` is ignored.",
+            "example": "https://example.com/chatbase-webhook"
+          },
+          "webhookSecret": {
+            "type": "string",
+            "minLength": 16,
+            "maxLength": 256,
+            "description": "Optional secret for verifying `webhookUrl` deliveries. When set, each POST carries `X-Chatbase-Timestamp` (Unix seconds when the reply was signed) and `X-Chatbase-Signature` (`v1=` followed by the hex HMAC-SHA256 of `{timestamp}.{raw body}` keyed with this secret). Retries resend the same headers. Ignored without `webhookUrl`."
           },
           "userId": {
             "type": "string",
@@ -4097,7 +4129,6 @@
               "WhatsApp",
               "Messenger",
               "Instagram",
-              "TikTok",
               "Slack",
               "Microsoft Teams",
               "Salesforce",
@@ -4390,7 +4421,6 @@
               "WhatsApp",
               "Messenger",
               "Instagram",
-              "TikTok",
               "Slack",
               "Microsoft Teams",
               "Salesforce",
@@ -5564,6 +5594,7 @@
               "zendesk-messaging-live-chat",
               "freshchat-live-chat",
               "salesforce-live-chat",
+              "sprinklr-live-chat",
               "chatbase-live-chat",
               "customize-suggested-messages",
               "custom-form",
@@ -11237,6 +11268,47 @@
                   "properties": {
                     "data": {
                       "$ref": "#/components/schemas/ChatResponse"
+                    }
+                  },
+                  "required": [
+                    "data"
+                  ]
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Accepted. Returned when `webhookUrl` is set; the reply is POSTed to `webhookUrl` when ready.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "object",
+                      "properties": {
+                        "conversationId": {
+                          "type": "string"
+                        },
+                        "messageId": {
+                          "type": "string"
+                        },
+                        "userMessageId": {
+                          "type": "string"
+                        },
+                        "userId": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "conversationId",
+                        "messageId",
+                        "userMessageId",
+                        "userId"
+                      ]
                     }
                   },
                   "required": [
