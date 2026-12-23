@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.21.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.20.0...v0.21.0) (2026-12-23)
+
+
+### Features
+
+* **agents:** add conversation retention and ticket note flags ([a805315](https://github.com/Chatbase-co/chatbase-cli/commit/a805315733e3b5c23d9691ed46059cde0c50f737))
+* **agents:** add conversation retention and ticket note flags ([e96f86b](https://github.com/Chatbase-co/chatbase-cli/commit/e96f86b69cb07e291652a2de2741694f7c51d31f))
+
 ## [0.20.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.19.0...v0.20.0) (2026-12-17)
 
 
