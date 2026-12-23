@@ -824,7 +824,7 @@ export interface paths {
         put?: never;
         /**
          * Create a ticket
-         * @description Creates a ticket on behalf of a customer. Unless an assignee is provided, the ticket is auto-assigned via the agent's routing rules.
+         * @description Creates a ticket on behalf of a customer. Unless an assignee is provided, the ticket is auto-assigned via the agent's routing rules. With `descriptionType: note` the ticket opens with an internal note instead of a customer message; replies posted later with createTicketMessage are still emailed to the customer.
          */
         post: operations["createTicket"];
         delete?: never;
@@ -1290,7 +1290,7 @@ export interface components {
              * @example gpt-6.1-terra
              * @enum {string}
              */
-            model: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
+            model: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "gemini-helium" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
             /** @description Whether the agent automatically retrains every 7 days */
             autoRetrain: boolean;
             /**
@@ -1334,6 +1334,8 @@ export interface components {
             initialMessages: string[];
             /** @description Per-agent credit limit (null = no limit) */
             creditLimit: number | null;
+            /** @description Days after its last message that a conversation is deleted (null = conversations are kept) */
+            conversationRetentionDays: number | null;
             /**
              * @description Credits consumed by this agent since the start of the current calendar month (UTC). Resets to 0 on the 1st of each month.
              * @example 1284
@@ -1383,7 +1385,7 @@ export interface components {
                 maxCallDurationSeconds?: number | null;
                 maxDailyCallsPerUser?: number | null;
                 /** @enum {string} */
-                model?: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
+                model?: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "gemini-helium" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
                 temperature?: number;
                 allowInterruptions?: boolean;
                 allowTextInput?: boolean;
@@ -1600,7 +1602,7 @@ export interface components {
              * @example gpt-6.1-terra
              * @enum {string}
              */
-            model?: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
+            model?: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "gemini-helium" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
             /**
              * @description Model temperature (0–1)
              * @example 0
@@ -1707,7 +1709,7 @@ export interface components {
              * @example gpt-6.1-terra
              * @enum {string}
              */
-            model?: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
+            model?: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "gemini-helium" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
             /** @description Temperature (0–1) */
             temp?: number;
             /** @description Whether a backup model replies when the agent's model provider is down */
@@ -1744,6 +1746,8 @@ export interface components {
             initialMessages?: string[];
             /** @description Per-agent credit limit (null = no limit) */
             creditLimit?: number | null;
+            /** @description Delete conversations this many days after their last message (null = keep them). Needs `chatlogs:delete`. Free plans and conversation-billed accounts can only send null. */
+            conversationRetentionDays?: number | null;
             /** @description Email notification settings (null = disable all notifications) */
             notificationsSettings?: {
                 /** @description Daily summary of new leads collected by this agent */
@@ -1894,7 +1898,7 @@ export interface components {
                  * @example gpt-6-luna
                  * @enum {string}
                  */
-                model?: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
+                model?: "gpt-oss-120b" | "gpt-oss-20b" | "gpt-5.5" | "gpt-6.1-sol" | "gpt-6.1-terra" | "gpt-6-luna" | "claude-opus-5-5" | "claude-sonnet-5-5" | "claude-haiku-5-5" | "gemini-3.1-pro" | "gemini-3.5-flash-lite" | "gemini-3.6-flash" | "gemini-3.8-flash" | "gemini-4-hydrogen" | "gemini-helium" | "grok-4.7" | "DeepSeek-V3.1" | "DeepSeek-R1" | "DeepSeek-V4-Flash" | "DeepSeek-V4.1-Flash" | "kimi-k2.6" | "mistral-medium-3.5" | "mistral-small-2603" | "glm-5.2" | "glm-5.3-flash" | "auto";
                 /**
                  * @description Randomness of voice responses (0–1). 0 = deterministic and focused, 1 = more varied and creative.
                  * @example 0
@@ -2380,6 +2384,18 @@ export interface components {
             webhookSecret?: string;
             /** @description Optional user ID to associate with a new conversation. Only applied when creating a new conversation (no conversationId). Once set, a conversation's userId is immutable — this field is ignored for existing conversations. Must contain only URL-safe characters (letters, digits, hyphens, underscores, dots). */
             userId?: string;
+            /** @description Optional session ID. Does not affect the reply. */
+            session_id?: string;
+            /** @description Optional turn ID. Does not affect the reply. */
+            turn_id?: string;
+            /** @description Optional seller ID. Does not affect the reply. */
+            seller_id?: string;
+            /** @description Optional buyer ID. Does not affect the reply. */
+            buyer_id?: string;
+            /** @description Optional ID of where the message came from. Does not affect the reply. */
+            source_id?: string;
+            /** @description Optional URL of the page the user is on. Does not affect the reply. */
+            page_url?: string;
         };
         RetryRequest: {
             /**
@@ -3619,10 +3635,27 @@ export interface components {
              */
             subject: string;
             /**
-             * @description The first message body, written as a reply authored by the customer (1-10,000 characters)
+             * @description The first message body (1-10,000 characters): the customer's reply, or an internal note when `descriptionType` is `note`.
              * @example Customer cannot export orders.
              */
             description: string;
+            /**
+             * @description `reply` (default): the description is the customer's first message. `note`: an internal note by the team member in descriptionAuthorId / descriptionAuthorEmail, never sent to the customer.
+             * @example note
+             * @enum {string}
+             */
+            descriptionType?: "reply" | "note";
+            /**
+             * Format: uuid
+             * @description Platform user id of the team member who wrote the note. With `descriptionType: note`, provide exactly one of descriptionAuthorId / descriptionAuthorEmail.
+             */
+            descriptionAuthorId?: string;
+            /**
+             * Format: email
+             * @description Email of the team member who wrote the note (case-insensitive). With `descriptionType: note`, provide exactly one of descriptionAuthorId / descriptionAuthorEmail.
+             * @example sam@example.com
+             */
+            descriptionAuthorEmail?: string;
             customer: components["schemas"]["CreateTicketCustomer"];
             /**
              * Format: uuid
@@ -11502,20 +11535,12 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API. */
+            /** @description Forbidden */
             403: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "error": {
-                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                     *         "message": "A Hobby plan or higher is required to access the API"
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
@@ -11536,7 +11561,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
-            /** @description The requested statusId/assignee/teamId/tags/customFields either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets. */
+            /** @description The requested statusId/assignee/teamId/tags/customFields/note author either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets. */
             422: {
                 headers: {
                     [name: string]: unknown;

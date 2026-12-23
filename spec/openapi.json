@@ -480,6 +480,7 @@
               "gemini-3.6-flash",
               "gemini-3.8-flash",
               "gemini-4-hydrogen",
+              "gemini-helium",
               "grok-4.7",
               "DeepSeek-V3.1",
               "DeepSeek-R1",
@@ -649,6 +650,15 @@
               "null"
             ],
             "description": "Per-agent credit limit (null = no limit)"
+          },
+          "conversationRetentionDays": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 30,
+            "maximum": 1095,
+            "description": "Days after its last message that a conversation is deleted (null = conversations are kept)"
           },
           "creditsUsed": {
             "type": "integer",
@@ -847,6 +857,7 @@
                   "gemini-3.6-flash",
                   "gemini-3.8-flash",
                   "gemini-4-hydrogen",
+                  "gemini-helium",
                   "grok-4.7",
                   "DeepSeek-V3.1",
                   "DeepSeek-R1",
@@ -1053,6 +1064,7 @@
           "suggestedMessages",
           "initialMessages",
           "creditLimit",
+          "conversationRetentionDays",
           "creditsUsed",
           "notificationsSettings",
           "ipRateLimits",
@@ -1616,6 +1628,7 @@
               "gemini-3.6-flash",
               "gemini-3.8-flash",
               "gemini-4-hydrogen",
+              "gemini-helium",
               "grok-4.7",
               "DeepSeek-V3.1",
               "DeepSeek-R1",
@@ -2108,6 +2121,7 @@
               "gemini-3.6-flash",
               "gemini-3.8-flash",
               "gemini-4-hydrogen",
+              "gemini-helium",
               "grok-4.7",
               "DeepSeek-V3.1",
               "DeepSeek-R1",
@@ -2265,6 +2279,15 @@
               "null"
             ],
             "description": "Per-agent credit limit (null = no limit)"
+          },
+          "conversationRetentionDays": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 30,
+            "maximum": 1095,
+            "description": "Delete conversations this many days after their last message (null = keep them). Needs `chatlogs:delete`. Free plans and conversation-billed accounts can only send null."
           },
           "notificationsSettings": {
             "type": [
@@ -2682,6 +2705,7 @@
                   "gemini-3.6-flash",
                   "gemini-3.8-flash",
                   "gemini-4-hydrogen",
+                  "gemini-helium",
                   "grok-4.7",
                   "DeepSeek-V3.1",
                   "DeepSeek-R1",
@@ -3864,6 +3888,36 @@
             "maxLength": 128,
             "pattern": "^[a-zA-Z0-9._-]+$",
             "description": "Optional user ID to associate with a new conversation. Only applied when creating a new conversation (no conversationId). Once set, a conversation's userId is immutable — this field is ignored for existing conversations. Must contain only URL-safe characters (letters, digits, hyphens, underscores, dots)."
+          },
+          "session_id": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Optional session ID. Does not affect the reply."
+          },
+          "turn_id": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Optional turn ID. Does not affect the reply."
+          },
+          "seller_id": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Optional seller ID. Does not affect the reply."
+          },
+          "buyer_id": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Optional buyer ID. Does not affect the reply."
+          },
+          "source_id": {
+            "type": "string",
+            "maxLength": 128,
+            "description": "Optional ID of where the message came from. Does not affect the reply."
+          },
+          "page_url": {
+            "type": "string",
+            "maxLength": 2048,
+            "description": "Optional URL of the page the user is on. Does not affect the reply."
           }
         }
       },
@@ -7492,8 +7546,28 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 10000,
-            "description": "The first message body, written as a reply authored by the customer (1-10,000 characters)",
+            "description": "The first message body (1-10,000 characters): the customer's reply, or an internal note when `descriptionType` is `note`.",
             "example": "Customer cannot export orders."
+          },
+          "descriptionType": {
+            "type": "string",
+            "enum": [
+              "reply",
+              "note"
+            ],
+            "description": "`reply` (default): the description is the customer's first message. `note`: an internal note by the team member in descriptionAuthorId / descriptionAuthorEmail, never sent to the customer.",
+            "example": "note"
+          },
+          "descriptionAuthorId": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Platform user id of the team member who wrote the note. With `descriptionType: note`, provide exactly one of descriptionAuthorId / descriptionAuthorEmail."
+          },
+          "descriptionAuthorEmail": {
+            "type": "string",
+            "format": "email",
+            "description": "Email of the team member who wrote the note (case-insensitive). With `descriptionType: note`, provide exactly one of descriptionAuthorId / descriptionAuthorEmail.",
+            "example": "sam@example.com"
           },
           "customer": {
             "$ref": "#/components/schemas/CreateTicketCustomer"
@@ -19059,7 +19133,7 @@
           "Helpdesk"
         ],
         "summary": "Create a ticket",
-        "description": "Creates a ticket on behalf of a customer. Unless an assignee is provided, the ticket is auto-assigned via the agent's routing rules.",
+        "description": "Creates a ticket on behalf of a customer. Unless an assignee is provided, the ticket is auto-assigned via the agent's routing rules. With `descriptionType: note` the ticket opens with an internal note instead of a customer message; replies posted later with createTicketMessage are still emailed to the customer.",
         "security": [
           {
             "bearerAuth": []
@@ -19132,16 +19206,30 @@
             }
           },
           "403": {
-            "description": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+            "description": "Forbidden",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 },
-                "example": {
-                  "error": {
-                    "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
-                    "message": "A Hobby plan or higher is required to access the API"
+                "examples": {
+                  "SUBSCRIPTION_API_RESTRICTED_PLAN": {
+                    "summary": "Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API.",
+                    "value": {
+                      "error": {
+                        "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                        "message": "A Hobby plan or higher is required to access the API"
+                      }
+                    }
+                  },
+                  "AUTHOR_NOT_CALLER": {
+                    "summary": "On calls made through a connected app, the authorId or authorEmail must be the signed-in user.",
+                    "value": {
+                      "error": {
+                        "code": "AUTHOR_NOT_CALLER",
+                        "message": "Messages can only be posted as yourself"
+                      }
+                    }
                   }
                 }
               }
@@ -19164,7 +19252,7 @@
             }
           },
           "422": {
-            "description": "The requested statusId/assignee/teamId/tags/customFields either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets.",
+            "description": "The requested statusId/assignee/teamId/tags/customFields/note author either doesn't belong to this agent or account, or (for the assignee) was not found or can't be assigned tickets.",
             "content": {
               "application/json": {
                 "schema": {
@@ -19240,6 +19328,15 @@
                       "error": {
                         "code": "TICKET_INVALID_CUSTOM_FIELD_VALUE",
                         "message": "A custom field value is invalid"
+                      }
+                    }
+                  },
+                  "TEAM_MEMBER_NOT_FOUND": {
+                    "summary": "The authorId or authorEmail does not resolve to a member of your account. Authors must be existing team members.",
+                    "value": {
+                      "error": {
+                        "code": "TEAM_MEMBER_NOT_FOUND",
+                        "message": "No team member matches the provided author"
                       }
                     }
                   }

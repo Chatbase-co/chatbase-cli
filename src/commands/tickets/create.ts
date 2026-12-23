@@ -40,9 +40,31 @@ export default class TicketsCreate extends AgentCommand {
                 'Custom field as key=value, key being a field id or name (repeatable; string values only, use --data for numbers, booleans, lists). See `chatbase helpdesk fields`',
             multiple: true
         }),
+        note: Flags.boolean({
+            description:
+                'Open the ticket with the description as an internal note (never sent to the customer) instead of a customer message. Needs --note-author-id or --note-author-email',
+            relationships: [
+                {
+                    type: 'some',
+                    flags: ['note-author-id', 'note-author-email']
+                }
+            ]
+        }),
+        'note-author-id': Flags.string({
+            description:
+                'Platform user id of the team member who wrote the note (with --note; exclusive with --note-author-email)',
+            exclusive: ['note-author-email'],
+            dependsOn: ['note']
+        }),
+        'note-author-email': Flags.string({
+            description:
+                'Email of the team member who wrote the note (with --note; exclusive with --note-author-id)',
+            exclusive: ['note-author-id'],
+            dependsOn: ['note']
+        }),
         data: Flags.string({
             description:
-                'JSON body (@file, @-, or inline). Fields: subject, description, customer, statusId, statusCategory, assigneeId, assigneeEmail, teamId, priority, tags, customFields'
+                'JSON body (@file, @-, or inline). Fields: subject, description, descriptionType, descriptionAuthorId, descriptionAuthorEmail, customer, statusId, statusCategory, assigneeId, assigneeEmail, teamId, priority, tags, customFields'
         })
     }
 
@@ -59,6 +81,13 @@ export default class TicketsCreate extends AgentCommand {
             ...(flags.tag && { tags: flags.tag }),
             ...(customFields && { customFields }),
             ...(flags.subject && { subject: flags.subject }),
+            ...(flags.note && { descriptionType: 'note' }),
+            ...(flags['note-author-id'] && {
+                descriptionAuthorId: flags['note-author-id']
+            }),
+            ...(flags['note-author-email'] && {
+                descriptionAuthorEmail: flags['note-author-email']
+            }),
             ...(flags.priority && { priority: flags.priority }),
             ...(customerEmail && {
                 customer: {
