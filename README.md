@@ -648,26 +648,30 @@ Update an existing agent
 USAGE
   $ chatbase agents update [AGENTID] [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name
     <value> | -a <value>] [-f <value>...] [--name <value>] [--instructions <value>] [--model <value>] [--model-fallback]
-    [--data <value>]
+    [--retention-days <value> | --keep-conversations] [--data <value>]
 
 ARGUMENTS
   [AGENTID]  Agent ID
 
 FLAGS
-  -a, --agent=<value>         Agent ID (or set CHATBASE_AGENT_ID)
-  -f, --field=<value>...      Set a body field: -f key=value (repeatable)
-  -q, --quiet                 Suppress non-essential output
-      --agent-name=<value>    Agent display name (looked up to an ID)
-      --data=<value>          JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp,
-                              modelFallbackEnabled, allowedDomains, isDirectIframeAccessBlocked
-      --instructions=<value>  System instructions
-      --model=<value>         Model ID
-      --[no-]model-fallback   Use a backup model when the agent's model provider is down (--no-model-fallback to
-                              disable)
-      --name=<value>          Agent name
-      --no-color              Disable colored output
-      --no-input              Never prompt; fail instead
-      --verbose               Verbose diagnostics
+  -a, --agent=<value>           Agent ID (or set CHATBASE_AGENT_ID)
+  -f, --field=<value>...        Set a body field: -f key=value (repeatable)
+  -q, --quiet                   Suppress non-essential output
+      --agent-name=<value>      Agent display name (looked up to an ID)
+      --data=<value>            JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp,
+                                modelFallbackEnabled, allowedDomains, isDirectIframeAccessBlocked,
+                                conversationRetentionDays
+      --instructions=<value>    System instructions
+      --keep-conversations      Turn off conversation auto-deletion (sends conversationRetentionDays: null)
+      --model=<value>           Model ID
+      --[no-]model-fallback     Use a backup model when the agent's model provider is down (--no-model-fallback to
+                                disable)
+      --name=<value>            Agent name
+      --no-color                Disable colored output
+      --no-input                Never prompt; fail instead
+      --retention-days=<value>  Delete conversations this many days after their last message (30-1095). Needs
+                                chatlogs:delete; free plans cannot set it
+      --verbose                 Verbose diagnostics
 
 OUTPUT FLAGS
   --json   Output raw API JSON
@@ -680,6 +684,8 @@ EXAMPLES
   $ chatbase agents update agt_123 --name "New Name"
 
   $ chatbase agents update --name "New Name"
+
+  $ chatbase agents update agt_123 --retention-days 90
 
   $ chatbase agents update agt_123 --data @agent.json
 ```
@@ -2644,27 +2650,35 @@ Create a helpdesk ticket
 USAGE
   $ chatbase tickets create [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
     <value>] [-f <value>...] [--subject <value>] [--customer-name <value> --customer-email <value>] [--priority
-    none|low|normal|high|urgent] [--tag <value>...] [--custom-field <value>...] [--data <value>]
+    none|low|normal|high|urgent] [--tag <value>...] [--custom-field <value>...] [--note-author-id <value> --note]
+    [--note-author-email <value> ] [--data <value>]
 
 FLAGS
-  -a, --agent=<value>            Agent ID (or set CHATBASE_AGENT_ID)
-  -f, --field=<value>...         Set a body field: -f key=value (repeatable)
-  -q, --quiet                    Suppress non-essential output
-      --agent-name=<value>       Agent display name (looked up to an ID)
-      --custom-field=<value>...  Custom field as key=value, key being a field id or name (repeatable; string values
-                                 only, use --data for numbers, booleans, lists). See `chatbase helpdesk fields`
-      --customer-email=<value>   Customer email — builds the required customer object (alternative to customer in
-                                 --data)
-      --customer-name=<value>    Customer display name, used only when the email creates a new customer record
-      --data=<value>             JSON body (@file, @-, or inline). Fields: subject, description, customer, statusId,
-                                 statusCategory, assigneeId, assigneeEmail, teamId, priority, tags, customFields
-      --no-color                 Disable colored output
-      --no-input                 Never prompt; fail instead
-      --priority=<option>        Ticket priority (defaults to none when omitted)
-                                 <options: none|low|normal|high|urgent>
-      --subject=<value>          Ticket subject
-      --tag=<value>...           Name of an existing tag to add (repeatable, max 20)
-      --verbose                  Verbose diagnostics
+  -a, --agent=<value>              Agent ID (or set CHATBASE_AGENT_ID)
+  -f, --field=<value>...           Set a body field: -f key=value (repeatable)
+  -q, --quiet                      Suppress non-essential output
+      --agent-name=<value>         Agent display name (looked up to an ID)
+      --custom-field=<value>...    Custom field as key=value, key being a field id or name (repeatable; string values
+                                   only, use --data for numbers, booleans, lists). See `chatbase helpdesk fields`
+      --customer-email=<value>     Customer email — builds the required customer object (alternative to customer in
+                                   --data)
+      --customer-name=<value>      Customer display name, used only when the email creates a new customer record
+      --data=<value>               JSON body (@file, @-, or inline). Fields: subject, description, descriptionType,
+                                   descriptionAuthorId, descriptionAuthorEmail, customer, statusId, statusCategory,
+                                   assigneeId, assigneeEmail, teamId, priority, tags, customFields
+      --no-color                   Disable colored output
+      --no-input                   Never prompt; fail instead
+      --note                       Open the ticket with the description as an internal note (never sent to the customer)
+                                   instead of a customer message. Needs --note-author-id or --note-author-email
+      --note-author-email=<value>  Email of the team member who wrote the note (with --note; exclusive with
+                                   --note-author-id)
+      --note-author-id=<value>     Platform user id of the team member who wrote the note (with --note; exclusive with
+                                   --note-author-email)
+      --priority=<option>          Ticket priority (defaults to none when omitted)
+                                   <options: none|low|normal|high|urgent>
+      --subject=<value>            Ticket subject
+      --tag=<value>...             Name of an existing tag to add (repeatable, max 20)
+      --verbose                    Verbose diagnostics
 
 OUTPUT FLAGS
   --json   Output raw API JSON

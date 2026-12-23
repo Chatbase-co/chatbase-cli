@@ -140,6 +140,31 @@ describe('chatbase agents update', () => {
         expect(err.mock.calls.join('')).toContain('Updated agent agt_1')
     })
 
+    it('sends conversationRetentionDays from --retention-days and null from --keep-conversations', async () => {
+        const sent: string[] = []
+        mock.get(BASE)
+            .intercept({ path: '/api/v2/agents/agt_1', method: 'PUT' })
+            .reply(200, (opts) => {
+                sent.push(bodyText(opts.body))
+                return { success: true }
+            })
+            .times(2)
+        vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+        await AgentsUpdate.run(
+            ['agt_1', '--retention-days', '90'],
+            process.cwd()
+        )
+        await AgentsUpdate.run(['agt_1', '--keep-conversations'], process.cwd())
+        expect(JSON.parse(sent[0])).toEqual({ conversationRetentionDays: 90 })
+        expect(JSON.parse(sent[1])).toEqual({ conversationRetentionDays: null })
+    })
+
+    it('rejects --retention-days outside 30-1095 locally', async () => {
+        await expect(
+            AgentsUpdate.run(['agt_1', '--retention-days', '7'], process.cwd())
+        ).rejects.toMatchObject({ oclif: { exit: 2 } })
+    })
+
     it('sends modelFallbackEnabled from --no-model-fallback', async () => {
         let sentBody = ''
         mock.get(BASE)

@@ -13,6 +13,7 @@ export default class AgentsUpdate extends AgentCommand {
     static override examples = [
         '<%= config.bin %> agents update agt_123 --name "New Name"',
         '<%= config.bin %> agents update --name "New Name"',
+        '<%= config.bin %> agents update agt_123 --retention-days 90',
         '<%= config.bin %> agents update agt_123 --data @agent.json'
     ]
     static override args = {
@@ -29,9 +30,21 @@ export default class AgentsUpdate extends AgentCommand {
                 "Use a backup model when the agent's model provider is down (--no-model-fallback to disable)",
             allowNo: true
         }),
+        'retention-days': Flags.integer({
+            description:
+                'Delete conversations this many days after their last message (30-1095). Needs chatlogs:delete; free plans cannot set it',
+            min: 30,
+            max: 1095,
+            exclusive: ['keep-conversations']
+        }),
+        'keep-conversations': Flags.boolean({
+            description:
+                'Turn off conversation auto-deletion (sends conversationRetentionDays: null)',
+            exclusive: ['retention-days']
+        }),
         data: Flags.string({
             description:
-                'JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp, modelFallbackEnabled, allowedDomains, isDirectIframeAccessBlocked'
+                'JSON body (@file, @-, or inline). Fields: name, instructions, model, visibility, temp, modelFallbackEnabled, allowedDomains, isDirectIframeAccessBlocked, conversationRetentionDays'
         })
     }
 
@@ -49,6 +62,12 @@ export default class AgentsUpdate extends AgentCommand {
             ...(flags.model ? { model: flags.model } : {}),
             ...(flags['model-fallback'] !== undefined
                 ? { modelFallbackEnabled: flags['model-fallback'] }
+                : {}),
+            ...(flags['retention-days'] !== undefined
+                ? { conversationRetentionDays: flags['retention-days'] }
+                : {}),
+            ...(flags['keep-conversations']
+                ? { conversationRetentionDays: null }
                 : {})
         }
         const client = this.apiClient(flags)

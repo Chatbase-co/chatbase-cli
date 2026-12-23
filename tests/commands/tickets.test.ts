@@ -125,6 +125,48 @@ describe('chatbase tickets get', () => {
 })
 
 describe('chatbase tickets create', () => {
+    it('sends an internal-note description with the author email', async () => {
+        let sentBody = ''
+        mock.get(BASE)
+            .intercept({
+                path: '/api/v2/agents/agt_1/helpdesk/tickets',
+                method: 'POST'
+            })
+            .reply(201, (opts) => {
+                sentBody = bodyText(opts.body)
+                return { ...ticketListItem, ticketNumber: 5 }
+            })
+        vi.spyOn(process.stdout, 'write').mockReturnValue(true)
+        vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+        await TicketsCreate.run(
+            [
+                '--subject',
+                'Call notes',
+                '-f',
+                'description=Called the customer.',
+                '--customer-email',
+                'jane@example.com',
+                '--note',
+                '--note-author-email',
+                'sam@example.com'
+            ],
+            process.cwd()
+        )
+        expect(JSON.parse(sentBody)).toMatchObject({
+            descriptionType: 'note',
+            descriptionAuthorEmail: 'sam@example.com'
+        })
+    })
+
+    it('rejects --note without an author', async () => {
+        await expect(
+            TicketsCreate.run(
+                ['--subject', 'x', '--customer-email', 'a@b.co', '--note'],
+                process.cwd()
+            )
+        ).rejects.toMatchObject({ oclif: { exit: 2 } })
+    })
+
     it('POSTs a merged body and prints the bare ticket number', async () => {
         let sentBody = ''
         mock.get(BASE)
