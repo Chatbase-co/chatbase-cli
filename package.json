@@ -97,6 +97,9 @@
             "collected-data": {
                 "description": "List data saved by Collect data actions"
             },
+            "leads": {
+                "description": "List leads collected by an agent"
+            },
             "config": {
                 "description": "Manage CLI configuration (agent, timeout)"
             }

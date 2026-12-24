@@ -441,9 +441,29 @@ export interface paths {
         };
         /**
          * List collected data
-         * @description Returns the data an agent's Collect data Actions have saved, newest first. Filter by Action with `actionId` and by submission time with `startDate` / `endDate`. Supports cursor-based pagination.
+         * @description Data the agent's Collect data Actions saved, newest first. Leads are on `listLeads`.
          */
         get: operations["listCollectedData"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/agents/{agentId}/leads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List leads
+         * @description Leads from the Collect Leads Action, WhatsApp, Messenger and Instagram, newest first. Collect data submissions are on `listCollectedData`.
+         */
+        get: operations["listLeads"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2755,6 +2775,38 @@ export interface components {
             createdAt: number;
         };
         CollectedDataPaginationMeta: {
+            /** @description Cursor for the next page, or null if no more pages */
+            cursor: string | null;
+            /** @description Whether more results are available */
+            hasMore: boolean;
+        };
+        ListLeadsResponse: {
+            data: components["schemas"]["Lead"][];
+            pagination: components["schemas"]["LeadsPaginationMeta"];
+        };
+        Lead: {
+            /** @description Lead ID */
+            id: number;
+            /** @description ID of the conversation the lead was collected in. Null when there is none or it has been deleted. */
+            conversationId: string | null;
+            /** @description Null when the agent redacts customer data. */
+            name: string | null;
+            /** @description Null when the agent redacts customer data. */
+            email: string | null;
+            /** @description Null when the agent redacts customer data. */
+            phone: string | null;
+            /** @description WhatsApp username, for leads collected on WhatsApp. Null when the agent redacts customer data. */
+            whatsappUsername: string | null;
+            /** @description Profile link, for leads collected on a social channel. Null when the agent redacts customer data. */
+            profileUrl: string | null;
+            /** @description Values of the extra fields configured on the Collect Leads Action, keyed by field name, plus the visitor's UTM values when UTM hidden fields is on. Null when the agent redacts customer data. */
+            customFields: {
+                [key: string]: unknown;
+            } | null;
+            /** @description Unix epoch timestamp (seconds) */
+            createdAt: number;
+        };
+        LeadsPaginationMeta: {
             /** @description Cursor for the next page, or null if no more pages */
             cursor: string | null;
             /** @description Whether more results are available */
@@ -7821,9 +7873,9 @@ export interface operations {
                 limit?: number;
                 /** @description Return only submissions collected by the Action with this ID */
                 actionId?: string;
-                /** @description Only return submissions created after this point. Accepts a calendar date (`YYYY-MM-DD`, interpreted as the start of that day in UTC) or an ISO 8601 date-time. */
+                /** @description Created after this. `YYYY-MM-DD` (UTC) or ISO 8601. */
                 startDate?: string;
-                /** @description Only return submissions created at or before this point. Accepts a calendar date (`YYYY-MM-DD`, interpreted as the *end* of that day in UTC, so the day itself is included) or an ISO 8601 date-time. */
+                /** @description Created at or before this. `YYYY-MM-DD` (UTC, day included) or ISO 8601. */
                 endDate?: string;
             };
             header?: never;
@@ -7842,6 +7894,132 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ListCollectedDataResponse"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                     *         "message": "A Hobby plan or higher is required to access the API"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNDER_MAINTENANCE",
+                     *         "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listLeads: {
+        parameters: {
+            query?: {
+                /** @description Opaque cursor from a previous response to fetch the next page */
+                cursor?: string;
+                /** @description Number of items per page (1 to 100, default 20) */
+                limit?: number;
+                /** @description Created after this. `YYYY-MM-DD` (UTC) or ISO 8601. */
+                startDate?: string;
+                /** @description Created before this. `YYYY-MM-DD` (UTC, day included) or ISO 8601. */
+                endDate?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The agent ID */
+                agentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Leads, newest first */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ListLeadsResponse"];
                 };
             };
             /** @description Invalid request */
