@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.22.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.21.0...v0.22.0) (2026-12-24)
+
+
+### Features
+
+* **leads:** add leads list command ([c0f5c47](https://github.com/Chatbase-co/chatbase-cli/commit/c0f5c47a7024e5ac02a2acacf25d6ca75520e364))
+* **leads:** add leads list command ([540bb7e](https://github.com/Chatbase-co/chatbase-cli/commit/540bb7ea4a199be056622217beb4fa7c8004e3a4))
+
 ## [0.21.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.20.0...v0.21.0) (2026-12-23)
 
 
