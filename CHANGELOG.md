@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.22.1](https://github.com/Chatbase-co/chatbase-cli/compare/v0.22.0...v0.22.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* pin the update check to the npm registry ([8e356ee](https://github.com/Chatbase-co/chatbase-cli/commit/8e356eeccb9ab35936aae54eed980a45e47c696a))
+* pin the update check to the npm registry ([71cd2b5](https://github.com/Chatbase-co/chatbase-cli/commit/71cd2b5c43549a9cf36ef22353fc4098ee626465))
+
 ## [0.22.0](https://github.com/Chatbase-co/chatbase-cli/compare/v0.21.0...v0.22.0) (2026-12-24)
 
 
