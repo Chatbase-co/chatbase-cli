@@ -136,6 +136,7 @@ Run `npm uninstall -g chatbase`, then remove `~/.config/chatbase`, `~/.local/sta
 * [`chatbase helpdesk fields`](#chatbase-helpdesk-fields)
 * [`chatbase helpdesk statuses`](#chatbase-helpdesk-statuses)
 * [`chatbase helpdesk teams`](#chatbase-helpdesk-teams)
+* [`chatbase leads list`](#chatbase-leads-list)
 * [`chatbase messages feedback [MESSAGEID]`](#chatbase-messages-feedback-messageid)
 * [`chatbase messages list`](#chatbase-messages-list)
 * [`chatbase procedures create`](#chatbase-procedures-create)
@@ -2125,6 +2126,48 @@ EXAMPLES
 ```
 
 _See code: [src/commands/helpdesk/teams.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.21.0/src/commands/helpdesk/teams.ts)_
+
+## `chatbase leads list`
+
+List leads collected by an agent
+
+```
+USAGE
+  $ chatbase leads list [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
+    <value>] [--limit <value>] [--cursor <value>] [--all] [--start-date <value>] [--end-date <value>]
+
+FLAGS
+  -a, --agent=<value>       Agent ID (or set CHATBASE_AGENT_ID)
+  -q, --quiet               Suppress non-essential output
+      --agent-name=<value>  Agent display name (looked up to an ID)
+      --all                 Fetch every page
+      --cursor=<value>      Pagination cursor from a previous page
+      --end-date=<value>    Created before this YYYY-MM-DD date (UTC, day included) or ISO 8601 date-time
+      --limit=<value>       Maximum items per page
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --start-date=<value>  Created after this YYYY-MM-DD date (UTC) or ISO 8601 date-time
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  List leads collected by an agent
+
+  Lists leads newest first, from the Collect Leads action, WhatsApp, Messenger and Instagram. Contact fields are empty
+  when the agent redacts customer data. Collect data submissions are under `chatbase collected-data list`.
+
+EXAMPLES
+  $ chatbase leads list -a agt_123
+
+  $ chatbase leads list -a agt_123 --start-date 2026-11-01 --end-date 2026-11-30
+
+  $ chatbase leads list -a agt_123 --all --json
+```
+
+_See code: [src/commands/leads/list.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.21.0/src/commands/leads/list.ts)_
 
 ## `chatbase messages feedback [MESSAGEID]`
 
