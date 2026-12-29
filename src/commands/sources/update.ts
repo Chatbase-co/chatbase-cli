@@ -26,7 +26,6 @@ export default class SourcesUpdate extends AgentCommand {
         sourceId: Args.string({ required: true, description: 'Source ID' })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         ...bodyFieldFlags,
         data: Flags.string({
             description:

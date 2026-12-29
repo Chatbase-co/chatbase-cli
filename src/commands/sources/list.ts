@@ -10,7 +10,6 @@ export default class SourcesList extends ListCommand {
         '<%= config.bin %> sources list -a agt_123 --all --json'
     ]
     static override flags = {
-        ...ListCommand.baseFlags,
         type: Flags.string({
             description: 'Filter by source type'
         }),

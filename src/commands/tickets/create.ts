@@ -15,7 +15,6 @@ export default class TicketsCreate extends AgentCommand {
         '<%= config.bin %> tickets create --subject "Export failing" --data \'{"description":"Customer cannot export.","customer":{"email":"jane@example.com"}}\' -a agt_123'
     ]
     static override flags = {
-        ...AgentCommand.baseFlags,
         ...bodyFieldFlags,
         subject: Flags.string({ description: 'Ticket subject' }),
         'customer-email': Flags.string({

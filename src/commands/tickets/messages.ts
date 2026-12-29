@@ -37,7 +37,6 @@ export default class TicketsMessages extends ListCommand {
         })
     }
     static override flags = {
-        ...ListCommand.baseFlags,
         ticket: Flags.integer({
             description: 'Ticket number'
         }),

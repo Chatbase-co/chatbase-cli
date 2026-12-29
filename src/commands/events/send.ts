@@ -27,7 +27,6 @@ export default class EventsSend extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         'external-id': Flags.string({
             description:
                 'Person to record the event about, by your own ID (exactly one of --external-id/--email/--phone/--run-id)',

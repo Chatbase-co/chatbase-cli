@@ -41,7 +41,6 @@ export default class AuthLogin extends BaseCommand {
         'cat key.txt | <%= config.bin %> auth login --with-token'
     ]
     static override flags = {
-        ...BaseCommand.baseFlags,
         'with-token': Flags.boolean({
             description: 'Read the API key from stdin'
         }),

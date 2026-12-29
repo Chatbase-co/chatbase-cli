@@ -10,7 +10,6 @@ export default class ChatRetry extends AgentCommand {
         '<%= config.bin %> chat retry --conversation c_123 -a agt_123 --message-id msg_456 --no-stream'
     ]
     static override flags = {
-        ...AgentCommand.baseFlags,
         conversation: Flags.string({
             description: 'The conversation ID to retry in',
             required: true

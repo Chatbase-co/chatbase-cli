@@ -52,7 +52,6 @@ export default class AgentsAnalytics extends AgentCommand {
         '<%= config.bin %> agents analytics -a agt_123 --start-date 2026-10-01 --end-date 2026-10-31 --time-zone America/New_York --json'
     ]
     static override flags = {
-        ...AgentCommand.baseFlags,
         'start-date': Flags.string({
             description:
                 'Range start (YYYY-MM-DD or ISO 8601); defaults to 7 days before --end-date'

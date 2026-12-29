@@ -16,7 +16,6 @@ export default class MessagesList extends ListCommand {
         '<%= config.bin %> messages list --conversation conv_123 -a agt_123 --all --json'
     ]
     static override flags = {
-        ...ListCommand.baseFlags,
         conversation: Flags.string({
             required: true,
             description: 'Conversation ID'

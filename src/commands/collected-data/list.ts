@@ -27,7 +27,6 @@ export default class CollectedDataList extends ListCommand {
         '<%= config.bin %> collected-data list -a agt_123 --all --json'
     ]
     static override flags = {
-        ...ListCommand.baseFlags,
         'action-id': Flags.string({
             description: 'Only submissions collected by this action (UUID)'
         }),

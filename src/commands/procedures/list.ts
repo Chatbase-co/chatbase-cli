@@ -12,7 +12,6 @@ export default class ProceduresList extends ListCommand {
         '<%= config.bin %> procedures list -a agt_123',
         '<%= config.bin %> procedures list -a agt_123 --all --json'
     ]
-    static override flags = { ...ListCommand.baseFlags }
 
     async run(): Promise<void> {
         const { flags } = await this.parse(ProceduresList)

@@ -21,7 +21,6 @@ export default class AgentsStyles extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         ...bodyFieldFlags,
         data: Flags.string({
             required: true,

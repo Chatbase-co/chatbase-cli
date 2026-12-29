@@ -9,7 +9,6 @@ export default class ConfigList extends BaseCommand {
     static override description =
         'List every resolved CLI configuration value and its source'
     static override examples = ['<%= config.bin %> config list']
-    static override flags = { ...BaseCommand.baseFlags }
 
     protected override requireAuth = false
 

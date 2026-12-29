@@ -10,7 +10,6 @@ const COLUMNS: Column[] = [
 export default class HelpdeskTeams extends AgentCommand {
     static override description = 'List helpdesk teams for an agent'
     static override examples = ['<%= config.bin %> helpdesk teams -a agt_123']
-    static override flags = { ...AgentCommand.baseFlags }
 
     async run(): Promise<void> {
         const { flags } = await this.parse(HelpdeskTeams)

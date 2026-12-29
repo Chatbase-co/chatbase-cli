@@ -21,7 +21,6 @@ export default class ActionsUpdate extends AgentCommand {
         actionId: Args.string({ required: true, description: 'Action ID' })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         ...bodyFieldFlags,
         name: Flags.string({
             description:

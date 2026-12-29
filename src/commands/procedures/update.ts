@@ -22,7 +22,6 @@ export default class ProceduresUpdate extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         ...stepFlags,
         name: Flags.string({
             description:

@@ -23,5 +23,3 @@ export const configFile = () => path.join(configDir(), 'config.json')
 export const stateDir = () =>
     path.join(xdg('XDG_STATE_HOME', '.local/state'), 'chatbase')
 export const logsDir = () => path.join(stateDir(), 'logs')
-export const cacheDir = () =>
-    path.join(xdg('XDG_CACHE_HOME', '.cache'), 'chatbase')

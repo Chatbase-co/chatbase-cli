@@ -12,7 +12,6 @@ export default class SourcesSummary extends AgentCommand {
     static override description =
         'Show aggregated source counts and sizes for an agent'
     static override examples = ['<%= config.bin %> sources summary -a agt_123']
-    static override flags = { ...AgentCommand.baseFlags }
 
     async run(): Promise<void> {
         const { flags } = await this.parse(SourcesSummary)

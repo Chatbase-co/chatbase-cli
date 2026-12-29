@@ -66,7 +66,6 @@ export default class ConversationsSearch extends ListCommand {
         })
     }
     static override flags = {
-        ...ListCommand.baseFlags,
         limit: Flags.integer({
             description: 'Maximum items per page (1–25, default 25)',
             min: 1,

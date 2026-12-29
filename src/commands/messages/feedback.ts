@@ -21,7 +21,6 @@ export default class MessagesFeedback extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         conversation: Flags.string({
             required: true,
             description: 'Conversation ID'

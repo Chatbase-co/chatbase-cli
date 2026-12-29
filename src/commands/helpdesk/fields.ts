@@ -17,7 +17,6 @@ export default class HelpdeskFields extends AgentCommand {
     static override description =
         'List custom ticket fields (and select options) usable as customFields keys'
     static override examples = ['<%= config.bin %> helpdesk fields -a agt_123']
-    static override flags = { ...AgentCommand.baseFlags }
 
     async run(): Promise<void> {
         const { flags } = await this.parse(HelpdeskFields)

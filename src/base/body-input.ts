@@ -14,10 +14,6 @@ export async function readStdinToEnd(): Promise<string> {
     return raw
 }
 
-/**
- * Resolve @file, @- (stdin), or a literal string into its text content.
- * Shared core for both readBodyData (JSON) and readTextInput (free text).
- */
 async function resolveInput(value: string, flagName: string): Promise<string> {
     if (value === '@-') {
         if (process.stdin.isTTY)

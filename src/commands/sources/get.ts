@@ -11,7 +11,6 @@ export default class SourcesGet extends AgentCommand {
     static override args = {
         sourceId: Args.string({ required: true, description: 'Source ID' })
     }
-    static override flags = { ...AgentCommand.baseFlags }
 
     async run(): Promise<void> {
         const { args, flags } = await this.parse(SourcesGet)

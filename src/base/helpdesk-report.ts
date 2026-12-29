@@ -1,10 +1,6 @@
 import { Flags } from '@oclif/core'
-import { ListCommand } from './list-command.js'
 
-/** Flags shared by `helpdesk attendance` and `helpdesk activity`, which take
- * the same query and paging rules. */
 export const HELPDESK_REPORT_FLAGS = {
-    ...ListCommand.baseFlags,
     limit: Flags.integer({
         description: 'Maximum items per page (1–1000, default 100)',
         min: 1,

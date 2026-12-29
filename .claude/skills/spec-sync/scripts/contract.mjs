@@ -144,7 +144,7 @@ for (const file of commandFiles.sort()) {
             path.resolve('dist/commands', ...rel).replace(/\.ts$/, '.js')
         ).href
     )
-    const flags = mod.default?.flags ?? {}
+    const flags = { ...mod.default?.baseFlags, ...mod.default?.flags }
     const flagNames = Object.keys(flags)
     const argNames = Object.keys(mod.default?.args ?? {})
 
