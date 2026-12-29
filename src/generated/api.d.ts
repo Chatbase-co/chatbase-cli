@@ -245,7 +245,7 @@ export interface paths {
         put?: never;
         /**
          * Start a voice session
-         * @description Create a real-time voice session for an agent. Pass the response `data` to the Chatbase Voice SDK (`@chatbase-co/voice-sdk`) in your client: the SDK connects, publishes the microphone, and the agent joins automatically. Requires a plan with voice mode enabled; voice minutes consume message credits. Send `{}` when no options are needed.
+         * @description Create a real-time voice session for an agent. Pass the response `data` to the Chatbase Voice SDK (`@chatbase-co/voice-sdk`) in your client: the SDK connects, publishes the microphone, and the agent joins automatically. Requires a plan with voice mode enabled; each minute consumes message credits, or voice minutes if the account has the Extra voice minutes add-on. Send `{}` when no options are needed.
          */
         post: operations["createVoiceSession"];
         delete?: never;
@@ -598,7 +598,7 @@ export interface paths {
         };
         /**
          * Get an action
-         * @description Returns one action, including when the agent should use it, the fields it collects and the channels it can run on. When a Collect data action collects through a form, its fields are managed in the dashboard and are not listed. Other configuration is not included.
+         * @description Returns one action, including when the agent should use it, the fields it collects and the channels it can run on. When a Collect data or Shopify exchange action uses a form, its fields are managed in the dashboard and not listed. Other configuration is not included.
          */
         get: operations["getAction"];
         put?: never;
@@ -781,6 +781,86 @@ export interface paths {
          * @description Returns the teams configured for an agent, ordered by creation date. Exactly one team is marked as the default for the agent.
          */
         get: operations["listHelpdeskTeams"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/agents/{agentId}/helpdesk/business-hours": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List weekly business hours
+         * @description Returns the default weekly business hours and each set that a team uses, with their timezones and teams. The list is empty when nothing is saved. Holidays and exceptions are not included, so these hours alone can show a holiday as open. Read them from `/business-hours/exceptions`, or call `/business-hours/status` or `/business-hours/upcoming`, which apply them.
+         */
+        get: operations["listBusinessHours"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/agents/{agentId}/helpdesk/business-hours/exceptions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List holidays and exceptions
+         * @description Returns the holidays and exceptions that change the weekly business hours. The list is empty when none are saved. `/business-hours/status` and `/business-hours/upcoming` already apply them.
+         */
+        get: operations["listBusinessHoursExceptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/agents/{agentId}/helpdesk/business-hours/status": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get open or closed status
+         * @description Returns whether support is open and when that changes, with holidays and exceptions applied. Call it from your server, since the API key must stay secret.
+         */
+        get: operations["getBusinessHoursStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/agents/{agentId}/helpdesk/business-hours/upcoming": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get upcoming business hours
+         * @description Returns the hours of each day starting today, with holidays and exceptions applied. Closed days are included with empty `hours`.
+         */
+        get: operations["getUpcomingBusinessHours"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1010,7 +1090,7 @@ export interface paths {
         };
         /**
          * List active user analytics
-         * @description Returns daily and weekly active users per agent and UTC day, as in the dashboard Active users card. Anonymous visitors count by device. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.
+         * @description Returns daily and weekly active users per agent and UTC day. Anonymous visitors count by device. Pages work like `listConversationAnalytics`. All analytics operations share a limit of 30 calls per 10 seconds per account.
          */
         get: operations["listActiveUserAnalytics"];
         put?: never;
@@ -2404,7 +2484,7 @@ export interface components {
             webhookSecret?: string;
             /** @description Optional user ID to associate with a new conversation. Only applied when creating a new conversation (no conversationId). Once set, a conversation's userId is immutable — this field is ignored for existing conversations. Must contain only URL-safe characters (letters, digits, hyphens, underscores, dots). */
             userId?: string;
-            /** @description Optional session ID. Does not affect the reply. */
+            /** @description Optional session ID. */
             session_id?: string;
             /** @description Optional turn ID. Does not affect the reply. */
             turn_id?: string;
@@ -3058,7 +3138,7 @@ export interface components {
                 enabled: boolean;
             }[];
             /**
-             * @description Replaces the `input` list, so send every field to keep. The GET list round-trips unchanged. Rules follow the dashboard for each type: collect-data takes 1 to 20 fields, collect-leads 20 besides name, email and phone, shopify-exchange 20 (names up to 30 characters, descriptions up to 200). Only shopify-exchange takes `image`. `required`, `array` and `default` change only where the dashboard edits them; send `default: null` to remove one. Create-ticket, `form` and `widget` fields are read-only.
+             * @description Replaces the `input` list, so send every field to keep. The GET list round-trips. Limits: collect-data 1 to 20 fields, collect-leads 20 besides name, email and phone, shopify-exchange 20 (names up to 30 characters, descriptions up to 200). Only shopify-exchange takes `image`. `required` changes only on those three types, `array` only on others, and `default` only on custom actions that show a widget; `default: null` removes it. Read-only: create-ticket, `form`, `widget` and collection form fields, and shopify-exchange with no `input` fields.
              * @example [
              *       {
              *         "source": "input",
@@ -3464,6 +3544,85 @@ export interface components {
             isDefault: boolean;
             /** @description Number of members assigned to this team */
             memberCount: number;
+        };
+        BusinessHoursResponse: {
+            businessHours: {
+                /** @description True for the default hours. They cover tickets with no team and every team not listed in another set. */
+                isDefault: boolean;
+                /** @example Europe/Zurich */
+                timezone: string;
+                /** @description Teams that use this set. Empty for the default hours. */
+                teamIds: string[];
+                weeklyHours: (components["schemas"]["BusinessHoursTimeRange"] & {
+                    /**
+                     * @description Day of the week, in the timezone of this set
+                     * @example monday
+                     * @enum {string}
+                     */
+                    day: "sunday" | "monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday";
+                })[];
+            }[];
+        };
+        BusinessHoursTimeRange: {
+            /**
+             * @description Opening time, HH:mm, local to `timezone`
+             * @example 09:00
+             */
+            startTime: string;
+            /**
+             * @description Closing time, HH:mm, local to `timezone`. A time at or before `startTime` is on the next day, so `00:00` is midnight at the end of the day.
+             * @example 17:00
+             */
+            endTime: string;
+        };
+        BusinessHoursExceptionsResponse: {
+            /** @description Holidays and exceptions. When two cover the same date for a team, the first one applies. On a weekday that is normally closed, an exception of several days that has hours is skipped unless `isOpenOnNormallyClosedDays` is true, and the next one applies. */
+            exceptions: {
+                name: string;
+                /** @example 2026-12-25 */
+                startDate: string;
+                /**
+                 * @description Last day, inclusive
+                 * @example 2026-12-26
+                 */
+                endDate: string;
+                isRepeatedYearly: boolean;
+                /** @description Hours on each day of the exception, in the timezone of the business hours each team uses. Empty when closed. */
+                hours: components["schemas"]["BusinessHoursTimeRange"][];
+                /** @description Whether an exception of several days also opens the weekdays that are normally closed. An exception of one day always does. */
+                isOpenOnNormallyClosedDays: boolean;
+                /** @description Teams it applies to. Null for all teams and tickets with no team. Empty when all its teams were deleted. */
+                teamIds: string[] | null;
+            }[];
+        };
+        BusinessHoursStatusResponse: {
+            isOpen: boolean;
+            /** @description The time that was checked, ISO 8601 in UTC */
+            checkedAt: string;
+            /**
+             * @description Timezone the business hours are set in. The times in this response are in UTC.
+             * @example Europe/Zurich
+             */
+            timezone: string;
+            /** @description When it next opens, ISO 8601 in UTC. Null while open, and when it does not open within the next 10 years. */
+            opensAt: string | null;
+            /** @description When it next closes, ISO 8601 in UTC. Null while closed, and when it stays open for more than 7 days. */
+            closesAt: string | null;
+        };
+        UpcomingBusinessHoursResponse: {
+            /** @example Europe/Zurich */
+            timezone: string;
+            days: {
+                /**
+                 * @description Date in `timezone`
+                 * @example 2026-12-25
+                 */
+                date: string;
+                /** @description Hours that start on this date, earliest first. Empty when closed. */
+                hours: components["schemas"]["BusinessHoursTimeRange"][];
+                /** @description Name of the holiday or exception that sets the hours of this date. Null for regular weekly hours. */
+                exceptionName: string | null;
+            }[];
         };
         AttendanceRowListResponse: {
             data: components["schemas"]["AttendanceRow"][];
@@ -11151,6 +11310,534 @@ export interface operations {
                      *       }
                      *     }
                      */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNDER_MAINTENANCE",
+                     *         "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listBusinessHours: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The agent ID */
+                agentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Weekly business hours */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessHoursResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                     *         "message": "A Hobby plan or higher is required to access the API"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNDER_MAINTENANCE",
+                     *         "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listBusinessHoursExceptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /** @description The agent ID */
+                agentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Holidays and exceptions */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessHoursExceptionsResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                     *         "message": "A Hobby plan or higher is required to access the API"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No agent matches the provided `agentId`, or it does not belong to the authenticated account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AGENT_NOT_FOUND",
+                     *         "message": "Agent not found"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNDER_MAINTENANCE",
+                     *         "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getBusinessHoursStatus: {
+        parameters: {
+            query?: {
+                /** @description Use the hours of this team. A team without its own hours follows the default hours. Omit for the default hours. */
+                teamId?: string;
+                /** @description ISO 8601 time to check, ending in `Z` or an offset such as `%2B01:00`, which is `+01:00` encoded for a URL. The year must be from 2000 to 2999. Omit for the current time. */
+                at?: string;
+            };
+            header?: never;
+            path: {
+                /** @description The agent ID */
+                agentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Open or closed status */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BusinessHoursStatusResponse"];
+                };
+            };
+            /** @description The request body failed schema validation. Inspect the `details` object in the error response for field-level errors. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_INVALID_BODY",
+                     *         "message": "Invalid request"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                     *         "message": "A Hobby plan or higher is required to access the API"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The agent or team could not be found, or no default business hours are saved. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Rate limit exceeded. Check the `X-RateLimit-Reset` response header for the Unix epoch seconds when the limit resets. */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "RATE_LIMIT_TOO_MANY_REQUESTS",
+                     *         "message": "Too many requests, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description An unhandled server error occurred. If the issue persists, contact support with the `x-request-id` response header value for debugging. */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "INTERNAL_SERVER_ERROR",
+                     *         "message": "Something went wrong, please try again"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Chatbase is undergoing scheduled maintenance and the API is temporarily rejecting requests. This is transient; retry after a short delay. Requests are rejected before any data is read or written, so no partial changes are applied. */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SERVICE_UNDER_MAINTENANCE",
+                     *         "message": "The API is temporarily unavailable for scheduled maintenance, please try again later"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getUpcomingBusinessHours: {
+        parameters: {
+            query?: {
+                /** @description Use the hours of this team. A team without its own hours follows the default hours. Omit for the default hours. */
+                teamId?: string;
+                /** @description Number of days to return, starting today */
+                dayCount?: number;
+            };
+            header?: never;
+            path: {
+                /** @description The agent ID */
+                agentId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Hours of each day */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UpcomingBusinessHoursResponse"];
+                };
+            };
+            /** @description The request body failed schema validation. Inspect the `details` object in the error response for field-level errors. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "VALIDATION_INVALID_BODY",
+                     *         "message": "Invalid request"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No Authorization header present. Provide a valid API key as a Bearer token in the Authorization header: `Authorization: Bearer <api-key>`. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "AUTH_MISSING_API_KEY",
+                     *         "message": "Authentication required"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Your current plan does not include API access. Upgrade to the Hobby plan or higher to use the API. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": {
+                     *         "code": "SUBSCRIPTION_API_RESTRICTED_PLAN",
+                     *         "message": "A Hobby plan or higher is required to access the API"
+                     *       }
+                     *     }
+                     */
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description The agent or team could not be found, or no default business hours are saved. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
                     "application/json": components["schemas"]["ErrorResponse"];
                 };
             };

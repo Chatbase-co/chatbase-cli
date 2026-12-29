@@ -31,6 +31,10 @@ export class ApiError extends Error {
  * only add "here's what to do about it".
  */
 const REMEDIATIONS: Record<string, string> = {
+    BUSINESS_HOURS_NOT_SET:
+        'No default business hours are saved for this agent. Set them in Settings, Helpdesk, Business hours on chatbase.co.',
+    TEAM_NOT_FOUND:
+        'That --team-id is not a team of this agent. List team IDs with `chatbase helpdesk teams`.',
     EVENT_RUN_NOT_FOUND:
         'No run of this agent matches --run-id. Check the run ID and that it belongs to this agent.',
     EVENT_RUN_ENDED:

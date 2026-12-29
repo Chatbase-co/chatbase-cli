@@ -89,6 +89,9 @@
             "helpdesk": {
                 "description": "Look up helpdesk teams, statuses and custom ticket fields, and run operator attendance and activity reports"
             },
+            "helpdesk:business-hours": {
+                "description": "Show business hours, holidays and exceptions, and whether support is open"
+            },
             "voice": {
                 "description": "Start real-time voice sessions for an agent"
             },
