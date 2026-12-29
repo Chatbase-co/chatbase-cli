@@ -29,7 +29,6 @@ export default class ConversationsExport extends AgentCommand {
     // inherited but no-ops here — kept only so `-h` documents them like
     // every other command).
     static override flags = {
-        ...AgentCommand.baseFlags,
         cursor: Flags.string({
             description: 'Opaque cursor from a previous response'
         }),

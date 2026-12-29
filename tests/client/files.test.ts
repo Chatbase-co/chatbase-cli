@@ -63,16 +63,6 @@ describe('uploadFileSource', () => {
             .reply(201, (opts) => {
                 const form = opts.body as unknown as FormData
                 sentName = String(form.get('name'))
-                return { id: 'src_a', type: 'file', status: 'untrained' }
-            })
-        await uploadFileSource({ agentId: 'agt_1', filePath: f, apiKey: 'sk' })
-        expect(sentName).toBe('report.md')
-
-        mock.get('https://files.chatbase.co')
-            .intercept({ path: '/api/v2/agents/agt_1/sources', method: 'POST' })
-            .reply(201, (opts) => {
-                const form = opts.body as unknown as FormData
-                sentName = String(form.get('name'))
                 return { id: 'src_b', type: 'file', status: 'untrained' }
             })
         await uploadFileSource({

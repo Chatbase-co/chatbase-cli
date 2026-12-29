@@ -17,7 +17,6 @@ export default class AgentsList extends BaseCommand {
         '<%= config.bin %> agents list --json'
     ]
     static override flags = {
-        ...BaseCommand.baseFlags,
         limit: Flags.integer({
             description: 'Maximum items per page',
             min: 1,

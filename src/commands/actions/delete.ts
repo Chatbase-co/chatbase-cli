@@ -11,7 +11,6 @@ export default class ActionsDelete extends AgentCommand {
     static override args = {
         actionId: Args.string({ required: true, description: 'Action ID' })
     }
-    static override flags = { ...AgentCommand.baseFlags }
 
     async run(): Promise<void> {
         const { args, flags } = await this.parse(ActionsDelete)

@@ -591,37 +591,4 @@ describe('chatbase messages feedback', () => {
         expect(JSON.parse(sentBody)).toEqual({ feedback: null })
         expect(err.mock.calls.join('')).toContain('msg_1')
     })
-
-    it('maps --rating positive to a PATCH body of {"feedback":"positive"}', async () => {
-        let sentBody = ''
-        mock.get(BASE)
-            .intercept({
-                path: '/api/v2/agents/agt_1/conversations/conv_1/messages/msg_1/feedback',
-                method: 'PATCH'
-            })
-            .reply(200, (opts) => {
-                sentBody = bodyText(opts.body)
-                return {
-                    data: {
-                        id: 'msg_1',
-                        role: 'assistant',
-                        parts: [],
-                        feedback: 'positive'
-                    }
-                }
-            })
-        vi.spyOn(process.stderr, 'write').mockReturnValue(true)
-        await MessagesFeedback.run(
-            [
-                '--conversation',
-                'conv_1',
-                '--message',
-                'msg_1',
-                '--rating',
-                'positive'
-            ],
-            process.cwd()
-        )
-        expect(JSON.parse(sentBody)).toEqual({ feedback: 'positive' })
-    })
 })

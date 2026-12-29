@@ -23,7 +23,6 @@ export default class AnalyticsBreakdowns extends AnalyticsCommand {
         '<%= config.bin %> analytics breakdowns --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json'
     ]
     static override flags = {
-        ...AnalyticsCommand.baseFlags,
         ...AnalyticsCommand.timeZoneFlag
     }
 

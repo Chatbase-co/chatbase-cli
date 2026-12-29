@@ -79,7 +79,6 @@ export default class AuditLogsList extends BaseCommand {
         '<%= config.bin %> audit-logs list --start-date 2026-12-01 --all --json'
     ]
     static override flags = {
-        ...BaseCommand.baseFlags,
         limit: Flags.integer({
             description: 'Maximum items per page (1–100, default 20)',
             min: 1,

@@ -20,7 +20,6 @@ export default class ConfigGet extends BaseCommand {
             description: 'agent | timeout'
         })
     }
-    static override flags = { ...BaseCommand.baseFlags }
 
     protected override requireAuth = false
 

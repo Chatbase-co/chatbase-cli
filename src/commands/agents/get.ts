@@ -12,7 +12,6 @@ export default class AgentsGet extends AgentCommand {
     static override args = {
         agentId: Args.string({ required: false, description: 'Agent ID' })
     }
-    static override flags = { ...AgentCommand.baseFlags }
 
     async run(): Promise<void> {
         const { args, flags } = await this.parse(AgentsGet)

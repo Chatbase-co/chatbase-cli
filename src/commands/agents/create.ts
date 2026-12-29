@@ -26,7 +26,6 @@ export default class AgentsCreate extends BaseCommand {
         '<%= config.bin %> agents create --data @agent.json'
     ]
     static override flags = {
-        ...BaseCommand.baseFlags,
         ...bodyFieldFlags,
         name: Flags.string({ description: 'Agent name' }),
         instructions: Flags.string({ description: 'System instructions' }),

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { colorEnabled } from '../../src/output/color.js'
 import { selectMode } from '../../src/output/mode.js'
 import { renderPlain, renderTable } from '../../src/output/render.js'
@@ -15,8 +15,6 @@ describe('selectMode', () => {
 })
 
 describe('colorEnabled', () => {
-    afterEach(() => vi.unstubAllEnvs())
-
     it('FORCE_COLOR overrides everything', () => {
         vi.stubEnv('FORCE_COLOR', '1')
         vi.stubEnv('NO_COLOR', '1')

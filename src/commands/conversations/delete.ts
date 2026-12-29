@@ -24,7 +24,6 @@ export default class ConversationsDelete extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         user: Flags.string({
             description:
                 'Delete every conversation of this user ID (for identified widget users, the contact’s external ID)'

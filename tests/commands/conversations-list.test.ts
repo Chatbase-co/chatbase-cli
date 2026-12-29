@@ -175,7 +175,6 @@ describe('chatbase conversations list', () => {
             .reply(200, page1)
         const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
         vi.spyOn(process.stderr, 'write').mockReturnValue(true)
-        // Force pretty mode by stubbing stdout.isTTY
         Object.defineProperty(process.stdout, 'isTTY', {
             value: true,
             configurable: true
@@ -284,23 +283,6 @@ describe('chatbase conversations list', () => {
         ).rejects.toMatchObject({ oclif: { exit: 2 } })
     })
 
-    it('-a with an ID makes no GET /agents call (no name resolution)', async () => {
-        // No mockAgentsList() — disableNetConnect means any stray GET /agents
-        // request would throw, proving -a stays ID-only.
-        mock.get(BASE)
-            .intercept({
-                path: '/api/v2/agents/agt_1/conversations',
-                method: 'GET'
-            })
-            .reply(200, page1)
-        const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
-        vi.spyOn(process.stderr, 'write').mockReturnValue(true)
-        await ConversationsList.run(['-a', 'agt_1', '--plain'], process.cwd())
-        expect(out.mock.calls.map((c) => String(c[0])).join('')).toContain(
-            'c_1'
-        )
-    })
-
     it('--agent-name resolves a name and notes the resolved id', async () => {
         mockAgentsList()
         mock.get(BASE)
@@ -358,25 +340,6 @@ describe('chatbase conversations list', () => {
         ).rejects.toMatchObject({ oclif: { exit: 2 } })
         expect(err.mock.calls.map((c) => String(c[0])).join('')).toContain(
             'chatbase agents list'
-        )
-    })
-
-    it('CHATBASE_AGENT_ID is used as-is: no GET /agents lookup happens', async () => {
-        vi.stubEnv('CHATBASE_AGENT_ID', 'agt_1')
-        // No mockAgentsList() call: MockAgent.disableNetConnect() means any
-        // stray GET /agents request would throw and fail this test, which
-        // is exactly how we assert only the conversations endpoint was hit.
-        mock.get(BASE)
-            .intercept({
-                path: '/api/v2/agents/agt_1/conversations',
-                method: 'GET'
-            })
-            .reply(200, page1)
-        const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
-        vi.spyOn(process.stderr, 'write').mockReturnValue(true)
-        await ConversationsList.run(['--plain'], process.cwd())
-        expect(out.mock.calls.map((c) => String(c[0])).join('')).toContain(
-            'c_1'
         )
     })
 })

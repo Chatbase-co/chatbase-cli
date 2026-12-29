@@ -21,7 +21,6 @@ export default class AgentsAutoRetrain extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         enabled: Flags.boolean({
             description: 'Enable automatic retraining',
             exactlyOne: ['enabled', 'disabled']

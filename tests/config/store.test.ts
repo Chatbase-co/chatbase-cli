@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 function withTempConfigHome() {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cb-test-'))
@@ -10,8 +10,6 @@ function withTempConfigHome() {
 }
 
 describe('user config store', () => {
-    afterEach(() => vi.unstubAllEnvs())
-
     it('round-trips config and writes with 0600 permissions', async () => {
         const dir = withTempConfigHome()
         const { readUserConfig, writeUserConfig } = await import(

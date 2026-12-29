@@ -21,7 +21,6 @@ export default class TicketsList extends ListCommand {
         '<%= config.bin %> tickets list -a agt_123 --all --json'
     ]
     static override flags = {
-        ...ListCommand.baseFlags,
         status: Flags.string({
             description:
                 'Filter by status (comma-separated): new, on_you, on_customer, on_hold, closed, cancelled, resolved'

@@ -28,7 +28,6 @@ export default class ConfigSet extends BaseCommand {
             description: 'New value (omit for agent to pick interactively)'
         })
     }
-    static override flags = { ...BaseCommand.baseFlags }
 
     protected override requireAuth = false
 

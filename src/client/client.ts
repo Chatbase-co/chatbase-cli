@@ -16,10 +16,6 @@ import { getSigintSignal } from './signals.js'
 
 export const DEFAULT_BASE_URL = 'https://www.chatbase.co/api/v2'
 
-/**
- * Base-URL resolution: explicit option > CHATBASE_API_URL env > production.
- * The env override exists for developing against a local API server.
- */
 export function resolveBaseUrl(explicit?: string): string {
     if (explicit) return explicit
     const env = process.env.CHATBASE_API_URL
@@ -31,8 +27,6 @@ export type ApiClientOptions = {
     apiKey?: string
     timeoutMs?: number
     baseUrl?: string
-    /** --verbose: log each request/response line to stderr for diagnosis
-     * (resolved host, method, status, request id, timing). */
     verbose?: boolean
 }
 
@@ -196,7 +190,6 @@ export function throwIfError(response: Response, errorBody: unknown): void {
 }
 
 export type RawFetchOptions = ApiClientOptions & {
-    /** Appended as URL search params. */
     query?: [string, string][]
     /** JSON-stringified as the request body. Omit to send no body. */
     body?: unknown

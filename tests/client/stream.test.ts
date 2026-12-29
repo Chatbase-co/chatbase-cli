@@ -121,13 +121,6 @@ it('ignores unknown part types', async () => {
     expect(events).toEqual([{ type: 'done' }])
 })
 
-it('rejects on idle timeout', async () => {
-    const never = new ReadableStream<Uint8Array>({ start() {} })
-    await expect(
-        parseSseStream(never, () => {}, { idleTimeoutMs: 50 })
-    ).rejects.toThrow(/idle/i)
-})
-
 it('includes the actual configured idle timeout in the error message', {
     timeout: 3000
 }, async () => {

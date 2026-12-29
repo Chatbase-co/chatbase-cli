@@ -7,7 +7,6 @@ export default class Health extends BaseCommand {
         '<%= config.bin %> health',
         '<%= config.bin %> health --json'
     ]
-    static override flags = { ...BaseCommand.baseFlags }
 
     protected override requireAuth = false
 

@@ -36,7 +36,6 @@ export default class ConversationsList extends ListCommand {
         '<%= config.bin %> conversations list -a agt_123 --all --json'
     ]
     static override flags = {
-        ...ListCommand.baseFlags,
         user: Flags.string({
             description:
                 'List conversations for a specific user (uses GET /users/{userId}/conversations)'

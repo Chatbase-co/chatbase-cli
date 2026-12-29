@@ -86,7 +86,6 @@ describe('chatbase agents create', () => {
             brandFromUrl: true
         })
         expect(out.mock.calls.join('')).toBe('agt_new\n')
-        // The pending-step warning survives --quiet and names the retry command.
         expect(err.mock.calls.join('')).toContain(
             'chatbase agents styles agt_new'
         )

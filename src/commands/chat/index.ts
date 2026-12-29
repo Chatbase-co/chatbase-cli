@@ -29,7 +29,6 @@ export default class Chat extends AgentCommand {
         '<%= config.bin %> chat -a agt_123 -m "hi" --json'
     ]
     static override flags = {
-        ...AgentCommand.baseFlags,
         message: Flags.string({
             char: 'm',
             description:

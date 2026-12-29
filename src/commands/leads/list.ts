@@ -32,7 +32,6 @@ export default class LeadsList extends ListCommand {
         '<%= config.bin %> leads list -a agt_123 --all --json'
     ]
     static override flags = {
-        ...ListCommand.baseFlags,
         // Day-boundary semantics belong to the API, so dates pass through unparsed.
         'start-date': Flags.string({
             description:

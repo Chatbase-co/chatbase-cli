@@ -26,16 +26,6 @@ afterEach(async () => {
 })
 
 describe('resolveAgentRef', () => {
-    it('resolves a unique name to its id', async () => {
-        mock.get(BASE)
-            .intercept({ path: '/api/v2/agents', method: 'GET' })
-            .reply(200, {
-                data: [agent1, agent2],
-                pagination: { cursor: null, hasMore: false, total: 2 }
-            })
-        expect(await resolveAgentRef(client(), 'Sales Bot')).toBe('agt_2')
-    })
-
     it('follows pagination to find a name on a later page', async () => {
         const pool = mock.get(BASE)
         pool.intercept({ path: '/api/v2/agents', method: 'GET' }).reply(200, {

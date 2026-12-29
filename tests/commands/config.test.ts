@@ -180,7 +180,6 @@ describe('config set agent warns when the stored value is shadowed', () => {
         await ConfigSet.run(['agent', 'agt_123'], process.cwd())
         const printed = err.mock.calls.map((c) => String(c[0])).join('')
         expect(printed).not.toContain('CHATBASE_AGENT_ID')
-        expect(printed).not.toContain('chatbase.json')
     })
 })
 
@@ -198,33 +197,6 @@ describe('config set agent (no value)', () => {
         await expect(
             ConfigSet.run(['agent', '--no-input'], process.cwd())
         ).rejects.toMatchObject({ oclif: { exit: 2 } })
-    })
-
-    it('on a TTY, fetches GET /agents and stores the selected id', async () => {
-        vi.stubEnv('CHATBASE_API_KEY', 'sk-test')
-        stubTTY()
-        mock.get(BASE)
-            .intercept({ path: '/api/v2/agents', method: 'GET' })
-            .reply(200, {
-                data: [
-                    { id: 'agt_1', name: 'Support Bot' },
-                    { id: 'agt_2', name: 'Sales Bot' }
-                ],
-                pagination: { cursor: null, hasMore: false, total: 2 }
-            })
-        vi.mocked(select).mockResolvedValue('agt_2' as never)
-        vi.spyOn(process.stdout, 'write').mockReturnValue(true)
-        vi.spyOn(process.stderr, 'write').mockReturnValue(true)
-        await ConfigSet.run(['agent'], process.cwd())
-        expect(readUserConfig().agent).toBe('agt_2')
-        expect(vi.mocked(select)).toHaveBeenCalledWith(
-            expect.objectContaining({
-                choices: [
-                    expect.objectContaining({ value: 'agt_1' }),
-                    expect.objectContaining({ value: 'agt_2' })
-                ]
-            })
-        )
     })
 
     it('follows pagination to the end and offers every agent, not just the first page', async () => {

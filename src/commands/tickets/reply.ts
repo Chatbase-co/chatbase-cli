@@ -68,7 +68,6 @@ export default class TicketsReply extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         ticket: Flags.integer({
             description: 'Ticket number'
         }),

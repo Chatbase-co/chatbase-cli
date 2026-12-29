@@ -22,7 +22,6 @@ export default class TicketsMerge extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         into: Flags.integer({
             description:
                 'Number of the ticket to merge into; must be open and belong to the same customer',

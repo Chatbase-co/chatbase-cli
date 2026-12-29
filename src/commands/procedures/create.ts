@@ -15,7 +15,6 @@ export default class ProceduresCreate extends AgentCommand {
         '<%= config.bin %> procedures create --name Refund --trigger "Refund request" --steps @steps.json -a agt_123'
     ]
     static override flags = {
-        ...AgentCommand.baseFlags,
         ...stepFlags,
         name: Flags.string({
             required: true,

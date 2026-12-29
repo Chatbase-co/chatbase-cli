@@ -50,7 +50,6 @@ export abstract class AnalyticsCommand extends BaseCommand {
         all: Flags.boolean({ description: 'Fetch every page' })
     }
 
-    /** Adds `--time-zone` for the endpoints whose day boundaries depend on it. */
     static timeZoneFlag = {
         'time-zone': Flags.string({
             description:
@@ -58,7 +57,6 @@ export abstract class AnalyticsCommand extends BaseCommand {
         })
     }
 
-    /** Query params every analytics endpoint shares, under their spec names. */
     protected analyticsQuery(flags: AnalyticsFlags) {
         return {
             startDate: flags['start-date'],

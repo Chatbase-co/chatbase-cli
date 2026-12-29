@@ -28,7 +28,6 @@ export const stepFlags = {
     })
 }
 
-/** Resolve --steps / --step into a steps array; undefined when neither is given. */
 export async function readSteps(flags: {
     steps?: string
     step?: string[]
@@ -66,7 +65,6 @@ export function procedureRow(p: {
     }
 }
 
-/** Indented outline of steps for `procedures get`. */
 export function renderSteps(steps: ProcedureStep[], depth = 0): string[] {
     const pad = '  '.repeat(depth)
     const lines: string[] = []

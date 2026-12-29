@@ -2,8 +2,6 @@ import { PassThrough } from 'node:stream'
 import { describe, expect, it } from 'vitest'
 import { runChatRepl } from '../../src/repl/chat-repl.js'
 
-/** A scripted stdin: writes each line (newline-terminated) then ends the
- * stream, simulating a piped-in session or a user who types and hits Ctrl-D. */
 function scripted(lines: string[]): PassThrough {
     const s = new PassThrough()
     setImmediate(() => {
@@ -200,7 +198,6 @@ describe('runChatRepl', () => {
         })
 
         setImmediate(() => input.write('hello\n'))
-        // Give send() a chance to be invoked and register its abort listener.
         await new Promise((r) => setTimeout(r, 20))
         expect(sawSignal).toBeInstanceOf(AbortSignal)
         expect(sawSignal?.aborted).toBe(false)

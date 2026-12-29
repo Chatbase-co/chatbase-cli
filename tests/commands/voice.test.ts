@@ -34,7 +34,6 @@ function stubStdoutTTY(): { restore: () => void } {
     }
 }
 
-// Long enough that the pretty-mode abbreviation has something to cut.
 const TOKEN = `eyJhbGciOiJIUzI1NiJ9.${'x'.repeat(120)}.sig`
 
 const session = {

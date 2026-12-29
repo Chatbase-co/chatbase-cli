@@ -12,7 +12,6 @@ export default class AgentsClone extends BaseCommand {
             description: 'Agent ID to clone'
         })
     }
-    static override flags = { ...BaseCommand.baseFlags }
 
     async run(): Promise<void> {
         const { args, flags } = await this.parse(AgentsClone)

@@ -60,7 +60,6 @@ export default class SourcesCreate extends AgentCommand {
         '<%= config.bin %> sources create --file ./guide.pdf -a agt_123'
     ]
     static override flags = {
-        ...AgentCommand.baseFlags,
         ...bodyFieldFlags,
         type: Flags.string({
             options: ['text', 'qna', 'link'],

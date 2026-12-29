@@ -13,7 +13,6 @@ export default class HelpdeskStatuses extends AgentCommand {
     static override examples = [
         '<%= config.bin %> helpdesk statuses -a agt_123'
     ]
-    static override flags = { ...AgentCommand.baseFlags }
 
     async run(): Promise<void> {
         const { flags } = await this.parse(HelpdeskStatuses)

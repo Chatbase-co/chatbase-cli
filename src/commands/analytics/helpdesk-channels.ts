@@ -19,9 +19,6 @@ export default class AnalyticsHelpdeskChannels extends AnalyticsCommand {
         '<%= config.bin %> analytics helpdesk-channels --start-date 2026-12-01 --end-date 2026-12-14',
         '<%= config.bin %> analytics helpdesk-channels --start-date 2026-12-01 --end-date 2026-12-14 --agent-id agt_1,agt_2 --all --json'
     ]
-    static override flags = {
-        ...AnalyticsCommand.baseFlags
-    }
 
     async run(): Promise<void> {
         const { flags } = await this.parse(AnalyticsHelpdeskChannels)

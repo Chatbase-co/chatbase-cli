@@ -25,7 +25,6 @@ export default class ConversationsToolResult extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         conversation: Flags.string({
             description: 'Conversation ID'
         }),

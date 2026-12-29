@@ -13,7 +13,6 @@ const READY = new Set(['trained'])
 const PENDING = new Set(['untrained', 'updated', 'toBeDeleted'])
 const REMOVED = new Set(['deleted', 'failed'])
 
-/** Pretty-mode glyph: ✓ trained, … in progress, ✗ failed or deleted. */
 export function renderStatus(status: string, mode: OutputMode): string {
     if (mode !== 'pretty') return status
     const key = status.toLowerCase()
@@ -23,7 +22,6 @@ export function renderStatus(status: string, mode: OutputMode): string {
     return status
 }
 
-/** Maps one raw API source object to a display row for SOURCE_COLUMNS. */
 export function toSourceRow(
     s: Record<string, unknown>,
     mode: OutputMode

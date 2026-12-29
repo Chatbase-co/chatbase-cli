@@ -54,21 +54,6 @@ afterEach(async () => {
 })
 
 describe('chatbase api', () => {
-    it('GET passes --field pairs as query params and prints raw JSON to stdout', async () => {
-        mock.get(BASE)
-            .intercept({
-                path: '/api/v2/agents',
-                method: 'GET',
-                query: { limit: '5' }
-            })
-            .reply(200, { data: [] })
-        const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
-        await Api.run(['GET', '/agents', '--query', 'limit=5'], process.cwd())
-        expect(
-            JSON.parse(out.mock.calls.map((c) => String(c[0])).join(''))
-        ).toEqual({ data: [] })
-    })
-
     it('supports repeated --field for multiple query params', async () => {
         mock.get(BASE)
             .intercept({

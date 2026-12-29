@@ -41,7 +41,6 @@ export abstract class AgentCommand extends BaseCommand {
         return resolved.value
     }
 
-    /** The "resume with: ..." trailer both chat commands print after a turn. */
     protected printConversationHint(
         flags: { quiet?: boolean },
         agentId: string,

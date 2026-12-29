@@ -13,7 +13,6 @@ export default class AgentsDelete extends BaseCommand {
         agentId: Args.string({ required: true, description: 'Agent ID' })
     }
     static override flags = {
-        ...BaseCommand.baseFlags,
         confirm: Flags.string({
             description:
                 'Confirm by repeating the agent ID (required in scripts and CI)'

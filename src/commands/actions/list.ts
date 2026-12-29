@@ -20,7 +20,6 @@ export default class ActionsList extends ListCommand {
         '<%= config.bin %> actions list -a agt_123',
         '<%= config.bin %> actions list -a agt_123 --all --json'
     ]
-    static override flags = { ...ListCommand.baseFlags }
 
     async run(): Promise<void> {
         const { flags } = await this.parse(ActionsList)

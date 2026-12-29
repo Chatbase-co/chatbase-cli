@@ -21,7 +21,6 @@ export default class AuthStatus extends BaseCommand {
     static override description =
         'Show the active credential and where it comes from'
     static override examples = ['<%= config.bin %> auth status']
-    static override flags = { ...BaseCommand.baseFlags }
 
     protected override requireAuth = false
 

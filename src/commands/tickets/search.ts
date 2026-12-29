@@ -26,7 +26,6 @@ export default class TicketsSearch extends AgentCommand {
         })
     }
     static override flags = {
-        ...AgentCommand.baseFlags,
         limit: Flags.integer({
             description: 'Number of results (1–50, default 20)',
             min: 1,

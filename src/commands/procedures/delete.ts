@@ -14,7 +14,6 @@ export default class ProceduresDelete extends AgentCommand {
             description: 'Procedure ID'
         })
     }
-    static override flags = { ...AgentCommand.baseFlags }
 
     async run(): Promise<void> {
         const { args, flags } = await this.parse(ProceduresDelete)

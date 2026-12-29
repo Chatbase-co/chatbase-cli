@@ -39,7 +39,6 @@ afterEach(async () => {
 })
 
 function stubStdinToken(token: string) {
-    // login --with-token reads stdin to end
     const stdin = Readable.from([
         `${token}\n`
     ]) as unknown as NodeJS.ReadStream & { fd: 0 }
@@ -47,8 +46,6 @@ function stubStdinToken(token: string) {
     vi.spyOn(process, 'stdin', 'get').mockReturnValue(stdin)
 }
 
-/** Overrides process.platform for the duration of the test; restore() puts
- * the original descriptor back. */
 function stubPlatform(value: NodeJS.Platform): { restore: () => void } {
     const original = Object.getOwnPropertyDescriptor(process, 'platform')
     Object.defineProperty(process, 'platform', {

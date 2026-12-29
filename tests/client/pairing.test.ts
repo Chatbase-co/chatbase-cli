@@ -16,7 +16,6 @@ afterEach(async () => {
 })
 
 it('keeps polling through a transient network failure instead of aborting the login', async () => {
-    // First poll: network-level failure (connection reset). Second: success.
     mock.get(BASE)
         .intercept({ path: '/api/cli-pairing/exchange', method: 'POST' })
         .replyWithError(new Error('socket hang up'))

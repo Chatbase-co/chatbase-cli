@@ -36,7 +36,6 @@ export default class Api extends BaseCommand {
         })
     }
     static override flags = {
-        ...BaseCommand.baseFlags,
         ...bodyFieldFlags,
         query: Flags.string({
             multiple: true,
