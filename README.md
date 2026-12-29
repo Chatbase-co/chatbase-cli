@@ -133,6 +133,10 @@ Run `npm uninstall -g chatbase`, then remove `~/.config/chatbase`, `~/.local/sta
 * [`chatbase help [COMMAND]`](#chatbase-help-command)
 * [`chatbase helpdesk activity`](#chatbase-helpdesk-activity)
 * [`chatbase helpdesk attendance`](#chatbase-helpdesk-attendance)
+* [`chatbase helpdesk business-hours`](#chatbase-helpdesk-business-hours)
+* [`chatbase helpdesk business-hours exceptions`](#chatbase-helpdesk-business-hours-exceptions)
+* [`chatbase helpdesk business-hours status`](#chatbase-helpdesk-business-hours-status)
+* [`chatbase helpdesk business-hours upcoming`](#chatbase-helpdesk-business-hours-upcoming)
 * [`chatbase helpdesk fields`](#chatbase-helpdesk-fields)
 * [`chatbase helpdesk statuses`](#chatbase-helpdesk-statuses)
 * [`chatbase helpdesk teams`](#chatbase-helpdesk-teams)
@@ -2036,6 +2040,154 @@ EXAMPLES
 ```
 
 _See code: [src/commands/helpdesk/attendance.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.22.1/src/commands/helpdesk/attendance.ts)_
+
+## `chatbase helpdesk business-hours`
+
+List the weekly business hours of an agent
+
+```
+USAGE
+  $ chatbase helpdesk business-hours [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
+    <value>]
+
+FLAGS
+  -a, --agent=<value>       Agent ID (or set CHATBASE_AGENT_ID)
+  -q, --quiet               Suppress non-essential output
+      --agent-name=<value>  Agent display name (looked up to an ID)
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  List the weekly business hours of an agent
+
+  Shows the default weekly hours and each set a team uses. Holidays and exceptions are not included, so these hours
+  alone can show a holiday as open: see `helpdesk business-hours exceptions`, or `helpdesk business-hours status` and
+  `upcoming`, which apply them.
+
+EXAMPLES
+  $ chatbase helpdesk business-hours -a agt_123
+
+  $ chatbase helpdesk business-hours -a agt_123 --json
+```
+
+_See code: [src/commands/helpdesk/business-hours/index.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.22.1/src/commands/helpdesk/business-hours/index.ts)_
+
+## `chatbase helpdesk business-hours exceptions`
+
+List holidays and business-hours exceptions
+
+```
+USAGE
+  $ chatbase helpdesk business-hours exceptions [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
+    <value>]
+
+FLAGS
+  -a, --agent=<value>       Agent ID (or set CHATBASE_AGENT_ID)
+  -q, --quiet               Suppress non-essential output
+      --agent-name=<value>  Agent display name (looked up to an ID)
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  List holidays and business-hours exceptions
+
+  Holidays and exceptions that change the weekly hours. When two cover the same date for a team, the first one applies.
+  An empty HOURS means closed; TEAMS "all" applies to every team and to tickets with no team. `status` and `upcoming`
+  already apply these.
+
+EXAMPLES
+  $ chatbase helpdesk business-hours exceptions -a agt_123
+```
+
+_See code: [src/commands/helpdesk/business-hours/exceptions.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.22.1/src/commands/helpdesk/business-hours/exceptions.ts)_
+
+## `chatbase helpdesk business-hours status`
+
+Show whether support is open right now
+
+```
+USAGE
+  $ chatbase helpdesk business-hours status [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
+    <value>] [--team-id <value>] [--at <value>]
+
+FLAGS
+  -a, --agent=<value>       Agent ID (or set CHATBASE_AGENT_ID)
+  -q, --quiet               Suppress non-essential output
+      --agent-name=<value>  Agent display name (looked up to an ID)
+      --at=<value>          ISO 8601 time to check, ending in Z or an offset such as +01:00 (year 2000-2999). Omit for
+                            now
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --team-id=<value>     Use the hours of this team UUID (a team without its own hours follows the default). Omit for
+                            the default hours
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Show whether support is open right now
+
+  Whether support is open and when that changes, with holidays and exceptions applied. Times are UTC; OPENS AT is empty
+  while open (or if it does not open within 10 years), CLOSES AT is empty while closed (or if it stays open for more
+  than 7 days).
+
+EXAMPLES
+  $ chatbase helpdesk business-hours status -a agt_123
+
+  $ chatbase helpdesk business-hours status -a agt_123 --team-id 3f2c... --at 2026-12-25T10:00:00+01:00
+```
+
+_See code: [src/commands/helpdesk/business-hours/status.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.22.1/src/commands/helpdesk/business-hours/status.ts)_
+
+## `chatbase helpdesk business-hours upcoming`
+
+Show the hours of each upcoming day
+
+```
+USAGE
+  $ chatbase helpdesk business-hours upcoming [--json] [--plain] [-q] [--verbose] [--no-input] [--no-color] [--agent-name <value> | -a
+    <value>] [--team-id <value>] [--day-count <value>]
+
+FLAGS
+  -a, --agent=<value>       Agent ID (or set CHATBASE_AGENT_ID)
+  -q, --quiet               Suppress non-essential output
+      --agent-name=<value>  Agent display name (looked up to an ID)
+      --day-count=<value>   [default: 7] Number of days to return, starting today
+      --no-color            Disable colored output
+      --no-input            Never prompt; fail instead
+      --team-id=<value>     Use the hours of this team UUID (a team without its own hours follows the default). Omit for
+                            the default hours
+      --verbose             Verbose diagnostics
+
+OUTPUT FLAGS
+  --json   Output raw API JSON
+  --plain  Tab-separated output for scripts
+
+DESCRIPTION
+  Show the hours of each upcoming day
+
+  The hours of each day starting today, with holidays and exceptions applied. Dates are in the business-hours timezone.
+  Closed days are included with empty HOURS; EXCEPTION names the holiday that sets the day, if any.
+
+EXAMPLES
+  $ chatbase helpdesk business-hours upcoming -a agt_123
+
+  $ chatbase helpdesk business-hours upcoming -a agt_123 --day-count 30 --team-id 3f2c...
+```
+
+_See code: [src/commands/helpdesk/business-hours/upcoming.ts](https://github.com/Chatbase-co/chatbase-cli/blob/v0.22.1/src/commands/helpdesk/business-hours/upcoming.ts)_
 
 ## `chatbase helpdesk fields`
 
