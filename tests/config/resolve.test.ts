@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import {
     resolveAgent,
     resolveApiKey,
@@ -9,6 +9,8 @@ import {
 } from '../../src/config/resolve.js'
 
 describe('resolveApiKey', () => {
+    afterEach(() => vi.unstubAllEnvs())
+
     it('resolves from CHATBASE_API_KEY, then user config, else undefined', () => {
         vi.stubEnv(
             'XDG_CONFIG_HOME',
@@ -22,6 +24,8 @@ describe('resolveApiKey', () => {
 })
 
 describe('resolveAgent precedence: flag > env > user config', () => {
+    afterEach(() => vi.unstubAllEnvs())
+
     it('flag wins over everything', () => {
         vi.stubEnv('CHATBASE_AGENT_ID', 'agt_env')
         expect(resolveAgent('agt_flag')?.value).toBe('agt_flag')
@@ -45,6 +49,8 @@ describe('resolveAgent precedence: flag > env > user config', () => {
 })
 
 describe('resolveTimeoutMs', () => {
+    afterEach(() => vi.unstubAllEnvs())
+
     it('defaults to 30000 and honors CHATBASE_TIMEOUT', () => {
         expect(resolveTimeoutMs()).toBe(30000)
         vi.stubEnv('CHATBASE_TIMEOUT', '5000')

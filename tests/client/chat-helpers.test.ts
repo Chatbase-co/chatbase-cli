@@ -97,6 +97,7 @@ describe('mid-stream failure signals', () => {
         expect(seen).toBe('ok')
         const text = err.mock.calls.map((c) => String(c[0])).join('')
         expect(text).toMatch(/malformed|unparseable/i)
+        err.mockRestore()
     })
 })
 

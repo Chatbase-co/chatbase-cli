@@ -36,6 +36,8 @@ class Probe extends BaseCommand {
 }
 
 describe('BaseCommand', () => {
+    afterEach(() => vi.restoreAllMocks())
+
     it('routes data to stdout as JSON with --json', async () => {
         const out = vi.spyOn(process.stdout, 'write').mockReturnValue(true)
         await Probe.run(['--json'], process.cwd())
@@ -112,6 +114,7 @@ describe('BaseCommand', () => {
 describe('classifyError', () => {
     afterEach(() => {
         interrupted = false
+        vi.restoreAllMocks()
     })
 
     it('classifies UsageError as kind "usage"', () => {
@@ -146,6 +149,7 @@ describe('classifyError', () => {
     })
 
     it('classifies an AbortError as "timeout" when no SIGINT fired', () => {
+        interrupted = false
         const err = {
             name: 'AbortError',
             message: 'This operation was aborted'
@@ -191,6 +195,11 @@ describe('classifyError', () => {
 })
 
 describe('network failure presentation', () => {
+    afterEach(() => {
+        vi.restoreAllMocks()
+        vi.unstubAllEnvs()
+    })
+
     class NetProbe extends BaseCommand {
         static override flags = { ...BaseCommand.baseFlags }
         protected override requireAuth = false

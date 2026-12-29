@@ -5,6 +5,7 @@ import { PassThrough, Readable } from 'node:stream'
 import { MockAgent, setGlobalDispatcher } from 'undici'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import Chat from '../../src/commands/chat/index.js'
+import ChatRetry from '../../src/commands/chat/retry.js'
 
 const BASE = 'https://www.chatbase.co'
 let mock: MockAgent
@@ -16,6 +17,7 @@ function bodyText(body: unknown): string {
     return String(body)
 }
 
+/** SSE body in the AI-SDK UIMessage stream protocol the API emits. */
 const sse = [
     'data: {"type":"text-delta","delta":"Hi "}\n\n',
     'data: {"type":"text-delta","delta":"there"}\n\n',
@@ -56,6 +58,7 @@ afterEach(async () => {
     vi.unstubAllEnvs()
 })
 
+/** A non-TTY stdin that yields `text` and then ends — simulates a pipe. */
 function stubPipedStdin(text: string) {
     const stdin = Readable.from([text]) as unknown as NodeJS.ReadStream & {
         fd: 0
@@ -368,5 +371,11 @@ describe('chatbase chat (one-shot)', () => {
         vi.spyOn(process.stderr, 'write').mockReturnValue(true)
         setImmediate(() => stdin.end())
         await expect(Chat.run([], process.cwd())).resolves.toBeUndefined()
+    })
+})
+
+describe('chat retry documentation', () => {
+    it('warns in the description that retrying discards later messages', () => {
+        expect(ChatRetry.description).toMatch(/discard/i)
     })
 })

@@ -40,6 +40,7 @@ jobs:
               shell: bash
               # The drift run fails on exit 1 (drift) and exit 2 (fetch failure); only 1
               # should reach Claude. Re-running the two-second script is the cheapest way to tell.
+              # exit 1 = drift (proceed), 0 = in sync (stop), 2 = fetch/tooling failure (fail loudly)
               run: |
                   set +e
                   bash scripts/spec-drift.sh 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"

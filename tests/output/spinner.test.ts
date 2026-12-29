@@ -31,6 +31,7 @@ describe('maybeSpinner', () => {
     afterEach(() => {
         tty.restore()
         vi.useRealTimers()
+        vi.restoreAllMocks()
     })
 
     it('returns a no-op that writes nothing when suppressed', () => {

@@ -40,6 +40,7 @@ describe('parseErrorResponse', () => {
     })
 
     it('expired keys point at re-login, distinct from invalid keys', () => {
+        // AUTH_EXPIRED_API_KEY is the code the API actually emits.
         const err = parseErrorResponse(401, {
             error: { code: 'AUTH_EXPIRED_API_KEY', message: 'API key expired' }
         })

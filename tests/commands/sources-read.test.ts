@@ -10,6 +10,8 @@ import SourcesSummary from '../../src/commands/sources/summary.js'
 const BASE = 'https://www.chatbase.co'
 let mock: MockAgent
 
+// Real SourceListItem shape (id, type, name, size, createdAt, status,
+// metadata) — status/type values come straight from the schema's enums.
 const src1 = {
     id: 'src_1',
     type: 'file',

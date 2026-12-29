@@ -155,6 +155,7 @@ describe('--verbose diagnostics', () => {
         expect(text).toContain('/api/v2/health')
         expect(text).toContain('« 200')
         expect(text).toContain('req_verbose_1')
+        err.mockRestore()
     })
 
     it('stays silent without the option', async () => {
@@ -166,6 +167,7 @@ describe('--verbose diagnostics', () => {
         await client.GET('/health')
         const text = err.mock.calls.map((c) => String(c[0])).join('')
         expect(text).not.toContain('» GET')
+        err.mockRestore()
     })
 })
 
@@ -206,6 +208,19 @@ describe('per-call AbortSignal', () => {
             client.GET('/health', { signal: controller.signal })
         ).rejects.toMatchObject({ name: 'AbortError' })
         expect(Date.now() - started).toBeLessThan(2000)
+    })
+
+    it('an unaborted signal has no effect on an otherwise-normal request', async () => {
+        mock.get(BASE)
+            .intercept({ path: '/api/v2/health', method: 'GET' })
+            .reply(200, { status: 'ok', timestamp: 1 })
+        const client = createApiClient({ apiKey: 'sk-test' })
+        const controller = new AbortController()
+        const { data, response } = await client.GET('/health', {
+            signal: controller.signal
+        })
+        expect(response.status).toBe(200)
+        expect(data?.status).toBe('ok')
     })
 })
 

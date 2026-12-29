@@ -161,6 +161,7 @@ describe('chatbase agents get', () => {
         expect(printed).toContain('Name')
         expect(printed).toContain('Support Bot')
         expect(printed).toContain('Model')
+        // The API's rich fields finally surface in the human view:
         expect(printed).toContain('Status')
         expect(printed).not.toContain('agt_1\tSupport Bot')
     })

@@ -134,4 +134,27 @@ describe('chatbase leads list', () => {
             pagination: { cursor: null, hasMore: false }
         })
     })
+
+    it('explains VALIDATION_INVALID_DATE_RANGE', async () => {
+        mock.get(BASE)
+            .intercept({
+                path: LIST_PATH,
+                method: 'GET',
+                query: { startDate: '2026-11-10', endDate: '2026-11-01' }
+            })
+            .reply(400, {
+                error: {
+                    code: 'VALIDATION_INVALID_DATE_RANGE',
+                    message: 'startDate must not be after endDate'
+                }
+            })
+        const err = vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+        await expect(
+            LeadsList.run(
+                ['--start-date', '2026-11-10', '--end-date', '2026-11-01'],
+                process.cwd()
+            )
+        ).rejects.toMatchObject({ oclif: { exit: 1 } })
+        expect(joined(err)).toContain('Swap them')
+    })
 })
