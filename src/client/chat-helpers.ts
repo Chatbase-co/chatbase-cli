@@ -5,6 +5,7 @@ import { maybeSpinner } from '../output/spinner.js'
 import { throwIfError } from './client.js'
 import { parseSseStream } from './stream.js'
 
+/** The `{ data: ChatResponse }` envelope returned by non-streaming chat calls. */
 export type ChatResponseEnvelope = {
     data: components['schemas']['ChatResponse']
 }
@@ -24,6 +25,10 @@ export function sanitizeAgentText(text: string): string {
     return text.replace(/[\u0000-\u0008\u000B-\u001F\u007F-\u009F]/g, '')
 }
 
+/**
+ * Joins every `text` part of a non-streaming ChatResponse into one string.
+ * Tool-call/tool-result parts are skipped.
+ */
 export function extractText(envelope: ChatResponseEnvelope): string {
     return sanitizeAgentText(
         envelope.data.parts
@@ -140,6 +145,7 @@ export async function runChatTurn(opts: {
     return result
 }
 
+/** Send a message. Shared by the chat command, the REPL, and chat retry. */
 export async function sendChat(opts: {
     client: Client<paths>
     agentId: string
@@ -172,6 +178,7 @@ export async function sendChat(opts: {
     )
 }
 
+/** Retry generating a response for a specific message. */
 export async function retryChat(opts: {
     client: Client<paths>
     agentId: string
@@ -208,6 +215,8 @@ export async function retryChat(opts: {
     )
 }
 
+/** One line of replayed conversation history for the resume banner (and
+ * the REPL's cold-/retry lookup, which needs the message id). */
 export type HistoryLine = { id: string; role: string; text: string }
 
 /**

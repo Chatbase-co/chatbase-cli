@@ -5,6 +5,10 @@
  * in a commonly loaded file and every command pays for it. This runs the
  * real binary (`node bin/run.js --version`) three times and keeps the BEST
  * time (first runs are skewed by cold file caches); over budget → exit 1.
+ *
+ * Budget: STARTUP_BUDGET_MS env, default 1000 (CI runners are slow/noisy).
+ * The product target is <300ms; local runs measure ~50ms — if this check
+ * fires, something real regressed.
  */
 import { execFileSync } from 'node:child_process'
 
